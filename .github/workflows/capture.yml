@@ -2,8 +2,9 @@ name: Scheduled Capture
 
 on:
   schedule:
-    # Every calendar day at 06:30 in UTC+8 (22:30 UTC).
-    - cron: '30 22 * * *'
+    # Every calendar day at 05:15 in UTC+8 (21:15 UTC), shortly after US cash close,
+    # to leave more headroom for GitHub Actions schedule delay.
+    - cron: '15 21 * * *'
   workflow_dispatch:
 
 jobs:
