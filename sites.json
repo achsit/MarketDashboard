@@ -75,7 +75,7 @@
     "name": "AAII Sentiment Survey",
     "url": "https://www.a1trading.com/free-data-dashboards/aaii-sentiment-survey/",
     "file": "aaii.png",
-    "waitAfterLoadMs": 30000,
+    "waitAfterLoadMs": 60000,
     "navigationTimeoutMs": 90000,
     "retryDelayMs": 5000,
     "scrollY": 200,
