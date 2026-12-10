@@ -426,51 +426,6 @@ async function handleSchrtsChart(page, site, targetFile) {
 }
 
 
-async function handleTradingEconomicsCalendar(page, site, targetFile) {
-  // 3-star importance + UTC+8 (480 minutes east of UTC; no DST)
-  await page.context().addCookies([
-    {
-      name: 'calendar-importance',
-      value: '3',
-      domain: '.tradingeconomics.com',
-      path: '/'
-    },
-    {
-      name: 'TECalendarOffset',
-      value: '480',
-      domain: '.tradingeconomics.com',
-      path: '/'
-    }
-  ]);
-
-  await page.goto(site.url, {
-    waitUntil: 'domcontentloaded',
-    timeout: site.navigationTimeoutMs || 90000
-  });
-
-  await sleep(site.waitAfterLoadMs || 8000);
-  await dismissCommonPopups(page);
-
-  // Cookie alone is not always applied; force the timezone dropdown when needed.
-  const tzSelect = page.locator('#DropDownListTimezone');
-  if (await tzSelect.count()) {
-    const current = await tzSelect.inputValue().catch(() => '');
-    if (current !== '480') {
-      await tzSelect.selectOption('480');
-      await sleep(site.waitAfterLoadMs || 8000);
-      await dismissCommonPopups(page);
-    }
-  }
-
-  // Extra wait for the filtered table
-  await page.locator('table.table').first().waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
-  await sleep(1500);
-
-  const element = page.locator('table.table').first();
-  await element.screenshot({ path: targetFile });
-  console.log(`Saved Trading Economics US 3-star calendar: ${site.file}`);
-}
-
 async function handleDefault(page, site, targetFile) {
   if (site.snapshot) {
     try {
@@ -555,8 +510,6 @@ async function runCapture(page, site, targetFile) {
     await sleep(2000);
     await dismissCommonPopups(page);
     await handleFearGreed(page, site, targetFile);
-  } else if (site.name === 'Trading Economics Calendar') {
-    await handleTradingEconomicsCalendar(page, site, targetFile);
   } else if (site.url && site.url.includes('schrts.co')) {
     await handleSchrtsChart(page, site, targetFile);
   } else {
@@ -571,10 +524,6 @@ async function captureSite(browser, site) {
     ignoreHTTPSErrors: true,
     deviceScaleFactor: 1
   };
-  // TE calendar times follow the browser timezone unless TECalendarOffset is honored server-side.
-  if (site.name === 'Trading Economics Calendar') {
-    contextOptions.timezoneId = 'Asia/Shanghai';
-  }
   const context = await browser.newContext(contextOptions);
 
   const page = await context.newPage();

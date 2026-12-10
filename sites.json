@@ -72,16 +72,6 @@
     "selector": "div.market-tabbed-container"
   },
   {
-    "name": "AAII Sentiment Survey",
-    "url": "https://www.a1trading.com/free-data-dashboards/aaii-sentiment-survey/",
-    "file": "aaii.png",
-    "waitAfterLoadMs": 60000,
-    "navigationTimeoutMs": 90000,
-    "retryDelayMs": 5000,
-    "scrollY": 200,
-    "selector": "iframe.responsive-iframe"
-  },
-  {
     "name": "StockCharts USHL",
     "url": "https://stockcharts.com/sc3/ui/?s=%24USHL&id=p77545961209",
     "file": "ushl.png",
@@ -100,13 +90,6 @@
     "url": "https://docs.google.com/spreadsheets/u/0/d/1O6OhS7ciA8zwfycBfGPbP2fWJnR0pn2UUvFZVDP9jpE/pub",
     "file": "stockbee-mm.png",
     "waitAfterLoadMs": 10000
-  },
-  {
-    "name": "Trading Economics Calendar",
-    "url": "https://tradingeconomics.com/united-states/calendar",
-    "file": "economic-calendar.png",
-    "waitAfterLoadMs": 10000,
-    "selector": "table.table"
   },
   {
     "name": "Barchart Futures Trading Calendar",

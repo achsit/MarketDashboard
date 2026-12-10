@@ -236,12 +236,41 @@
       .w-4 { grid-column: span 4; }
       .w-3 { grid-column: span 3; }
     }
+    .card-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      cursor: pointer;
+    }
+    .card-link-cta {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(125,211,252,.14);
+      border: 1px solid rgba(125,211,252,.35);
+      color: var(--accent);
+      font-size: .85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .card-link:hover .card-link-cta {
+      background: rgba(125,211,252,.24);
+      border-color: rgba(125,211,252,.6);
+    }
+    @media (max-width: 620px) {
+      .card-link {
+        flex-wrap: wrap;
+      }
+    }
 	@media (min-width: 700px) {
 	  #sentiment .grid {
-		grid-template-columns: 1fr 1.3fr;
+		grid-template-columns: 1fr 1fr;
 		grid-template-areas:
-		  "fear aaii"
-		  "vxv vxv";
+		  "fear vxv"
+		  "aaii aaii";
 		align-items: stretch;
 	  }
 
@@ -255,11 +284,6 @@
 
 	  #sentiment .card-vxv {
 		grid-area: vxv;
-	  }
-
-	  #sentiment .card-aaii .thumb {
-		width: 100%;
-		height: auto;
 	  }
 	}
 	@media (min-width: 700px) {
@@ -490,14 +514,17 @@
           <img class="thumb" src="screenshots/fear-greed.png" alt="Fear and Greed index" width="1026" height="427">
           <div class="meta"><div><div class="title">Fear & Greed Index</div><div class="caption">Excessive fear tends to drive down share prices, and too much greed tends to have the opposite effect</div></div><div class="dim">CNN</div></div>
         </button>
-        <button class="card js-open card-aaii" data-title="AAII Investor Sentiment" data-dim="Opinions of individual investors on where the market is heading in the next six months" data-img="screenshots/aaii.png" data-link="https://www.a1trading.com/free-data-dashboards/aaii-sentiment-survey/">
-          <img class="thumb" src="screenshots/aaii.png" alt="AAII sentiment survey" width="1000" height="876">
-          <div class="meta"><div><div class="title">AAII Investor Sentiment</div><div class="caption">Opinions of individual investors on where the market is heading in the next six months</div></div><div class="dim">A1Trading</div></div>
-        </button>
-        <button class="card w-12 js-open card-vxv" data-title="VXV:VIX" data-dim="3-month vs 1-month VIX term structure ratio" data-img="screenshots/vxv-vix.png" data-link="https://schrts.co/bRkIKAgS">
+        <button class="card js-open card-vxv" data-title="VXV:VIX" data-dim="3-month vs 1-month VIX term structure ratio" data-img="screenshots/vxv-vix.png" data-link="https://schrts.co/bRkIKAgS">
           <img class="thumb" src="screenshots/vxv-vix.png" alt="VXV to VIX ratio chart" width="990" height="592">
           <div class="meta"><div><div class="title">VXV:VIX</div><div class="caption">3-month vs 1-month VIX term structure ratio</div></div><div class="dim">Schrts</div></div>
         </button>
+        <a class="card card-link card-aaii" href="https://www.a1trading.com/free-data-dashboards/aaii-sentiment-survey/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="title">AAII Investor Sentiment</div>
+            <div class="caption">Opinions of individual investors on where the market is heading in the next six months</div>
+          </div>
+          <span class="card-link-cta">Open A1Trading ↗</span>
+        </a>
       </div>
     </section>
 
@@ -522,11 +549,14 @@
           <img class="thumb" src="screenshots/exit-indicator.png" alt="Exit Indicator dashboard" width="1200" height="900">
           <div class="meta"><div><div class="title">Exit Indicator</div><div class="caption">VIX exit indicator chart</div></div><div class="dim">StockCharts</div></div>
         </button>
-        <button class="card w-6 js-open" data-title="Trading Economics Calendar" data-dim="Major US and global economic events" data-img="screenshots/economic-calendar.png" data-link="https://tradingeconomics.com/calendar">
-          <img class="thumb" src="screenshots/economic-calendar.png" alt="Economic calendar" width="1200" height="900">
-          <div class="meta"><div><div class="title">Trading Economics Calendar</div><div class="caption">Major US and global economic events</div></div><div class="dim">Trading Economics</div></div>
-        </button>
-        <button class="card w-6 js-open" data-title="Barchart Futures Trading Calendar" data-dim="Futures market trading calendar and economic release schedule" data-img="screenshots/barchart-calendar.png" data-link="https://www.barchart.com/futures/trading-calendar">
+        <a class="card w-12 card-link" href="https://tradingeconomics.com/united-states/calendar?importance=3" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="title">Trading Economics Calendar (US · 3-Star)</div>
+            <div class="caption">High-impact (3-star) United States economic events on Trading Economics</div>
+          </div>
+          <span class="card-link-cta">Open US 3-Star Calendar ↗</span>
+        </a>
+        <button class="card w-12 js-open" data-title="Barchart Futures Trading Calendar" data-dim="Futures market trading calendar and economic release schedule" data-img="screenshots/barchart-calendar.png" data-link="https://www.barchart.com/futures/trading-calendar">
           <img class="thumb" src="screenshots/barchart-calendar.png" alt="Barchart futures trading calendar" width="1200" height="900">
           <div class="meta"><div><div class="title">Barchart Futures Trading Calendar</div><div class="caption">Futures market trading calendar and economic release schedule</div></div><div class="dim">Barchart</div></div>
         </button>
