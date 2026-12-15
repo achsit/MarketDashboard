@@ -39,6 +39,11 @@ jobs:
       - name: Fetch funding rates
         run: node scripts/fetch-rates.js
 
+      - name: Render stored news and SCTR blocks
+        run: |
+          node scripts/accept-news.js
+          node scripts/render-sctr.js
+
       - name: List files after capture
         run: |
           ls -la screenshots
@@ -48,8 +53,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add screenshots scan-history.json data/rates.json index.html
-          git commit --allow-empty -m "Update screenshots and funding rates"
+          git add screenshots scan-history.json index.html data/rates.json
+          if [ -f data/news.json ]; then git add data/news.json; fi
+          if [ -f data/sctr.json ]; then git add data/sctr.json; fi
+          git commit --allow-empty -m "Update screenshots, funding rates, and market feeds"
           git push
 
       - name: Prepare Pages output

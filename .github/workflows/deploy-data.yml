@@ -1,0 +1,75 @@
+name: Deploy feed data
+
+on:
+  repository_dispatch:
+    types: [news, sctr]
+  workflow_dispatch:
+    inputs:
+      feed:
+        description: Which stored feed to render
+        required: true
+        type: choice
+        options:
+          - news
+          - sctr
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Accept news digest
+        if: github.event.action == 'news' || inputs.feed == 'news'
+        run: node scripts/accept-news.js
+
+      - name: Render SCTR leaders
+        if: github.event.action == 'sctr' || inputs.feed == 'sctr'
+        run: node scripts/render-sctr.js
+
+      - name: Commit feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if [ -f data/news.json ]; then git add data/news.json; fi
+          if [ -f data/sctr.json ]; then git add data/sctr.json; fi
+          if git diff --cached --quiet; then
+            echo "No feed changes."
+          else
+            git commit -m "Update market feed"
+            git push
+          fi
+
+      - name: Prepare Pages output
+        run: |
+          mkdir -p pages
+          cp index.html pages/
+          cp -r screenshots pages/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload dashboard to GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages
+
+      - name: Deploy dashboard to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
