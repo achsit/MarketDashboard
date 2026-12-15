@@ -36,6 +36,9 @@ jobs:
       - name: Run capture script
         run: node capture.js
 
+      - name: Fetch funding rates
+        run: node scripts/fetch-rates.js
+
       - name: List files after capture
         run: |
           ls -la screenshots
@@ -45,8 +48,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add screenshots scan-history.json
-          git commit --allow-empty -m "Update screenshots"
+          git add screenshots scan-history.json data/rates.json index.html
+          git commit --allow-empty -m "Update screenshots and funding rates"
           git push
 
       - name: Prepare Pages output
