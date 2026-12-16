@@ -10,13 +10,18 @@
       --panel: #121a2b;
       --panel-2: #182235;
       --border: rgba(255,255,255,.09);
+      --border-strong: rgba(255,255,255,.16);
       --text: #e8eefc;
       --muted: #9cafc9;
       --accent: #7dd3fc;
+      --accent-soft: rgba(125,211,252,.14);
+      --accent-border: rgba(125,211,252,.38);
+      --positive: #6ee7b7;
       --shadow: 0 18px 40px rgba(0,0,0,.28);
       --radius: 18px;
       --gap: 18px;
       --max: 1480px;
+      --nav-offset: 88px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -28,82 +33,181 @@
         radial-gradient(circle at top right, rgba(34,211,238,.12), transparent 28%),
         radial-gradient(circle at top left, rgba(59,130,246,.12), transparent 22%),
         linear-gradient(180deg, #0a1120 0%, #0b1220 100%);
+      -webkit-font-smoothing: antialiased;
     }
-    button, a { color: inherit; font: inherit; }
+    body.lightbox-open {
+      overflow: hidden;
+    }
+    button, a, input { color: inherit; font: inherit; }
+
+    /* Focus states & skip link */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-size: .88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-140%);
+      transition: transform .16s ease;
+    }
+    .skip-link:focus-visible {
+      transform: translateY(0);
+    }
+
     .wrap {
       width: min(calc(100% - 28px), var(--max));
       margin: 0 auto;
       padding: 28px 0 56px;
     }
+
+    /* Sticky hero & navigation */
     .hero {
       position: sticky;
       top: 0;
       z-index: 30;
-      backdrop-filter: blur(14px);
-      background: linear-gradient(180deg, rgba(10,17,32,.92), rgba(10,17,32,.72));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: linear-gradient(180deg, rgba(10,17,32,.94), rgba(10,17,32,.8));
       border-bottom: 1px solid rgba(255,255,255,.06);
+      transition: background .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
-	.hero-inner {
-	  width: min(calc(100% - 28px), var(--max));
-	  margin: 0 auto;
-	  padding: 18px 0 14px;
-	  overflow: hidden;
-	  transition: padding .24s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-	.hero-top {
-	  max-height: 160px;
-	  opacity: 1;
-	  overflow: hidden;
-	  transition:
-		max-height .24s cubic-bezier(0.16, 1, 0.3, 1),
-		opacity .18s ease,
-		margin .24s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.hero.is-collapsed .hero-top {
-	  max-height: 0;
-	  opacity: 0;
-	  margin: 0;
-	  pointer-events: none;
-	}
-	.hero.is-collapsed .hero-inner {
-	  padding: 6px 0;
-	}
-
-	.hero.is-collapsed .toc {
-	  margin-top: 0;
-	}
-	.hero {
-	  transition: background .2s ease, box-shadow .2s ease;
-	}
+    .hero.is-collapsed {
+      background: rgba(10,17,32,.92);
+      border-bottom-color: rgba(255,255,255,.1);
+      box-shadow: 0 10px 28px rgba(0,0,0,.32);
+    }
+    .hero-inner {
+      width: min(calc(100% - 28px), var(--max));
+      margin: 0 auto;
+      padding: 18px 0 14px;
+      transition: padding .22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero.is-collapsed .hero-inner {
+      padding: 9px 0;
+    }
+    .hero-top {
+      max-height: 160px;
+      opacity: 1;
+      overflow: hidden;
+      transition:
+        max-height .24s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity .18s ease,
+        margin .24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero.is-collapsed .hero-top {
+      max-height: 0;
+      opacity: 0;
+      margin: 0;
+      pointer-events: none;
+    }
     h1 {
       margin: 0;
-      font-size: clamp(1.6rem, 1.15rem + 1.8vw, 2.6rem);
-      line-height: 1.05;
+      font-size: clamp(1.6rem, 1.15rem + 1.8vw, 2.5rem);
+      line-height: 1.08;
       letter-spacing: -.03em;
     }
     .sub {
       margin-top: 8px;
       color: var(--muted);
-      font-size: .98rem;
+      font-size: .96rem;
+      line-height: 1.48;
       max-width: 74ch;
     }
-	.toc {
-	  display: flex;
-	  gap: 10px;
-	  flex-wrap: wrap;
-	  margin-top: 14px;
-	  transition: margin-top .24s cubic-bezier(0.16, 1, 0.3, 1);
-	}
+    .toc-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      transition: margin-top .22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero.is-collapsed .toc-row {
+      margin-top: 0;
+    }
+    .hero-brand {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      font-size: .86rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-right: -10px;
+      transition: max-width .22s cubic-bezier(0.16, 1, 0.3, 1), opacity .18s ease, margin .22s ease;
+    }
+    .hero.is-collapsed .hero-brand {
+      max-width: 190px;
+      opacity: 1;
+      margin-right: 4px;
+    }
+    .hero-brand:hover {
+      color: var(--accent);
+    }
+    .toc {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      min-width: 0;
+    }
     .toc a {
-      padding: 6px 12px;
-      background: rgba(255,255,255,.05);
+      padding: 5px 11px;
+      background: rgba(255,255,255,.045);
       border: 1px solid rgba(255,255,255,.08);
       border-radius: 999px;
-      font-size: .88rem;
+      font-size: .84rem;
       color: #dce7fb;
       text-decoration: none;
+      white-space: nowrap;
+      transition: background .16s ease, border-color .16s ease, color .16s ease;
     }
+    .toc a:hover {
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.18);
+      color: #fff;
+    }
+    .toc a.is-active,
+    .toc a[aria-current="location"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    @media (max-width: 1340px) {
+      .hero-brand {
+        display: none;
+      }
+    }
+    @media (max-width: 720px) {
+      .toc {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .toc::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    /* Sections & universal scroll-margin */
     section {
       margin-top: 28px;
       padding: 20px;
@@ -112,35 +216,47 @@
       border-radius: 24px;
       box-shadow: var(--shadow);
     }
+    section:first-child {
+      margin-top: 0;
+    }
+    section[id] {
+      scroll-margin-top: var(--nav-offset);
+    }
     .section-head {
       display: flex;
-      align-items: end;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
       margin-bottom: 16px;
     }
     .section-head h2 {
       margin: 0;
-      font-size: clamp(1.05rem, .95rem + .8vw, 1.5rem);
+      font-size: clamp(1.08rem, .95rem + .8vw, 1.48rem);
       letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
     }
     .section-head p {
       margin: 6px 0 0;
       color: var(--muted);
-      font-size: .94rem;
+      font-size: .93rem;
+      line-height: 1.45;
     }
+
+    /* Grid & cards */
     .grid {
       display: grid;
       gap: var(--gap);
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      align-items: start;
+      align-items: stretch;
     }
     .card {
       grid-column: span 12;
+      display: flex;
+      flex-direction: column;
       padding: 0;
       text-align: left;
       text-decoration: none;
-      background: linear-gradient(180deg, rgba(24,34,53,.9), rgba(17,24,39,.94));
+      background: linear-gradient(180deg, rgba(24,34,53,.92), rgba(17,24,39,.96));
       border: 1px solid rgba(255,255,255,.08);
       border-radius: var(--radius);
       overflow: hidden;
@@ -150,8 +266,13 @@
     }
     .card:hover {
       transform: translateY(-2px);
-      border-color: rgba(125,211,252,.32);
-      box-shadow: 0 16px 34px rgba(0,0,0,.26);
+      border-color: rgba(125,211,252,.34);
+      box-shadow: 0 16px 34px rgba(0,0,0,.28);
+    }
+    .card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-color: rgba(125,211,252,.5);
     }
     .thumb {
       display: block;
@@ -163,31 +284,39 @@
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      align-items: start;
+      align-items: flex-start;
       padding: 12px 14px 14px;
+      margin-top: auto;
     }
     .title {
       font-size: .96rem;
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.25;
       letter-spacing: -.01em;
     }
     .caption {
       margin-top: 4px;
       color: var(--muted);
-      font-size: .78rem;
+      font-size: .79rem;
+      line-height: 1.4;
     }
     .dim {
       color: var(--muted);
-      font-size: .78rem;
+      font-size: .76rem;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
       padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Scan guide (previously broken inside unclosed .dim rule) */
     .scan-guide {
       margin-top: var(--gap);
       padding: 16px 18px;
       background: rgba(125,211,252,.06);
       border: 1px solid rgba(125,211,252,.16);
       border-radius: var(--radius);
+      font-variant-numeric: tabular-nums;
     }
     .scan-guide-grid {
       display: grid;
@@ -220,7 +349,8 @@
         grid-template-columns: 1fr;
       }
     }
-    }
+
+    /* Responsive column spans */
     .w-12 { grid-column: span 12; }
     .w-8 { grid-column: span 12; }
     .w-6 { grid-column: span 12; }
@@ -236,8 +366,9 @@
       .w-4 { grid-column: span 4; }
       .w-3 { grid-column: span 3; }
     }
+
     .card-link {
-      display: flex;
+      flex-direction: row;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
@@ -248,8 +379,8 @@
       flex-shrink: 0;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(125,211,252,.14);
-      border: 1px solid rgba(125,211,252,.35);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       color: var(--accent);
       font-size: .85rem;
       font-weight: 600;
@@ -265,103 +396,139 @@
         flex-wrap: wrap;
       }
     }
-	@media (min-width: 700px) {
-	  #sentiment .grid {
-		grid-template-columns: 1fr 1fr;
-		grid-template-areas:
-		  "fear vxv"
-		  "aaii aaii";
-		align-items: stretch;
-	  }
 
-	  #sentiment .card-fear {
-		grid-area: fear;
-	  }
+    @media (min-width: 700px) {
+      #sentiment .grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+          "fear vxv"
+          "aaii aaii";
+        align-items: stretch;
+      }
+      #sentiment .card-fear { grid-area: fear; }
+      #sentiment .card-aaii { grid-area: aaii; }
+      #sentiment .card-vxv  { grid-area: vxv; }
+    }
 
-	  #sentiment .card-aaii {
-		grid-area: aaii;
-	  }
-
-	  #sentiment .card-vxv {
-		grid-area: vxv;
-	  }
-	}
-	@media (min-width: 700px) {
-	  #breadth .grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		grid-template-areas:
-		  "ushl spx"
-		  "ushl compq"
-		  "nya indu";
-		gap: var(--gap);
-		align-items: stretch;
-	  }
-
-	  #breadth .card-ushl { grid-area: ushl !important; }
-	  #breadth .card-spx { grid-area: spx !important; }
-	  #breadth .card-compq { grid-area: compq !important; }
-	  #breadth .card-nya { grid-area: nya !important; }
-	  #breadth .card-indu { grid-area: indu !important; }
-	}
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 22px;
-      background: rgba(3, 7, 18, .82);
-      backdrop-filter: blur(8px);
+      background: rgba(3, 7, 18, .84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .18s ease, visibility 0s linear .18s;
     }
-    .lightbox.open { display: flex; }
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity .18s ease, visibility 0s linear 0s;
+    }
     .lightbox-panel {
       width: min(96vw, 1500px);
       max-height: 92vh;
+      display: flex;
+      flex-direction: column;
       background: linear-gradient(180deg, rgba(16,23,36,.98), rgba(12,18,29,.98));
-      border: 1px solid rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.12);
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+      box-shadow: 0 28px 70px rgba(0,0,0,.55);
+      transform: scale(.985) translateY(8px);
+      transition: transform .2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lightbox.open .lightbox-panel {
+      transform: scale(1) translateY(0);
     }
     .lightbox-top {
       display: flex;
       justify-content: space-between;
       gap: 14px;
       align-items: center;
-      padding: 14px 16px;
+      padding: 14px 18px;
       border-bottom: 1px solid rgba(255,255,255,.08);
+      flex-shrink: 0;
+    }
+    .lightbox-heading {
+      min-width: 0;
+    }
+    .lightbox-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .lightbox-title {
       font-weight: 700;
+      font-size: 1.02rem;
       letter-spacing: -.01em;
+    }
+    .lightbox-counter {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     .lightbox-sub {
       color: var(--muted);
       font-size: .84rem;
       margin-top: 3px;
+      line-height: 1.35;
     }
     .lightbox-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
     .lightbox-actions a,
     .lightbox-actions button {
-      border: 1px solid rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.12);
       background: rgba(255,255,255,.05);
       color: var(--text);
       border-radius: 999px;
-      padding: 9px 13px;
+      padding: 8px 13px;
+      font-size: .85rem;
+      font-weight: 550;
       text-decoration: none;
       cursor: pointer;
+      white-space: nowrap;
+      transition: background .16s ease, border-color .16s ease, color .16s ease;
+    }
+    .lightbox-actions a:hover,
+    .lightbox-actions button:hover {
+      background: rgba(255,255,255,.11);
+      border-color: rgba(255,255,255,.24);
+    }
+    .lightbox-actions a#lightboxLink {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .lightbox-actions a#lightboxLink:hover {
+      background: rgba(125,211,252,.22);
+      border-color: rgba(125,211,252,.6);
     }
     .lightbox-body {
       padding: 12px;
       overflow: auto;
-      max-height: calc(92vh - 78px);
+      flex: 1 1 auto;
+      min-height: 0;
       background: #0b1220;
     }
     .lightbox-body img {
@@ -378,8 +545,8 @@
       z-index: 2;
       width: 48px;
       height: 72px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(12,18,29,.72);
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(12,18,29,.78);
       color: var(--text);
       border-radius: 14px;
       cursor: pointer;
@@ -388,63 +555,125 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
     }
     .lightbox-nav:hover {
-      background: rgba(125,211,252,.16);
-      border-color: rgba(125,211,252,.45);
+      background: rgba(125,211,252,.18);
+      border-color: rgba(125,211,252,.5);
     }
-    .lightbox-nav.prev { left: 10px; }
-    .lightbox-nav.next { right: 10px; }
+    .lightbox-nav:active {
+      transform: translateY(-50%) scale(.96);
+    }
+    .lightbox-nav.prev { left: 12px; }
+    .lightbox-nav.next { right: 12px; }
     @media (max-width: 720px) {
       .lightbox-nav { display: none; }
-      .lightbox { padding: 12px; }
+      .lightbox { padding: 10px; }
+      .lightbox-top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+      .lightbox-actions {
+        justify-content: flex-start;
+      }
     }
-    #news, #funding, #sctr { scroll-margin-top: 240px; }
-    @media (min-width: 1100px) {
-      #news, #funding, #sctr { scroll-margin-top: 96px; }
+
+    /* News */
+    .news-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-variant-numeric: tabular-nums;
     }
-    .news-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
     .news-list li, .tv-block, .news-empty, .news-quiet {
       padding: 14px 16px;
       background: linear-gradient(180deg, rgba(24,34,53,.9), rgba(17,24,39,.94));
       border: 1px solid rgba(255,255,255,.08);
       border-radius: var(--radius);
     }
-    .news-list strong { display: block; font-size: 1.02rem; letter-spacing: -.01em; }
-    .news-list span, .news-source { display: block; margin-top: 6px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
-    .news-source a, .news-list a { color: var(--accent); }
-    .news-quiet { color: var(--muted); }
-    .news-empty { color: var(--muted); }
-    #sctr h3 { margin: 18px 0 8px; font-size: 1rem; }
-    .tv-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 8px; }
+    .news-list strong {
+      display: block;
+      font-size: 1.01rem;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+    }
+    .news-list span, .news-source {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.48;
+    }
+    .news-source a, .news-list a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+    .news-quiet, .news-empty { color: var(--muted); }
+
+    /* TradingView copy blocks */
+    .tv-block + .tv-block {
+      margin-top: 12px;
+    }
+    .tv-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: .88rem;
+      font-weight: 600;
+    }
     .tv-line {
       margin: 0;
+      max-height: 108px;
+      overflow-y: auto;
+      padding-right: 4px;
       white-space: pre-wrap;
       word-break: break-word;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: .78rem;
-      line-height: 1.45;
+      line-height: 1.5;
+      color: #cbd8ef;
     }
     .copy-btn {
-      border: 1px solid rgba(125,211,252,.35);
-      background: rgba(125,211,252,.14);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
       color: var(--accent);
       border-radius: 999px;
-      padding: 7px 12px;
+      padding: 6px 13px;
+      font-size: .82rem;
       cursor: pointer;
       font-weight: 650;
+      transition: background .16s ease, border-color .16s ease, color .16s ease;
     }
+    .copy-btn:hover {
+      background: rgba(125,211,252,.22);
+      border-color: rgba(125,211,252,.6);
+    }
+    .copy-btn.is-copied {
+      background: rgba(110,231,183,.16);
+      border-color: rgba(110,231,183,.5);
+      color: var(--positive);
+    }
+
+    /* Funding / Rates */
     .sctr-stack { display: grid; gap: 12px; }
     .rates-asof {
       margin: 0 0 14px;
       color: var(--muted);
-      font-size: .92rem;
+      font-size: .9rem;
       line-height: 1.45;
+      font-variant-numeric: tabular-nums;
     }
     .rates-alert {
       margin: 0 0 14px;
-      padding: 12px 14px 12px 32px;
+      padding: 12px 16px;
       background: rgba(251,191,36,.08);
       border: 1px solid rgba(251,191,36,.35);
       border-radius: 14px;
@@ -452,11 +681,15 @@
       font-size: .86rem;
       line-height: 1.45;
     }
+    ul.rates-alert {
+      padding-left: 32px;
+    }
     .rates-alert a { color: var(--accent); }
     .rates-stats {
       display: grid;
       gap: 12px;
       grid-template-columns: repeat(4, minmax(0, 1fr));
+      font-variant-numeric: tabular-nums;
     }
     .rates-stat {
       padding: 14px 16px 16px;
@@ -480,6 +713,7 @@
       font-weight: 760;
       letter-spacing: -.03em;
       line-height: 1.1;
+      font-variant-numeric: tabular-nums;
     }
     .rates-value span {
       display: inline-block;
@@ -492,6 +726,7 @@
       color: var(--muted);
       font-size: .82rem;
       line-height: 1.45;
+      font-variant-numeric: tabular-nums;
     }
     .rates-stale {
       color: #fde68a;
@@ -512,7 +747,12 @@
       margin: 6px 4px 0;
       font-weight: 700;
     }
-    .rates-chart svg { display: block; width: 100%; height: auto; }
+    .rates-chart svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-variant-numeric: tabular-nums;
+    }
     .rates-tables {
       display: grid;
       gap: 16px;
@@ -520,25 +760,44 @@
       margin-top: 16px;
     }
     .rates-table-wrap {
-      padding: 12px 12px 4px;
+      padding: 12px 12px 6px;
       background: rgba(255,255,255,.03);
       border: 1px solid rgba(255,255,255,.08);
       border-radius: var(--radius);
       overflow-x: auto;
     }
     .rates-table-wrap h3 { margin: 4px 4px 8px; font-size: .95rem; }
-    .rates-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    .rates-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .86rem;
+      font-variant-numeric: tabular-nums;
+    }
     .rates-table th {
       text-align: left;
       color: var(--muted);
       font-weight: 650;
-      font-size: .76rem;
-      letter-spacing: .02em;
+      font-size: .75rem;
+      letter-spacing: .03em;
+      text-transform: uppercase;
     }
     .rates-table th, .rates-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
       white-space: nowrap;
+    }
+    .rates-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .rates-table tbody tr:nth-child(even) {
+      background: rgba(255,255,255,.02);
+    }
+    .rates-table tbody tr:hover {
+      background: rgba(125,211,252,.07);
+    }
+    #funding .rates-table th:not(:first-child),
+    #funding .rates-table td:not(:first-child) {
+      text-align: right;
     }
     .rates-defs {
       margin-top: 16px;
@@ -547,37 +806,237 @@
       line-height: 1.5;
     }
     .rates-defs p { margin: 0 0 8px; }
-    .rates-defs a { color: var(--accent); }
+    .rates-defs a { color: var(--accent); text-underline-offset: 3px; }
+
+    /* SCTR section scannability */
+    #sctr h3 {
+      margin: 22px 0 10px;
+      font-size: .98rem;
+      letter-spacing: -.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sctr-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .sctr-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 4px;
+    }
+    .sctr-filter-input {
+      flex: 1 1 240px;
+      max-width: 380px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(11,18,32,.75);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--text);
+      font-size: .86rem;
+      transition: border-color .16s ease, background .16s ease;
+    }
+    .sctr-filter-input::placeholder {
+      color: var(--muted);
+    }
+    .sctr-filter-input:focus {
+      border-color: var(--accent-border);
+      background: rgba(11,18,32,.95);
+    }
+    .sctr-filter-clear {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-size: .8rem;
+      cursor: pointer;
+      transition: background .16s ease, color .16s ease, border-color .16s ease;
+    }
+    .sctr-filter-clear:hover {
+      background: rgba(255,255,255,.1);
+      color: var(--text);
+      border-color: rgba(255,255,255,.22);
+    }
+    .sctr-filter-status {
+      color: var(--muted);
+      font-size: .82rem;
+      font-variant-numeric: tabular-nums;
+    }
+    #sctr .rates-table-wrap {
+      padding: 0;
+      max-height: 440px;
+      overflow: auto;
+      background: rgba(11,18,32,.48);
+    }
+    #sctr .rates-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #141e31;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    #sctr .rates-table td:first-child {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .83rem;
+      font-weight: 650;
+      color: #f1f5ff;
+      letter-spacing: .01em;
+    }
+    .sym-exch {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: .76rem;
+    }
+    #sctr .rates-table.is-sctr-grid th:nth-child(2),
+    #sctr .rates-table.is-sctr-grid td:nth-child(2) {
+      text-align: right;
+      width: 82px;
+    }
+    #sctr .rates-table.is-sctr-grid td:nth-child(2) {
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .sctr-score-pill {
+      display: inline-block;
+      min-width: 44px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-align: right;
+      background: rgba(125,211,252,.08);
+    }
+    .sctr-score-pill.is-top {
+      background: rgba(110,231,183,.14);
+      color: var(--positive);
+    }
+    #sctr .rates-table.is-sctr-grid td:nth-child(3) {
+      color: var(--text);
+      white-space: normal;
+      min-width: 180px;
+    }
+    #sctr .rates-table.is-sctr-grid td:nth-child(4) {
+      color: var(--muted);
+      white-space: normal;
+      min-width: 210px;
+    }
+    .sector-primary {
+      color: #cdd9ee;
+      font-weight: 550;
+    }
+    .sector-sep {
+      color: rgba(156,175,201,.5);
+      margin: 0 4px;
+    }
+    #sctr .rates-table.is-finviz-grid td:first-child {
+      width: 110px;
+      color: var(--accent);
+    }
+    #sctr .rates-table.is-finviz-grid td:nth-child(2) {
+      white-space: normal;
+    }
+    .sctr-themes-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .sctr-themes-label {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      min-width: 84px;
+    }
+    .theme-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.04);
+      color: #dce7fb;
+      font-size: .8rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .theme-chip:hover {
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.22);
+    }
+    .theme-chip.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .theme-chip-count {
+      color: var(--muted);
+      font-size: .74rem;
+    }
+    .theme-chip.is-active .theme-chip-count {
+      color: var(--accent);
+    }
+
     @media (max-width: 900px) {
       .rates-stats, .rates-tables { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
+      .wrap { padding: 18px 0 44px; }
+      section { padding: 16px; border-radius: 20px; margin-top: 20px; }
       .rates-stats, .rates-tables { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to dashboard</a>
 
-	<header class="hero" id="hero">
-	  <div class="hero-inner">
-		<div class="hero-top" id="heroTop">
-		  <h1>Market Dashboard</h1>
-		  <div class="sub">A single-page visual briefing arranged from price action to sentiment, breadth, market health, and upcoming macro events. Click a chart to enlarge it, then browse with ←/→ keys, the Prev/Next controls, or a swipe — use Open source site for the landing page.</div>
-		</div>
-		<nav class="toc">
-		  <a href="#news">1. News</a>
-		  <a href="#performance">2. Market Performance</a>
-		  <a href="#monitor">3. Market Monitor</a>
-      <a href="#sentiment">4. Market Sentiment</a>
-      <a href="#breadth">5. Market Breadth</a>
-		  <a href="#calendar">6. Economic Calendar</a>
-		  <a href="#funding">7. Funding</a>
-		  <a href="#sctr">8. SCTR leaders</a>
-		</nav>
-	  </div>
-	</header>
-  <main class="wrap">
+  <header class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-top" id="heroTop">
+        <h1>Market Dashboard</h1>
+        <div class="sub">A single-page visual briefing arranged from price action to sentiment, breadth, market health, and upcoming macro events. Click a chart to enlarge it, then browse with ←/→ keys, the Prev/Next controls, or a swipe — use Open source site for the landing page.</div>
+      </div>
+      <div class="toc-row">
+        <a class="hero-brand" href="#top" aria-label="Back to top of Market Dashboard">Market Dashboard</a>
+        <nav class="toc" aria-label="Dashboard sections">
+          <a href="#news">1. News</a>
+          <a href="#performance">2. Market Performance</a>
+          <a href="#monitor">3. Market Monitor</a>
+          <a href="#sentiment">4. Market Sentiment</a>
+          <a href="#breadth">5. Market Breadth</a>
+          <a href="#calendar">6. Economic Calendar</a>
+          <a href="#funding">7. Funding</a>
+          <a href="#sctr">8. SCTR leaders</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
     <section id="news">
       <div class="section-head"><div><h2>1. News</h2><p>Five market stories for the US equity session. Each line is why it matters for the tape.</p></div></div>
       <!-- NEWS:START -->
@@ -588,35 +1047,35 @@
     <section id="performance">
       <div class="section-head"><div><h2>2. Market Performance</h2><p>Broad tape view through the major ETFs, then daily and weekly participation via the heat maps.</p></div></div>
       <div class="grid">
-                <button class="card w-3 js-open" data-title="Uptrend Switch" data-dim="Only go long when price is in uptrend" data-img="screenshots/switch.png" data-link="https://schrts.co/SjsGkuvI">
+        <button type="button" class="card w-4 js-open" data-title="Uptrend Switch" data-dim="Only go long when price is in uptrend" data-img="screenshots/switch.png" data-link="https://schrts.co/SjsGkuvI">
           <img class="thumb" src="screenshots/switch.png" alt="Uptrend switch chart" width="2137" height="600">
           <div class="meta"><div><div class="title">Uptrend Switch</div><div class="caption">Only go long when price is in uptrend</div></div><div class="dim">Schrts</div></div>
         </button>
-        <button class="card w-3 js-open" data-title="SPY" data-dim="S&P 500 ETF daily view" data-img="screenshots/spy.png" data-link="https://schrts.co/uicBsKei">
+        <button type="button" class="card w-4 js-open" data-title="SPY" data-dim="S&P 500 ETF daily view" data-img="screenshots/spy.png" data-link="https://schrts.co/uicBsKei">
           <img class="thumb" src="screenshots/spy.png" alt="SPY chart" width="2137" height="600">
           <div class="meta"><div><div class="title">SPY</div><div class="caption">S&P 500 ETF daily view</div></div><div class="dim">Schrts</div></div>
         </button>
-        <button class="card w-3 js-open" data-title="QQQ" data-dim="Nasdaq-100 ETF daily view" data-img="screenshots/qqq.png" data-link="https://schrts.co/mtWYdKfF">
+        <button type="button" class="card w-4 js-open" data-title="QQQ" data-dim="Nasdaq-100 ETF daily view" data-img="screenshots/qqq.png" data-link="https://schrts.co/mtWYdKfF">
           <img class="thumb" src="screenshots/qqq.png" alt="QQQ chart" width="2137" height="600">
           <div class="meta"><div><div class="title">QQQ</div><div class="caption">Nasdaq-100 ETF daily view</div></div><div class="dim">Schrts</div></div>
         </button>
-        <button class="card w-3 js-open" data-title="DIA" data-dim="Dow Jones ETF daily view" data-img="screenshots/dia.png" data-link="https://schrts.co/KPeRTRYU">
+        <button type="button" class="card w-4 js-open" data-title="DIA" data-dim="Dow Jones ETF daily view" data-img="screenshots/dia.png" data-link="https://schrts.co/KPeRTRYU">
           <img class="thumb" src="screenshots/dia.png" alt="DIA chart" width="2137" height="600">
           <div class="meta"><div><div class="title">DIA</div><div class="caption">Dow Jones ETF daily view</div></div><div class="dim">Schrts</div></div>
         </button>
-        <button class="card w-3 js-open" data-title="IWM" data-dim="Russell 2000 ETF daily view" data-img="screenshots/iwm.png" data-link="https://schrts.co/CrwKStpH">
+        <button type="button" class="card w-4 js-open" data-title="IWM" data-dim="Russell 2000 ETF daily view" data-img="screenshots/iwm.png" data-link="https://schrts.co/CrwKStpH">
           <img class="thumb" src="screenshots/iwm.png" alt="IWM chart" width="2137" height="600">
           <div class="meta"><div><div class="title">IWM</div><div class="caption">Russell 2000 ETF daily view</div></div><div class="dim">Schrts</div></div>
         </button>
-        <button class="card w-3 js-open" data-title="MDY" data-dim="S&P MidCap 400 ETF daily view" data-img="screenshots/mdy.png" data-link="https://schrts.co/VIdQFaRY">
+        <button type="button" class="card w-4 js-open" data-title="MDY" data-dim="S&P MidCap 400 ETF daily view" data-img="screenshots/mdy.png" data-link="https://schrts.co/VIdQFaRY">
           <img class="thumb" src="screenshots/mdy.png" alt="MDY chart" width="2137" height="600">
           <div class="meta"><div><div class="title">MDY</div><div class="caption">S&P MidCap 400 ETF daily view</div></div><div class="dim">Schrts</div></div>
         </button>
-        <button class="card w-6 js-open" data-title="Heatmap (D)" data-dim="Daily Change Sector & Industry Heatmap" data-img="screenshots/heatmap_d.png" data-link="https://finviz.com/map?colorscale=colorblind">
+        <button type="button" class="card w-6 js-open" data-title="Heatmap (D)" data-dim="Daily Change Sector & Industry Heatmap" data-img="screenshots/heatmap_d.png" data-link="https://finviz.com/map?colorscale=colorblind">
           <img class="thumb" src="screenshots/heatmap_d.png" alt="Finviz daily heat map" width="1552" height="862">
           <div class="meta"><div><div class="title">Heatmap (D)</div><div class="caption">Daily Change Sector & Industry Heatmap</div></div><div class="dim">Finviz</div></div>
         </button>
-        <button class="card w-6 js-open" data-title="Heatmap (W)" data-dim="Weekly Change Sector & Industry Heatmap" data-img="screenshots/heatmap_w.png" data-link="https://finviz.com/map?st=w1&colorscale=colorblind">
+        <button type="button" class="card w-6 js-open" data-title="Heatmap (W)" data-dim="Weekly Change Sector & Industry Heatmap" data-img="screenshots/heatmap_w.png" data-link="https://finviz.com/map?st=w1&colorscale=colorblind">
           <img class="thumb" src="screenshots/heatmap_w.png" alt="Finviz weekly heat map" width="1552" height="862">
           <div class="meta"><div><div class="title">Heatmap (W)</div><div class="caption">Weekly Change Sector & Industry Heatmap</div></div><div class="dim">Finviz</div></div>
         </button>
@@ -695,13 +1154,13 @@
     <section id="breadth">
       <div class="section-head"><div><h2>5. Market Breadth</h2><p>Headline participation and index-level internals.</p></div></div>
       <div class="grid">
-        <button class="card w-6 js-open" data-title="US New Highs-New Lows Index & Advance-Decline Line" data-dim="Positive net new highs show broad market strength and a healthy bull market" data-img="screenshots/ushl.png" data-link="https://stockcharts.com/sc3/ui/?s=%24USHL&id=p77545961209">
+        <button type="button" class="card w-6 js-open" data-title="US New Highs-New Lows Index & Advance-Decline Line" data-dim="Positive net new highs show broad market strength and a healthy bull market" data-img="screenshots/ushl.png" data-link="https://stockcharts.com/sc3/ui/?s=%24USHL&id=p77545961209">
           <img class="thumb" src="screenshots/ushl.png" alt="US high-low breadth chart" width="900" height="811">
-          <div class="meta"><div><div class="title">US New Highs-New Lows</div><div class="caption">Positive net new highs show broad market strength</div></div><div class="dim">Stockcharts</div></div>
+          <div class="meta"><div><div class="title">US New Highs-New Lows</div><div class="caption">Positive net new highs show broad market strength</div></div><div class="dim">StockCharts</div></div>
         </button>
-        <button class="card w-12 js-open" data-title="SPX Percent of Stocks Above 50/200 MA" data-dim="Short-term overbought/oversold read and primary macro regime" data-img="screenshots/abv50200_SP500.png" data-link="https://stockcharts.com/sc3/ui/?s=%24SPX&id=p67949611453">
+        <button type="button" class="card w-6 js-open" data-title="SPX Percent of Stocks Above 50/200 MA" data-dim="Short-term overbought/oversold read and primary macro regime" data-img="screenshots/abv50200_SP500.png" data-link="https://stockcharts.com/sc3/ui/?s=%24SPX&id=p67949611453">
           <img class="thumb" src="screenshots/abv50200_SP500.png" alt="S&P 500 above 50 and 200 day average" width="990" height="817">
-          <div class="meta"><div><div class="title">SPX % Above 50/200 MA</div><div class="caption">Short-term overbought/oversold read and primary macro regime</div></div><div class="dim">Stockcharts</div></div>
+          <div class="meta"><div><div class="title">SPX % Above 50/200 MA</div><div class="caption">Short-term overbought/oversold read and primary macro regime</div></div><div class="dim">StockCharts</div></div>
         </button>
       </div>
     </section>
@@ -742,23 +1201,26 @@
     </section>
   </main>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-describedby="lightboxSub" aria-hidden="true">
     <button type="button" class="lightbox-nav prev" id="lightboxSidePrev" aria-label="Previous screenshot">‹</button>
     <button type="button" class="lightbox-nav next" id="lightboxSideNext" aria-label="Next screenshot">›</button>
     <div class="lightbox-panel">
       <div class="lightbox-top">
-        <div>
-          <div class="lightbox-title" id="lightboxTitle">Image</div>
+        <div class="lightbox-heading">
+          <div class="lightbox-title-row">
+            <div class="lightbox-title" id="lightboxTitle">Image</div>
+            <span class="lightbox-counter" id="lightboxCounter" aria-live="polite"></span>
+          </div>
           <div class="lightbox-sub" id="lightboxSub">Dimensions</div>
         </div>
         <div class="lightbox-actions">
           <button type="button" id="lightboxPrev" aria-label="Previous screenshot">← Prev</button>
           <button type="button" id="lightboxNext" aria-label="Next screenshot">Next →</button>
-          <a id="lightboxLink" href="#" target="_blank" rel="noopener noreferrer">Open source site</a>
-          <button type="button" id="lightboxClose">Close</button>
+          <a id="lightboxLink" href="#" target="_blank" rel="noopener noreferrer">Open source site ↗</a>
+          <button type="button" id="lightboxClose" aria-label="Close expanded chart">Close</button>
         </div>
       </div>
-      <div class="lightbox-body">
+      <div class="lightbox-body" id="lightboxBody">
         <img id="lightboxImg" src="" alt="Expanded dashboard image">
       </div>
     </div>
@@ -766,8 +1228,10 @@
 
   <script>
     const lightbox = document.getElementById('lightbox');
+    const lightboxBody = document.getElementById('lightboxBody');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxCounter = document.getElementById('lightboxCounter');
     const lightboxSub = document.getElementById('lightboxSub');
     const lightboxLink = document.getElementById('lightboxLink');
     const lightboxClose = document.getElementById('lightboxClose');
@@ -777,20 +1241,42 @@
     const lightboxSideNext = document.getElementById('lightboxSideNext');
     const cards = [...document.querySelectorAll('.js-open')];
     let currentIndex = 0;
+    let lastFocusedElement = null;
     let touchStartX = 0;
     let touchStartY = 0;
 
-    function showAt(index) {
+    function getLightboxFocusables() {
+      return [...lightbox.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => !el.disabled && el.offsetParent !== null);
+    }
+
+    function showAt(index, { moveFocus = false } = {}) {
       if (!cards.length) return;
+      const wasOpen = lightbox.classList.contains('open');
+      if (!wasOpen) {
+        lastFocusedElement = document.activeElement;
+      }
       const n = cards.length;
       currentIndex = ((index % n) + n) % n;
       const card = cards[currentIndex];
+      const thumb = card.querySelector('img');
       lightboxImg.src = card.dataset.img;
+      lightboxImg.alt = (thumb && thumb.alt) ? `${thumb.alt} (expanded)` : (card.dataset.title || 'Expanded dashboard chart');
       lightboxTitle.textContent = card.dataset.title;
+      lightboxCounter.textContent = `${currentIndex + 1} / ${n}`;
       lightboxSub.textContent = card.dataset.dim;
       lightboxLink.href = card.dataset.link;
+      lightboxBody.scrollTop = 0;
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lightbox-open');
+      if (moveFocus || !wasOpen) {
+        requestAnimationFrame(() => {
+          if (lightbox.classList.contains('open')) {
+            lightboxClose.focus({ preventScroll: true });
+          }
+        });
+      }
     }
 
     function prevLightbox() {
@@ -802,12 +1288,18 @@
     }
 
     cards.forEach((card, index) => {
-      card.addEventListener('click', () => showAt(index));
+      card.addEventListener('click', () => showAt(index, { moveFocus: true }));
     });
 
     function closeLightbox() {
+      if (!lightbox.classList.contains('open')) return;
       lightbox.classList.remove('open');
       lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lightbox-open');
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus({ preventScroll: true });
+      }
+      lastFocusedElement = null;
     }
 
     lightboxClose.addEventListener('click', closeLightbox);
@@ -830,15 +1322,36 @@
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
     });
+
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      else if (e.key === 'ArrowLeft') {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeLightbox();
+      } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         prevLightbox();
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         nextLightbox();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        showAt(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        showAt(cards.length - 1);
+      } else if (e.key === 'Tab') {
+        const focusables = getLightboxFocusables();
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !lightbox.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !lightbox.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
 
@@ -856,54 +1369,274 @@
       if (dx < 0) nextLightbox();
       else prevLightbox();
     }, { passive: true });
-	
-	const hero = document.getElementById('hero');
 
-	const HERO_COLLAPSE_Y = 220;
-	const HERO_EXPAND_Y = 70;
+    // Sticky hero collapse, dynamic scroll-margin offset, and TOC scroll-spy
+    const hero = document.getElementById('hero');
+    const tocLinks = [...document.querySelectorAll('.toc a[href^="#"]')];
+    const navSections = tocLinks
+      .map((link) => document.getElementById(link.getAttribute('href').slice(1)))
+      .filter((sec) => sec && !sec.hidden);
 
-	let heroPinnedOpen = false;
-	let heroCollapsed = false;
-	let ticking = false;
+    const HERO_COLLAPSE_Y = 180;
+    const HERO_EXPAND_Y = 60;
+    let heroCollapsed = false;
+    let scrollTicking = false;
 
-	function applyHeroState() {
-	  hero.classList.toggle('is-collapsed', heroCollapsed && !heroPinnedOpen);
-	}
+    const tocRow = hero.querySelector('.toc-row');
 
-	function updateHeroState() {
-	  const y = window.scrollY;
+    function syncNavOffset() {
+      if (!tocRow) return;
+      // Use collapsed header height (toc-row + 18px vertical padding + 1px border + 18px breathing room)
+      const collapsedHeight = Math.ceil(tocRow.getBoundingClientRect().height) + 38;
+      document.documentElement.style.setProperty('--nav-offset', `${collapsedHeight}px`);
+    }
 
-	  if (!heroPinnedOpen) {
-		if (!heroCollapsed && y >= HERO_COLLAPSE_Y) {
-		  heroCollapsed = true;
-		} else if (heroCollapsed && y <= HERO_EXPAND_Y) {
-		  heroCollapsed = false;
-		}
-	  }
-	  applyHeroState();
-	  ticking = false;
-	}
+    if (tocRow && typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(syncNavOffset).observe(tocRow);
+    }
 
-	window.addEventListener('scroll', () => {
-	  if (!ticking) {
-		ticking = true;
-		requestAnimationFrame(updateHeroState);
-	  }
-	}, { passive: true });
+    function setActiveTocLink(activeId) {
+      tocLinks.forEach((link) => {
+        const isMatch = link.getAttribute('href') === `#${activeId}`;
+        link.classList.toggle('is-active', isMatch);
+        if (isMatch) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
 
-	hero.addEventListener('mouseenter', () => {
-	  if (heroCollapsed) {
-		heroPinnedOpen = true;
-		applyHeroState();
-	  }
-	});
+    function updateScrollUI() {
+      const y = window.scrollY;
+      if (!heroCollapsed && y >= HERO_COLLAPSE_Y) {
+        heroCollapsed = true;
+      } else if (heroCollapsed && y <= HERO_EXPAND_Y) {
+        heroCollapsed = false;
+      }
+      hero.classList.toggle('is-collapsed', heroCollapsed);
 
-	hero.addEventListener('mouseleave', () => {
-	  heroPinnedOpen = false;
-	  applyHeroState();
-	});
+      const offset = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-offset'), 10) || 88) + 24;
+      let activeId = navSections[0] ? navSections[0].id : '';
+      for (const sec of navSections) {
+        if (sec.getBoundingClientRect().top <= offset) {
+          activeId = sec.id;
+        } else {
+          break;
+        }
+      }
+      if (activeId) setActiveTocLink(activeId);
+      scrollTicking = false;
+    }
 
-	updateHeroState();
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollUI);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      syncNavOffset();
+      updateScrollUI();
+    }, { passive: true });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    tocLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        const target = href ? document.getElementById(href.slice(1)) : null;
+        if (!target || !tocRow) return;
+        e.preventDefault();
+        syncNavOffset();
+        const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-offset'), 10) || 68;
+        let finalTop = 0;
+        if (target !== navSections[0]) {
+          const heroNow = hero.getBoundingClientRect().height;
+          const heroCollapsedEst = Math.ceil(tocRow.getBoundingClientRect().height) + 19;
+          const rawTop = target.getBoundingClientRect().top + window.scrollY;
+          const willCollapse = !heroCollapsed && (rawTop - offset) >= HERO_COLLAPSE_Y;
+          const delta = willCollapse ? Math.max(0, heroNow - heroCollapsedEst) : 0;
+          finalTop = Math.max(0, Math.round(rawTop - delta - offset));
+        }
+        if (history.pushState) {
+          history.pushState(null, '', href);
+        }
+        window.scrollTo({
+          top: finalTop,
+          behavior: reducedMotion.matches ? 'auto' : 'smooth',
+        });
+      });
+    });
+
+    syncNavOffset();
+    updateScrollUI();
+
+    // Progressive enhancement for SCTR tables & themes (preserves render-sctr.js output)
+    function enhanceSctrSection() {
+      const sctr = document.getElementById('sctr');
+      if (!sctr) return;
+      const tables = [...sctr.querySelectorAll('table.rates-table')];
+      if (!tables.length) return;
+
+      const filterableTables = [];
+      tables.forEach((table) => {
+        const headers = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim().toLowerCase());
+        const isSctrGrid = headers.length === 4 && headers[1] === 'sctr';
+        const isFinvizGrid = headers.length === 2 && headers[0] === 'ticker';
+        if (isSctrGrid) table.classList.add('is-sctr-grid');
+        if (isFinvizGrid) table.classList.add('is-finviz-grid');
+
+        const rows = [...table.querySelectorAll('tbody tr')].filter((tr) => tr.cells.length > 1);
+        rows.forEach((tr) => {
+          const symCell = tr.cells[0];
+          const rawSym = symCell.textContent.trim();
+          if (isSctrGrid && rawSym.includes(':')) {
+            const [exch, ticker] = rawSym.split(':');
+            symCell.textContent = '';
+            const exchSpan = document.createElement('span');
+            exchSpan.className = 'sym-exch';
+            exchSpan.textContent = `${exch}:`;
+            symCell.append(exchSpan, document.createTextNode(ticker));
+          }
+
+          if (isSctrGrid && tr.cells[1]) {
+            const scoreVal = parseFloat(tr.cells[1].textContent.trim());
+            const pill = document.createElement('span');
+            pill.className = `sctr-score-pill${scoreVal >= 99 ? ' is-top' : ''}`;
+            pill.textContent = tr.cells[1].textContent.trim();
+            tr.cells[1].textContent = '';
+            tr.cells[1].appendChild(pill);
+          }
+
+          if (isSctrGrid && tr.cells[3]) {
+            const rawSector = tr.cells[3].textContent.trim();
+            if (rawSector.includes(' / ')) {
+              const [sector, industry] = rawSector.split(' / ');
+              tr.cells[3].textContent = '';
+              const secSpan = document.createElement('span');
+              secSpan.className = 'sector-primary';
+              secSpan.textContent = sector;
+              const sepSpan = document.createElement('span');
+              sepSpan.className = 'sector-sep';
+              sepSpan.textContent = '/';
+              tr.cells[3].append(secSpan, sepSpan, document.createTextNode(industry));
+            }
+          }
+          tr.dataset.searchText = tr.textContent.toLowerCase();
+        });
+
+        // Attach count badge to preceding h3
+        const wrap = table.closest('.rates-table-wrap');
+        const heading = wrap && wrap.previousElementSibling && wrap.previousElementSibling.tagName === 'H3'
+          ? wrap.previousElementSibling
+          : null;
+        let countBadge = null;
+        if (heading) {
+          countBadge = document.createElement('span');
+          countBadge.className = 'sctr-count';
+          countBadge.textContent = String(rows.length);
+          heading.appendChild(countBadge);
+        }
+        filterableTables.push({ rows, countBadge, total: rows.length });
+      });
+
+      // Build compact filter toolbar before the first h3
+      const firstH3 = sctr.querySelector('h3');
+      if (!firstH3) return;
+
+      const toolbar = document.createElement('div');
+      toolbar.className = 'sctr-toolbar';
+      const input = document.createElement('input');
+      input.type = 'search';
+      input.className = 'sctr-filter-input';
+      input.placeholder = 'Filter symbols, names, sectors, or industries…';
+      input.setAttribute('aria-label', 'Filter SCTR and Finviz tables');
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'sctr-filter-clear';
+      clearBtn.textContent = 'Clear';
+      clearBtn.hidden = true;
+
+      const status = document.createElement('span');
+      status.className = 'sctr-filter-status';
+      status.setAttribute('aria-live', 'polite');
+
+      toolbar.append(input, clearBtn, status);
+      firstH3.parentNode.insertBefore(toolbar, firstH3);
+
+      const themeChips = [];
+
+      function applySctrFilter(query) {
+        const q = query.trim().toLowerCase();
+        let shownTotal = 0;
+        let grandTotal = 0;
+        filterableTables.forEach(({ rows, countBadge, total }) => {
+          grandTotal += total;
+          let shown = 0;
+          rows.forEach((tr) => {
+            const match = !q || tr.dataset.searchText.includes(q);
+            tr.hidden = !match;
+            if (match) shown += 1;
+          });
+          shownTotal += shown;
+          if (countBadge) {
+            countBadge.textContent = q ? `${shown} / ${total}` : String(total);
+          }
+        });
+        clearBtn.hidden = !q;
+        status.textContent = q ? `Showing ${shownTotal} of ${grandTotal} rows` : '';
+        themeChips.forEach((chip) => {
+          chip.classList.toggle('is-active', q && chip.dataset.term.toLowerCase() === q);
+        });
+      }
+
+      input.addEventListener('input', () => applySctrFilter(input.value));
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        applySctrFilter('');
+        input.focus();
+      });
+
+      // Convert Themes paragraphs ("Sectors: ...", "Industries: ...") into clickable chips
+      [...sctr.querySelectorAll('p.news-source')].forEach((p) => {
+        const raw = p.textContent.trim();
+        const match = raw.match(/^(Sectors|Industries):\s*(.+)$/);
+        if (!match) return;
+        const [, label, itemsText] = match;
+        const items = itemsText.split(/,\s*/).map((part) => {
+          const m = part.match(/^(.+?)\s*\((\d+)\)$/);
+          return m ? { term: m[1].trim(), count: m[2] } : null;
+        }).filter(Boolean);
+        if (!items.length) return;
+
+        const group = document.createElement('div');
+        group.className = 'sctr-themes-group';
+        const labelEl = document.createElement('span');
+        labelEl.className = 'sctr-themes-label';
+        labelEl.textContent = label;
+        group.appendChild(labelEl);
+
+        items.forEach(({ term, count }) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'theme-chip';
+          chip.dataset.term = term;
+          chip.innerHTML = '';
+          const countEl = document.createElement('span');
+          countEl.className = 'theme-chip-count';
+          countEl.textContent = count;
+          chip.append(document.createTextNode(term), countEl);
+          chip.addEventListener('click', () => {
+            const nextVal = input.value.trim().toLowerCase() === term.toLowerCase() ? '' : term;
+            input.value = nextVal;
+            applySctrFilter(nextVal);
+          });
+          themeChips.push(chip);
+          group.appendChild(chip);
+        });
+
+        p.replaceWith(group);
+      });
+    }
 
     async function loadScanHistory() {
       try {
@@ -1031,13 +1764,22 @@
       const text = node ? node.textContent.trim() : '';
       if (!text || !navigator.clipboard) return;
       navigator.clipboard.writeText(text).then(() => {
-        const original = button.textContent;
-        button.textContent = 'Copied';
-        setTimeout(() => { button.textContent = original; }, 1600);
+        const original = button.dataset.originalLabel || button.textContent;
+        button.dataset.originalLabel = original;
+        button.textContent = 'Copied ✓';
+        button.classList.add('is-copied');
+        clearTimeout(button._copyTimer);
+        button._copyTimer = setTimeout(() => {
+          button.textContent = original;
+          button.classList.remove('is-copied');
+        }, 1600);
       }).catch(() => {});
     });
 
-    document.addEventListener('DOMContentLoaded', loadScanHistory);
+    document.addEventListener('DOMContentLoaded', () => {
+      enhanceSctrSection();
+      loadScanHistory();
+    });
   </script>
 </body>
 </html>
