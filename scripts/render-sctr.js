@@ -188,15 +188,16 @@ function render(data) {
   const finviz = data.finviz_status === 'ok'
     ? `<h3>Finviz top 40</h3>${table(['Ticker', 'Company'], data.finviz_top40.map((row) => [row.symbol, row.name]))}`
     : '';
-  return header
+  const themes = '<h3>Themes</h3>'
+    + (themeLine('Sectors', data.themes.top_sectors) || '<p class="news-empty">No sector labels on the scraped rows.</p>')
+    + themeLine('Industries', data.themes.top_industries);
+  return themes
+    + header
     + merged
     + '<h3>Large cap SCTR above 96</h3>'
     + sctrTable(data.large_cap)
     + '<h3>Mid cap SCTR above 96</h3>'
     + sctrTable(data.mid_cap)
-    + '<h3>Themes</h3>'
-    + (themeLine('Sectors', data.themes.top_sectors) || '<p class="news-empty">No sector labels on the scraped rows.</p>')
-    + themeLine('Industries', data.themes.top_industries)
     + finviz
     + '<h3>Separate TradingView lines</h3>'
     + copyBlock('tv-large', 'Large cap', data.tv_large_cap)
