@@ -1,4 +1,856 @@
 {
-  "status": "stale",
-  "scraped_at_shanghai": "2026-12-16 17:38:11 Asia/Shanghai"
+  "rankings_date": "16 Dec 2026, 6:16 PM",
+  "scraped_at_shanghai": "2026-12-17 09:56:37 Asia/Shanghai",
+  "status": "ok",
+  "counts": {
+    "large_cap": 34,
+    "mid_cap": 48,
+    "finviz": 40
+  },
+  "large_cap": [
+    {
+      "symbol": "MRNA",
+      "sctr": 99.9,
+      "name": "Moderna Inc.",
+      "sector_industry": "Health Care / Pharmaceuticals",
+      "tv_symbol": "NASDAQ:MRNA"
+    },
+    {
+      "symbol": "GKOS",
+      "sctr": 99.7,
+      "name": "Glaukos Corp.",
+      "sector_industry": "Health Care / Medical Equipment",
+      "tv_symbol": "NYSE:GKOS"
+    },
+    {
+      "symbol": "ZS",
+      "sctr": 99.6,
+      "name": "Zscaler, Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:ZS"
+    },
+    {
+      "symbol": "INSM",
+      "sctr": 99.5,
+      "name": "Insmed Inc.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:INSM"
+    },
+    {
+      "symbol": "GMAB",
+      "sctr": 99.4,
+      "name": "Genmab A/S",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:GMAB"
+    },
+    {
+      "symbol": "PANW",
+      "sctr": 99.3,
+      "name": "Palo Alto Networks Inc.",
+      "sector_industry": "Technology / Telecom Equipment",
+      "tv_symbol": "NASDAQ:PANW"
+    },
+    {
+      "symbol": "KYMR",
+      "sctr": 99.2,
+      "name": "Kymera Therapeutics Inc.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:KYMR"
+    },
+    {
+      "symbol": "OKTA",
+      "sctr": 99.1,
+      "name": "Okta, Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:OKTA"
+    },
+    {
+      "symbol": "SN",
+      "sctr": 99,
+      "name": "SharkNinja Inc.",
+      "sector_industry": "Consumer Discretionary / Durable Household Products",
+      "tv_symbol": "NYSE:SN"
+    },
+    {
+      "symbol": "CHYM",
+      "sctr": 98.8,
+      "name": "Chime Financial Inc.",
+      "sector_industry": "Financial / Consumer Finance",
+      "tv_symbol": "NASDAQ:CHYM"
+    },
+    {
+      "symbol": "SAIL",
+      "sctr": 98.7,
+      "name": "Sailpoint Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:SAIL"
+    },
+    {
+      "symbol": "CRL",
+      "sctr": 98.6,
+      "name": "Charles River Laboratorie",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NYSE:CRL"
+    },
+    {
+      "symbol": "DOCU",
+      "sctr": 98.5,
+      "name": "Docusign, Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:DOCU"
+    },
+    {
+      "symbol": "LSCC",
+      "sctr": 98.4,
+      "name": "Lattice Semiconductor Corp.",
+      "sector_industry": "Technology / Semiconductors",
+      "tv_symbol": "NASDAQ:LSCC"
+    },
+    {
+      "symbol": "PAYC",
+      "sctr": 98.3,
+      "name": "Paycom Software, Inc.",
+      "sector_industry": "Industrial / Business Support Services",
+      "tv_symbol": "NYSE:PAYC"
+    },
+    {
+      "symbol": "REGN",
+      "sctr": 98.2,
+      "name": "Regeneron Pharmaceuticals, Inc.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:REGN"
+    },
+    {
+      "symbol": "BIIB",
+      "sctr": 98.1,
+      "name": "Biogen Inc.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:BIIB"
+    },
+    {
+      "symbol": "P",
+      "sctr": 97.9,
+      "name": "Everpure Inc.",
+      "sector_industry": "Technology / Computer Hardware",
+      "tv_symbol": "NYSE:P"
+    },
+    {
+      "symbol": "RBLX",
+      "sctr": 97.8,
+      "name": "Roblox Corporation",
+      "sector_industry": "Communication Services / Entertainment",
+      "tv_symbol": "NYSE:RBLX"
+    },
+    {
+      "symbol": "BAH",
+      "sctr": 97.7,
+      "name": "Booz Allen Hamilton Holding Corp.",
+      "sector_industry": "Industrial / Business Support Services",
+      "tv_symbol": "NYSE:BAH"
+    },
+    {
+      "symbol": "NET",
+      "sctr": 97.6,
+      "name": "Cloudflare Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NYSE:NET"
+    },
+    {
+      "symbol": "ONC",
+      "sctr": 97.5,
+      "name": "BeOne Medicines Ltd.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:ONC"
+    },
+    {
+      "symbol": "PCOR",
+      "sctr": 97.4,
+      "name": "Procore Technologies Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NYSE:PCOR"
+    },
+    {
+      "symbol": "PTC",
+      "sctr": 97.3,
+      "name": "PTC, Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:PTC"
+    },
+    {
+      "symbol": "SHOP",
+      "sctr": 97.2,
+      "name": "Shopify, Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:SHOP"
+    },
+    {
+      "symbol": "RBRK",
+      "sctr": 97,
+      "name": "Rubrik Inc.",
+      "sector_industry": "Technology / Computer Services",
+      "tv_symbol": "NYSE:RBRK"
+    },
+    {
+      "symbol": "THC",
+      "sctr": 96.9,
+      "name": "Tenet Healthcare Corp.",
+      "sector_industry": "Health Care / Health Care Providers",
+      "tv_symbol": "NYSE:THC"
+    },
+    {
+      "symbol": "RVTY",
+      "sctr": 96.8,
+      "name": "Revvity Inc.",
+      "sector_industry": "Health Care / Medical Supplies",
+      "tv_symbol": "NYSE:RVTY"
+    },
+    {
+      "symbol": "MANH",
+      "sctr": 96.7,
+      "name": "Manhattan Associates, Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:MANH"
+    },
+    {
+      "symbol": "BBIO",
+      "sctr": 96.6,
+      "name": "BridgeBio Pharma Inc.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:BBIO"
+    },
+    {
+      "symbol": "IQV",
+      "sctr": 96.5,
+      "name": "Iqvia Holdings, Inc.",
+      "sector_industry": "Health Care / Health Care Providers",
+      "tv_symbol": "NYSE:IQV"
+    },
+    {
+      "symbol": "U",
+      "sctr": 96.4,
+      "name": "Unity Software Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NYSE:U"
+    },
+    {
+      "symbol": "ICLR",
+      "sctr": 96.3,
+      "name": "ICON PLC",
+      "sector_industry": "Health Care / Health Care Providers",
+      "tv_symbol": "NASDAQ:ICLR"
+    },
+    {
+      "symbol": "LH",
+      "sctr": 96.1,
+      "name": "Labcorp Holdings Inc.",
+      "sector_industry": "Health Care / Health Care Providers",
+      "tv_symbol": "NYSE:LH"
+    }
+  ],
+  "mid_cap": [
+    {
+      "symbol": "NTSK",
+      "sctr": 99.9,
+      "name": "Netskope Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:NTSK"
+    },
+    {
+      "symbol": "KOD",
+      "sctr": 99.8,
+      "name": "Kodiak Sciences Inc.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:KOD"
+    },
+    {
+      "symbol": "CDNA",
+      "sctr": 99.7,
+      "name": "CareDx Inc.",
+      "sector_industry": "Health Care / Health Care Providers",
+      "tv_symbol": "NASDAQ:CDNA"
+    },
+    {
+      "symbol": "XERS",
+      "sctr": 99.6,
+      "name": "Xeris Pharmaceuticals Inc.",
+      "sector_industry": "Health Care / Pharmaceuticals",
+      "tv_symbol": "NASDAQ:XERS"
+    },
+    {
+      "symbol": "XNCR",
+      "sctr": 99.5,
+      "name": "Xencor, Inc.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:XNCR"
+    },
+    {
+      "symbol": "VRDN",
+      "sctr": 99.5,
+      "name": "Viridian Therapeutics, Inc.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:VRDN"
+    },
+    {
+      "symbol": "AMPL",
+      "sctr": 99.4,
+      "name": "Amplitude Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:AMPL"
+    },
+    {
+      "symbol": "APPN",
+      "sctr": 99.3,
+      "name": "Appian Corp",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:APPN"
+    },
+    {
+      "symbol": "MBX",
+      "sctr": 99.2,
+      "name": "MBX Biosciences Inc.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:MBX"
+    },
+    {
+      "symbol": "S",
+      "sctr": 99.1,
+      "name": "SentinelOne Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NYSE:S"
+    },
+    {
+      "symbol": "AMLX",
+      "sctr": 99.1,
+      "name": "Amylyx Pharmaceuticals Inc.",
+      "sector_industry": "Health Care / Pharmaceuticals",
+      "tv_symbol": "NASDAQ:AMLX"
+    },
+    {
+      "symbol": "BRZE",
+      "sctr": 99,
+      "name": "Braze Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:BRZE"
+    },
+    {
+      "symbol": "TXG",
+      "sctr": 98.9,
+      "name": "10x Genomics Inc.",
+      "sector_industry": "Health Care / Medical Equipment",
+      "tv_symbol": "NASDAQ:TXG"
+    },
+    {
+      "symbol": "ANF",
+      "sctr": 98.8,
+      "name": "Abercrombie & Fitch Co.",
+      "sector_industry": "Consumer Discretionary / Apparel Retailers",
+      "tv_symbol": "NYSE:ANF"
+    },
+    {
+      "symbol": "AZTA",
+      "sctr": 98.7,
+      "name": "Azenta, Inc.",
+      "sector_industry": "Health Care / Medical Supplies",
+      "tv_symbol": "NASDAQ:AZTA"
+    },
+    {
+      "symbol": "ALKS",
+      "sctr": 98.7,
+      "name": "Alkermes, Inc.",
+      "sector_industry": "Health Care / Pharmaceuticals",
+      "tv_symbol": "NASDAQ:ALKS"
+    },
+    {
+      "symbol": "VIA",
+      "sctr": 98.6,
+      "name": "Via Transportation Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NYSE:VIA"
+    },
+    {
+      "symbol": "ATRC",
+      "sctr": 98.5,
+      "name": "AtriCure Inc.",
+      "sector_industry": "Health Care / Medical Equipment",
+      "tv_symbol": "NASDAQ:ATRC"
+    },
+    {
+      "symbol": "TENB",
+      "sctr": 98.4,
+      "name": "Tenable Holdings, Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:TENB"
+    },
+    {
+      "symbol": "SMMT",
+      "sctr": 98.3,
+      "name": "Summit Therapeutics PLC",
+      "sector_industry": "Health Care / Pharmaceuticals",
+      "tv_symbol": "NASDAQ:SMMT"
+    },
+    {
+      "symbol": "ORKA",
+      "sctr": 98.3,
+      "name": "Oruka Therapeutics, Inc.",
+      "sector_industry": "Health Care / Pharmaceuticals",
+      "tv_symbol": "NASDAQ:ORKA"
+    },
+    {
+      "symbol": "QLYS",
+      "sctr": 98.2,
+      "name": "Qualys, Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:QLYS"
+    },
+    {
+      "symbol": "ARDT",
+      "sctr": 98.1,
+      "name": "Ardent Health Partners Inc.",
+      "sector_industry": "Health Care / Health Care Providers",
+      "tv_symbol": "NYSE:ARDT"
+    },
+    {
+      "symbol": "GCT",
+      "sctr": 98,
+      "name": "GigaCloud Technology Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:GCT"
+    },
+    {
+      "symbol": "KNSA",
+      "sctr": 97.9,
+      "name": "Kiniksa Pharmaceuticals, Ltd",
+      "sector_industry": "Health Care / Pharmaceuticals",
+      "tv_symbol": "NASDAQ:KNSA"
+    },
+    {
+      "symbol": "ADPT",
+      "sctr": 97.9,
+      "name": "Adaptive Biotechnologies Corp.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:ADPT"
+    },
+    {
+      "symbol": "FIGS",
+      "sctr": 97.8,
+      "name": "Figs Inc.",
+      "sector_industry": "Consumer Discretionary / Apparel Retailers",
+      "tv_symbol": "NYSE:FIGS"
+    },
+    {
+      "symbol": "PRCH",
+      "sctr": 97.7,
+      "name": "Porch.com, Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:PRCH"
+    },
+    {
+      "symbol": "RLAY",
+      "sctr": 97.6,
+      "name": "Relay Therapeutics Inc.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:RLAY"
+    },
+    {
+      "symbol": "CRTO",
+      "sctr": 97.5,
+      "name": "Criteo SA",
+      "sector_industry": "Communication Services / Media Agencies",
+      "tv_symbol": "NASDAQ:CRTO"
+    },
+    {
+      "symbol": "MGNI",
+      "sctr": 97.5,
+      "name": "Magnite, Inc",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:MGNI"
+    },
+    {
+      "symbol": "PLSE",
+      "sctr": 97.4,
+      "name": "Pulse Biosciences, Inc.",
+      "sector_industry": "Health Care / Medical Equipment",
+      "tv_symbol": "NASDAQ:PLSE"
+    },
+    {
+      "symbol": "AVPT",
+      "sctr": 97.3,
+      "name": "AvePoint Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:AVPT"
+    },
+    {
+      "symbol": "SGRY",
+      "sctr": 97.2,
+      "name": "Surgery Partners, Inc.",
+      "sector_industry": "Health Care / Health Care Providers",
+      "tv_symbol": "NASDAQ:SGRY"
+    },
+    {
+      "symbol": "HNGE",
+      "sctr": 97.1,
+      "name": "Hinge Health Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NYSE:HNGE"
+    },
+    {
+      "symbol": "HAE",
+      "sctr": 97.1,
+      "name": "Haemonetics Corp.",
+      "sector_industry": "Health Care / Medical Supplies",
+      "tv_symbol": "NYSE:HAE"
+    },
+    {
+      "symbol": "PVLA",
+      "sctr": 97,
+      "name": "Palvella Therapeutics Inc.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:PVLA"
+    },
+    {
+      "symbol": "BILL",
+      "sctr": 96.9,
+      "name": "Bill.com Holdings Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NYSE:BILL"
+    },
+    {
+      "symbol": "AXGN",
+      "sctr": 96.8,
+      "name": "Axogen, Inc.",
+      "sector_industry": "Health Care / Medical Supplies",
+      "tv_symbol": "NASDAQ:AXGN"
+    },
+    {
+      "symbol": "SEPN",
+      "sctr": 96.7,
+      "name": "Septerna Inc.",
+      "sector_industry": "Health Care / Pharmaceuticals",
+      "tv_symbol": "NASDAQ:SEPN"
+    },
+    {
+      "symbol": "LIND",
+      "sctr": 96.7,
+      "name": "Lindblad Expeditions Holdings Inc.",
+      "sector_industry": "Consumer Discretionary / Recreational Services",
+      "tv_symbol": "NASDAQ:LIND"
+    },
+    {
+      "symbol": "NAVN",
+      "sctr": 96.6,
+      "name": "Navan Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NASDAQ:NAVN"
+    },
+    {
+      "symbol": "ABCL",
+      "sctr": 96.5,
+      "name": "AbCellera Biologics Inc.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:ABCL"
+    },
+    {
+      "symbol": "BHC",
+      "sctr": 96.4,
+      "name": "Bausch Health Cos. Inc.",
+      "sector_industry": "Health Care / Pharmaceuticals",
+      "tv_symbol": "NYSE:BHC"
+    },
+    {
+      "symbol": "BB",
+      "sctr": 96.3,
+      "name": "BlackBerry Ltd.",
+      "sector_industry": "Technology / Telecom Equipment",
+      "tv_symbol": "NYSE:BB"
+    },
+    {
+      "symbol": "BOX",
+      "sctr": 96.3,
+      "name": "Box, Inc.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NYSE:BOX"
+    },
+    {
+      "symbol": "ZETA",
+      "sctr": 96.2,
+      "name": "Zeta Global Holdings Corp.",
+      "sector_industry": "Technology / Software",
+      "tv_symbol": "NYSE:ZETA"
+    },
+    {
+      "symbol": "VCEL",
+      "sctr": 96.1,
+      "name": "Vericel Corp.",
+      "sector_industry": "Health Care / Biotechnology",
+      "tv_symbol": "NASDAQ:VCEL"
+    }
+  ],
+  "themes": {
+    "top_sectors": [
+      [
+        "Health Care",
+        41
+      ],
+      [
+        "Technology",
+        32
+      ],
+      [
+        "Consumer Discretionary",
+        4
+      ],
+      [
+        "Communication Services",
+        2
+      ],
+      [
+        "Industrial",
+        2
+      ],
+      [
+        "Financial",
+        1
+      ]
+    ],
+    "top_industries": [
+      [
+        "Software",
+        27
+      ],
+      [
+        "Biotechnology",
+        17
+      ],
+      [
+        "Pharmaceuticals",
+        9
+      ],
+      [
+        "Health Care Providers",
+        7
+      ],
+      [
+        "Medical Equipment",
+        4
+      ],
+      [
+        "Medical Supplies",
+        4
+      ],
+      [
+        "Apparel Retailers",
+        2
+      ],
+      [
+        "Business Support Services",
+        2
+      ]
+    ]
+  },
+  "finviz_status": "ok",
+  "finviz_top40": [
+    {
+      "symbol": "V",
+      "name": "Visa Inc. Class A",
+      "tv_symbol": "NYSE:V"
+    },
+    {
+      "symbol": "MA",
+      "name": "Mastercard Incorporated Class A",
+      "tv_symbol": "NYSE:MA"
+    },
+    {
+      "symbol": "CSCO",
+      "name": "Cisco Systems, Inc.",
+      "tv_symbol": "NASDAQ:CSCO"
+    },
+    {
+      "symbol": "PG",
+      "name": "Procter & Gamble Company",
+      "tv_symbol": "NYSE:PG"
+    },
+    {
+      "symbol": "PANW",
+      "name": "Palo Alto Networks, Inc.",
+      "tv_symbol": "NASDAQ:PANW"
+    },
+    {
+      "symbol": "TMO",
+      "name": "Thermo Fisher Scientific Inc.",
+      "tv_symbol": "NYSE:TMO"
+    },
+    {
+      "symbol": "ANET",
+      "name": "Arista Networks Inc",
+      "tv_symbol": "NYSE:ANET"
+    },
+    {
+      "symbol": "AMGN",
+      "name": "Amgen Inc.",
+      "tv_symbol": "NASDAQ:AMGN"
+    },
+    {
+      "symbol": "SHOP",
+      "name": "Shopify, Inc. Class A",
+      "tv_symbol": "NASDAQ:SHOP"
+    },
+    {
+      "symbol": "DIS",
+      "name": "Walt Disney Company",
+      "tv_symbol": "NYSE:DIS"
+    },
+    {
+      "symbol": "VZ",
+      "name": "Verizon Communications Inc.",
+      "tv_symbol": "NYSE:VZ"
+    },
+    {
+      "symbol": "WELL",
+      "name": "Welltower Inc.",
+      "tv_symbol": "NYSE:WELL"
+    },
+    {
+      "symbol": "DHR",
+      "name": "Danaher Corporation",
+      "tv_symbol": "NYSE:DHR"
+    },
+    {
+      "symbol": "IBN",
+      "name": "ICICI Bank Limited Sponsored ADR",
+      "tv_symbol": "NYSE:IBN"
+    },
+    {
+      "symbol": "SNY",
+      "name": "Sanofi SA Sponsored ADR",
+      "tv_symbol": "NASDAQ:SNY"
+    },
+    {
+      "symbol": "SPOT",
+      "name": "Spotify Technology SA",
+      "tv_symbol": "NYSE:SPOT"
+    },
+    {
+      "symbol": "ADP",
+      "name": "Automatic Data Processing, Inc.",
+      "tv_symbol": "NASDAQ:ADP"
+    },
+    {
+      "symbol": "MCK",
+      "name": "McKesson Corporation",
+      "tv_symbol": "NYSE:MCK"
+    },
+    {
+      "symbol": "CME",
+      "name": "CME Group Inc. Class A",
+      "tv_symbol": "NASDAQ:CME"
+    },
+    {
+      "symbol": "ABNB",
+      "name": "Airbnb, Inc. Class A",
+      "tv_symbol": "NASDAQ:ABNB"
+    },
+    {
+      "symbol": "REGN",
+      "name": "Regeneron Pharmaceuticals, Inc.",
+      "tv_symbol": "NASDAQ:REGN"
+    },
+    {
+      "symbol": "EQIX",
+      "name": "Equinix, Inc.",
+      "tv_symbol": "NASDAQ:EQIX"
+    },
+    {
+      "symbol": "MRSH",
+      "name": "Marsh & McLennan Companies, Inc.",
+      "tv_symbol": "NYSE:MRSH"
+    },
+    {
+      "symbol": "ICE",
+      "name": "Intercontinental Exchange, Inc.",
+      "tv_symbol": "NYSE:ICE"
+    },
+    {
+      "symbol": "AMT",
+      "name": "American Tower Corporation",
+      "tv_symbol": "NYSE:AMT"
+    },
+    {
+      "symbol": "MSI",
+      "name": "Motorola Solutions, Inc.",
+      "tv_symbol": "NYSE:MSI"
+    },
+    {
+      "symbol": "RELX",
+      "name": "RELX PLC Sponsored ADR",
+      "tv_symbol": "NYSE:RELX"
+    },
+    {
+      "symbol": "AJG",
+      "name": "Arthur J. Gallagher & Co.",
+      "tv_symbol": "NYSE:AJG"
+    },
+    {
+      "symbol": "TAK",
+      "name": "Takeda Pharmaceutical Co. Ltd. Sponsored ADR",
+      "tv_symbol": "NYSE:TAK"
+    },
+    {
+      "symbol": "COR",
+      "name": "Cencora, Inc.",
+      "tv_symbol": "NYSE:COR"
+    },
+    {
+      "symbol": "LNG",
+      "name": "Cheniere Energy, Inc.",
+      "tv_symbol": "NYSE:LNG"
+    },
+    {
+      "symbol": "EW",
+      "name": "Edwards Lifesciences Corporation",
+      "tv_symbol": "NYSE:EW"
+    },
+    {
+      "symbol": "CAH",
+      "name": "Cardinal Health, Inc.",
+      "tv_symbol": "NYSE:CAH"
+    },
+    {
+      "symbol": "NDAQ",
+      "name": "Nasdaq, Inc.",
+      "tv_symbol": "NASDAQ:NDAQ"
+    },
+    {
+      "symbol": "PSA",
+      "name": "Public Storage",
+      "tv_symbol": "NYSE:PSA"
+    },
+    {
+      "symbol": "BDX",
+      "name": "Becton, Dickinson and Company",
+      "tv_symbol": "NYSE:BDX"
+    },
+    {
+      "symbol": "DEO",
+      "name": "Diageo plc Sponsored ADR",
+      "tv_symbol": "NYSE:DEO"
+    },
+    {
+      "symbol": "IDXX",
+      "name": "IDEXX Laboratories, Inc.",
+      "tv_symbol": "NASDAQ:IDXX"
+    },
+    {
+      "symbol": "A",
+      "name": "Agilent Technologies, Inc.",
+      "tv_symbol": "NYSE:A"
+    },
+    {
+      "symbol": "CCEP",
+      "name": "Coca-Cola Europacific Partners plc",
+      "tv_symbol": "NASDAQ:CCEP"
+    }
+  ],
+  "tv_large_cap": "NASDAQ:MRNA,NYSE:GKOS,NASDAQ:ZS,NASDAQ:INSM,NASDAQ:GMAB,NASDAQ:PANW,NASDAQ:KYMR,NASDAQ:OKTA,NYSE:SN,NASDAQ:CHYM,NASDAQ:SAIL,NYSE:CRL,NASDAQ:DOCU,NASDAQ:LSCC,NYSE:PAYC,NASDAQ:REGN,NASDAQ:BIIB,NYSE:P,NYSE:RBLX,NYSE:BAH,NYSE:NET,NASDAQ:ONC,NYSE:PCOR,NASDAQ:PTC,NASDAQ:SHOP,NYSE:RBRK,NYSE:THC,NYSE:RVTY,NASDAQ:MANH,NASDAQ:BBIO,NYSE:IQV,NYSE:U,NASDAQ:ICLR,NYSE:LH",
+  "tv_mid_cap": "NASDAQ:NTSK,NASDAQ:KOD,NASDAQ:CDNA,NASDAQ:XERS,NASDAQ:XNCR,NASDAQ:VRDN,NASDAQ:AMPL,NASDAQ:APPN,NASDAQ:MBX,NYSE:S,NASDAQ:AMLX,NASDAQ:BRZE,NASDAQ:TXG,NYSE:ANF,NASDAQ:AZTA,NASDAQ:ALKS,NYSE:VIA,NASDAQ:ATRC,NASDAQ:TENB,NASDAQ:SMMT,NASDAQ:ORKA,NASDAQ:QLYS,NYSE:ARDT,NASDAQ:GCT,NASDAQ:KNSA,NASDAQ:ADPT,NYSE:FIGS,NASDAQ:PRCH,NASDAQ:RLAY,NASDAQ:CRTO,NASDAQ:MGNI,NASDAQ:PLSE,NASDAQ:AVPT,NASDAQ:SGRY,NYSE:HNGE,NYSE:HAE,NASDAQ:PVLA,NYSE:BILL,NASDAQ:AXGN,NASDAQ:SEPN,NASDAQ:LIND,NASDAQ:NAVN,NASDAQ:ABCL,NYSE:BHC,NYSE:BB,NYSE:BOX,NYSE:ZETA,NASDAQ:VCEL",
+  "tv_merged": "NASDAQ:MRNA,NYSE:GKOS,NASDAQ:ZS,NASDAQ:INSM,NASDAQ:GMAB,NASDAQ:PANW,NASDAQ:KYMR,NASDAQ:OKTA,NYSE:SN,NASDAQ:CHYM,NASDAQ:SAIL,NYSE:CRL,NASDAQ:DOCU,NASDAQ:LSCC,NYSE:PAYC,NASDAQ:REGN,NASDAQ:BIIB,NYSE:P,NYSE:RBLX,NYSE:BAH,NYSE:NET,NASDAQ:ONC,NYSE:PCOR,NASDAQ:PTC,NASDAQ:SHOP,NYSE:RBRK,NYSE:THC,NYSE:RVTY,NASDAQ:MANH,NASDAQ:BBIO,NYSE:IQV,NYSE:U,NASDAQ:ICLR,NYSE:LH,NASDAQ:NTSK,NASDAQ:KOD,NASDAQ:CDNA,NASDAQ:XERS,NASDAQ:XNCR,NASDAQ:VRDN,NASDAQ:AMPL,NASDAQ:APPN,NASDAQ:MBX,NYSE:S,NASDAQ:AMLX,NASDAQ:BRZE,NASDAQ:TXG,NYSE:ANF,NASDAQ:AZTA,NASDAQ:ALKS,NYSE:VIA,NASDAQ:ATRC,NASDAQ:TENB,NASDAQ:SMMT,NASDAQ:ORKA,NASDAQ:QLYS,NYSE:ARDT,NASDAQ:GCT,NASDAQ:KNSA,NASDAQ:ADPT,NYSE:FIGS,NASDAQ:PRCH,NASDAQ:RLAY,NASDAQ:CRTO,NASDAQ:MGNI,NASDAQ:PLSE,NASDAQ:AVPT,NASDAQ:SGRY,NYSE:HNGE,NYSE:HAE,NASDAQ:PVLA,NYSE:BILL,NASDAQ:AXGN,NASDAQ:SEPN,NASDAQ:LIND,NASDAQ:NAVN,NASDAQ:ABCL,NYSE:BHC,NYSE:BB,NYSE:BOX,NYSE:ZETA,NASDAQ:VCEL,NYSE:V,NYSE:MA,NASDAQ:CSCO,NYSE:PG,NYSE:TMO,NYSE:ANET,NASDAQ:AMGN,NYSE:DIS,NYSE:VZ,NYSE:WELL,NYSE:DHR,NYSE:IBN,NASDAQ:SNY,NYSE:SPOT,NASDAQ:ADP,NYSE:MCK,NASDAQ:CME,NASDAQ:ABNB,NASDAQ:EQIX,NYSE:MRSH,NYSE:ICE,NYSE:AMT,NYSE:MSI,NYSE:RELX,NYSE:AJG,NYSE:TAK,NYSE:COR,NYSE:LNG,NYSE:EW,NYSE:CAH,NASDAQ:NDAQ,NYSE:PSA,NYSE:BDX,NYSE:DEO,NASDAQ:IDXX,NYSE:A,NASDAQ:CCEP"
 }
