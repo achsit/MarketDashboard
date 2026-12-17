@@ -1,37 +1,37 @@
 {
   "session_date_et": "2026-12-17",
-  "generated_at_hkt": "2026-12-17 20:36",
+  "generated_at_hkt": "2026-12-18 06:30",
   "quiet": false,
   "stories": [
     {
-      "headline": "BoE surprises with 5-4 hold at 4.0%; ECB rate decision due at 21:15 HKT",
-      "why_it_matters": "The BoE kept Bank Rate at 4.0% on Dec 17, wrong-footing hike bets while flagging February tightening risk. With the ECB set to hike 25 bps to 2.75% at 21:15 HKT (Dec 17), rates and FX volatility remain elevated with USD near a 21-month high.",
-      "source": "Reuters / Global Banking & Finance Review",
-      "source_url": "https://www.globalbankingandfinance.com/bank-england-wrong-foots-investors-holding-rates-move/"
+      "headline": "US stocks surge on AI chip rally; Nasdaq +4.14%, S&P 500 +3.19%, Dow +1,057 pts",
+      "why_it_matters": "Risk appetite snapped back on Dec 17 as Nvidia (+11.75%), AMD (+11.60%), and Broadcom (+7.87%) drove the S&P 500 to 7,196.60 and crushed VIX 14.26% to 20.38. Watch whether leadership holds at the Dec 18 open.",
+      "source": "Around Prague",
+      "source_url": "https://aroundprague.cz/en/news/us/why-the-stock-market-rose-today-nasdaq-surges-4-14-s-p-500-gains-3-19-and-dow"
     },
     {
-      "headline": "Chip rally extends ahead of Micron earnings; Anthropic eyes $17B Nvidia financing",
-      "why_it_matters": "After a 6% Philadelphia Semiconductor Index jump on Dec 16 (MU +7.9%, AMD +9.3%, NVDA +3.4%), NVDA rose 4.87% premarket to $129.28 on Dec 17 on reports Anthropic seeks $17B for chip buys. Micron's report after close tests whether AI memory margins hold.",
-      "source": "Moomoo / Tickmill",
-      "source_url": "https://www.moomoo.com/community/feed/the-capital-breakdown-thursday-december-17-2026-117801257271301"
+      "headline": "Micron beats Q1 with record $63.61B revenue and $68B guide, slips ~5% after hours",
+      "why_it_matters": "Micron posted $39.93 adjusted EPS and $63.61B Q1 revenue at 05:01 HKT (Dec 18), beating estimates, yet faded ~5% after hours. The sell-the-news reaction tests crowded AI semiconductor positioning.",
+      "source": "Nacionale",
+      "source_url": "https://www.nacionale.com/en/articles/did-micron-beat-earnings-q1-2027-results-63-billion-stock-falls-after-hours"
     },
     {
-      "headline": "Nikkei 225 jumps 3% to 59,765.96; USD/JPY near 161.84 ahead of BoJ decision",
-      "why_it_matters": "SoftBank and Tokyo Electron led the Nikkei 225 up 3% on Dec 17 on US chip strength. All 70 economists polled by Reuters expect a 25 bps BoJ hike to 1.50% on Dec 18, keeping intervention risk elevated with USD/JPY near 161.84 (Dec 17, 20:35 HKT).",
-      "source": "FXLeaders / Vantage Markets",
-      "source_url": "https://www.vantagemarkets.com/market-news/yen-to-dollar-bank-of-japan-rate-hike-preview-december-17-2026/"
+      "headline": "US 10Y Treasury yield climbs to 4.99% as hawkish Fed bets and low jobless claims bite",
+      "why_it_matters": "The 10Y rose 9.1 bps to 4.99% and 2Y climbed 10 bps to 4.82% on Dec 17 with ~82% odds of a January Fed hike after 1960s-low jobless claims. A break above 5.0% risks pressuring equity multiples.",
+      "source": "Trading Economics",
+      "source_url": "https://tradingeconomics.com/united-states/government-bond-yield"
     },
     {
-      "headline": "Oil climbs on Strait of Hormuz tanker attacks; Brent near $86.80-$88/bbl",
-      "why_it_matters": "Brent rose 3.98% to $86.48/bbl (Dec 17 morning) and WTI hit $79.41/bbl on fresh Gulf tanker attacks, even as OPEC rejected glut forecasts. Sustained energy upside revives inflation risk and pressures long-duration bond yields.",
-      "source": "Global Banking & Finance Review / Mitrade",
-      "source_url": "https://www.globalbankingandfinance.com/tech-bounce-lifts-stocks-ahead-ecb-boe-rate-decisions/"
+      "headline": "ECB hikes 25 bps to 2.75% and lifts inflation path; BoE surprises with 4.00% hold",
+      "why_it_matters": "On Dec 17, the ECB hiked its deposit rate to 2.75% and raised 2026–2028 inflation forecasts on persistent energy shocks, while the BoE held at 4.00% against hike consensus, keeping EUR/GBP and rates volatile.",
+      "source": "Morningstar UK",
+      "source_url": "https://global.morningstar.com/en-gb/economy/ecb-raises-rates-boosted-inflation-forecast-strengthens-case-further-hikes"
     },
     {
-      "headline": "US flash PMIs and IP miss estimates as S&P 500 eyes 7,000 resistance",
-      "why_it_matters": "Dec 16 US data showed November industrial production (-0.1% vs. +0.1% est.) and December flash composite PMI (51.3 vs. 53.7 prior) slowing. Spot gold sat near $3,680/oz (Dec 17) as the S&P 500 defends 6,900 put support toward 7,000-7,110.",
-      "source": "Nasdaq / Tickmill",
-      "source_url": "https://www.nasdaq.com/articles/european-shares-seen-higher-open-ahead-ecb-boe-meetings"
+      "headline": "Oil jumps over $3 on Persian Gulf tanker attacks; WTI hits $81.25 and Brent $89.37",
+      "why_it_matters": "Drone and mine attacks on tankers near Iraq's Basra port and the Strait of Hormuz lifted WTI and Brent 3.71% on Dec 17, reinforcing energy-driven inflation pressure across global bond yields.",
+      "source": "Reuters / Euronext",
+      "source_url": "https://live.euronext.com/en/financial-news/oil-prices-more-3-middle-east-tanker-attacks-fan-supply-concerns"
     }
   ]
 }
