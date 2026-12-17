@@ -37,6 +37,7 @@ import yfinance as yf
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "fab5_latest.json"
+RATES_DATA_PATH = ROOT / "data" / "rates.json"
 INDEX_PATH = ROOT / "index.html"
 START_MARK = "<!-- FAB5:START -->"
 END_MARK = "<!-- FAB5:END -->"
@@ -47,12 +48,15 @@ SECTOR_ETFS = [
 ]
 CORE_TICKERS = ["SPY", "RSP", "^VIX", "^VIX3M", "^IRX"]
 AAII_XLS_URL = "https://www.aaii.com/files/surveys/sentiment.xls"
+CNN_FG_CSV_URL = "https://raw.githubusercontent.com/whit3rabbit/fear-greed-data/main/fear-greed.csv"
+CNN_FG_API_URL = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
+NYFED_SOFR_RECENT_URL = "https://markets.newyorkfed.org/api/rates/secured/sofr/last/15.json"
 BROWSER_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
 
-# Locked Variant C parameters (validated across 2006-2026 sensitivity sweep)
+# Locked Variant C parameters + CNN Fear & Greed & SOFR-IORB extensions
 PARAMS = {
     "breadth_bull": 0.60,
     "breadth_bear": 0.40,
@@ -60,7 +64,11 @@ PARAMS = {
     "aaii_spread_greed": 25.0,
     "vix_ratio_fear": 1.05,
     "vix_ratio_greed": 0.85,
+    "cnn_fg_fear": 25.0,
+    "cnn_fg_greed": 75.0,
     "hy_stress_mult": 1.15,
+    "sofr_iorb_stress_bps": 5.0,
+    "sofr_iorb_sma_days": 5,
     "cap_hy_mult": 1.15,
     "cap_watch_days": 60,
     "hy_peak_sma": 20,
@@ -200,6 +208,183 @@ def round_opt(val: Any, digits: int = 2) -> Optional[float]:
         return None
 
 
+def cnn_fg_rating(val: Optional[float]) -> str:
+    if val is None or not np.isfinite(val):
+        return "—"
+    if val <= 25.0:
+        return "Extreme Fear"
+    if val < 45.0:
+        return "Fear"
+    if val <= 55.0:
+        return "Neutral"
+    if val < 75.0:
+        return "Greed"
+    return "Extreme Greed"
+
+
+def fetch_cnn_fear_greed(start_date: str) -> Tuple[pd.Series, str]:
+    """
+    Fetches CNN Fear & Greed Index (0-100):
+      1) Historical backbone from whit3rabbit/fear-greed-data CSV (2011-present).
+      2) Overlays trailing 30d from CNN live API so same-day US-close readings are
+         available even before whit3rabbit's 23:00 UTC daily pull.
+    """
+    parts: List[pd.Series] = []
+    sources_used: List[str] = []
+
+    try:
+        r = requests.get(CNN_FG_CSV_URL, headers={"User-Agent": BROWSER_UA}, timeout=25)
+        r.raise_for_status()
+        df_csv = pd.read_csv(io.StringIO(r.text))
+        date_col = next((c for c in df_csv.columns if c.strip().lower() == "date"), df_csv.columns[0])
+        val_col = next((c for c in df_csv.columns if "fear" in c.strip().lower()), df_csv.columns[1])
+        df_csv[date_col] = pd.to_datetime(df_csv[date_col], errors="coerce")
+        df_csv[val_col] = pd.to_numeric(df_csv[val_col], errors="coerce")
+        s_csv = (
+            df_csv.dropna(subset=[date_col, val_col])
+            .set_index(date_col)[val_col]
+            .sort_index()
+        )
+        s_csv = s_csv.loc[s_csv.index >= pd.Timestamp(start_date)]
+        if len(s_csv) > 0:
+            parts.append(s_csv)
+            sources_used.append("whit3rabbit CSV")
+    except Exception:
+        pass
+
+    try:
+        api_start = (datetime.now(timezone.utc) - timedelta(days=45)).strftime("%Y-%m-%d")
+        r = requests.get(
+            f"{CNN_FG_API_URL}/{api_start}",
+            headers={
+                "User-Agent": BROWSER_UA,
+                "Referer": "https://edition.cnn.com/markets/fear-and-greed",
+                "Accept": "application/json,*/*",
+            },
+            timeout=20,
+        )
+        r.raise_for_status()
+        payload = r.json()
+        rows: List[Tuple[pd.Timestamp, float]] = []
+        for item in payload.get("fear_and_greed_historical", {}).get("data", []):
+            x_ms = item.get("x")
+            y_val = item.get("y")
+            if x_ms is not None and y_val is not None:
+                dt = pd.to_datetime(x_ms, unit="ms", utc=True).tz_localize(None).normalize()
+                rows.append((dt, float(y_val)))
+        fg_now = payload.get("fear_and_greed", {})
+        if fg_now.get("score") is not None and fg_now.get("timestamp"):
+            dt_now = pd.to_datetime(fg_now["timestamp"], utc=True).tz_localize(None).normalize()
+            rows.append((dt_now, float(fg_now["score"])))
+        if rows:
+            s_api = pd.Series(
+                [v for _, v in rows],
+                index=pd.DatetimeIndex([d for d, _ in rows]),
+            )
+            s_api = s_api.groupby(level=0).last().sort_index()
+            parts.append(s_api)
+            sources_used.append("CNN API")
+    except Exception:
+        pass
+
+    if not parts:
+        raise RuntimeError("Neither whit3rabbit CSV nor CNN Fear & Greed API responded")
+
+    combined = parts[0]
+    for extra in parts[1:]:
+        combined = extra.combine_first(combined)
+    combined = combined.sort_index()
+    combined = combined[~combined.index.duplicated(keep="last")]
+    combined.name = "cnn_fg"
+    return combined, "CNN Fear & Greed (" + " + ".join(sources_used) + ")"
+
+
+def _series_from_points(points: List[Dict[str, Any]], name: str) -> pd.Series:
+    if not points:
+        return pd.Series(dtype=float, name=name)
+    dates = pd.to_datetime([p["date"] for p in points], errors="coerce")
+    vals = pd.to_numeric([p["value"] for p in points], errors="coerce")
+    s = pd.Series(vals, index=dates, name=name).dropna()
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    return s
+
+
+def fetch_sofr_iorb(start_date: str) -> Tuple[pd.Series, pd.Series, str]:
+    """
+    Loads official SOFR and IORB daily series:
+      1) Reuses data/rates.json (maintained by scripts/fetch-rates.js) as primary store.
+      2) Overlays live NY Fed recent SOFR prints + refreshes FRED SOFR/IORB if rates.json
+         is missing or lags behind recent trading days.
+    """
+    sofr = pd.Series(dtype=float, name="SOFR")
+    iorb = pd.Series(dtype=float, name="IORB")
+    src_tags: List[str] = []
+
+    if RATES_DATA_PATH.exists():
+        try:
+            rdata = json.loads(RATES_DATA_PATH.read_text(encoding="utf-8"))
+            series_map = rdata.get("series", {})
+            fred_sofr = _series_from_points(series_map.get("fredSofr", {}).get("points", []), "SOFR")
+            ny_recent = _series_from_points(series_map.get("nyFedRecent", {}).get("points", []), "SOFR")
+            ny_latest = _series_from_points(series_map.get("nyFedLatest", {}).get("points", []), "SOFR")
+            fred_iorb = _series_from_points(series_map.get("fredIorb", {}).get("points", []), "IORB")
+            if len(fred_sofr) > 0:
+                sofr = fred_sofr
+            for overlay in (ny_recent, ny_latest):
+                if len(overlay) > 0:
+                    sofr = overlay.combine_first(sofr)
+            if len(fred_iorb) > 0:
+                iorb = fred_iorb
+            if len(sofr) > 0 and len(iorb) > 0:
+                src_tags.append("rates.json (NY Fed + FRED)")
+        except Exception:
+            pass
+
+    cutoff_fresh = pd.Timestamp(datetime.now(timezone.utc).date() - timedelta(days=5))
+    need_sofr_refresh = len(sofr) < 50 or sofr.index.max() < cutoff_fresh
+    need_iorb_refresh = len(iorb) < 50 or iorb.index.max() < cutoff_fresh
+
+    if need_sofr_refresh:
+        try:
+            live_sofr = fetch_fred_csv("SOFR", start_date)
+            sofr = live_sofr.combine_first(sofr)
+            src_tags.append("FRED SOFR")
+        except Exception:
+            pass
+        try:
+            r = requests.get(NYFED_SOFR_RECENT_URL, headers={"User-Agent": BROWSER_UA}, timeout=20)
+            r.raise_for_status()
+            rows = [
+                {"date": row["effectiveDate"], "value": float(row["percentRate"])}
+                for row in r.json().get("refRates", [])
+                if row.get("effectiveDate") and row.get("percentRate") is not None
+            ]
+            ny_live = _series_from_points(rows, "SOFR")
+            if len(ny_live) > 0:
+                sofr = ny_live.combine_first(sofr)
+                src_tags.append("NY Fed SOFR")
+        except Exception:
+            pass
+
+    if need_iorb_refresh:
+        try:
+            live_iorb = fetch_fred_csv("IORB", start_date)
+            iorb = live_iorb.combine_first(iorb)
+            src_tags.append("FRED IORB")
+        except Exception:
+            pass
+
+    sofr = sofr.sort_index()
+    iorb = iorb.sort_index()
+    if len(sofr) < 50 or len(iorb) < 50:
+        raise RuntimeError(f"Insufficient SOFR ({len(sofr)}) or IORB ({len(iorb)}) history")
+
+    sofr.name = "SOFR"
+    iorb.name = "IORB"
+    label = " / ".join(dict.fromkeys(src_tags)) if src_tags else "NY Fed + FRED SOFR/IORB"
+    return sofr, iorb, label
+
+
 def compute_model(previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     now_utc = datetime.now(timezone.utc)
     now_hkt = now_utc + timedelta(hours=8)
@@ -249,6 +434,36 @@ def compute_model(previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
         else:
             aaii = pd.DataFrame(columns=["aaii_bull", "aaii_neutral", "aaii_bear", "aaii_spread"])
 
+    # 5. CNN Fear & Greed Index (whit3rabbit CSV + CNN live API overlay, cached fallback)
+    cnn_fg_source = "CNN Fear & Greed"
+    cnn_fg_stale = False
+    try:
+        cnn_fg, cnn_fg_source = fetch_cnn_fear_greed(start_date)
+    except Exception as exc:
+        cnn_fg_stale = True
+        warnings.append(f"CNN Fear & Greed refresh failed ({exc}); kept prior reading")
+        prev_fg = (previous or {}).get("rawCache", {}).get("cnnFg", [])
+        cnn_fg = _series_from_points(prev_fg, "cnn_fg")
+
+    # 6. SOFR & IORB (rates.json primary + FRED/NY Fed fallback, cached fallback)
+    funding_source = "NY Fed + FRED SOFR/IORB"
+    funding_stale = False
+    try:
+        sofr, iorb, funding_source = fetch_sofr_iorb(start_date)
+    except Exception as exc:
+        funding_stale = True
+        warnings.append(f"SOFR/IORB refresh failed ({exc}); kept prior reading")
+        prev_si = (previous or {}).get("rawCache", {}).get("sofrIorb", [])
+        if prev_si:
+            df_si = pd.DataFrame(prev_si)
+            df_si["date"] = pd.to_datetime(df_si["date"])
+            df_si = df_si.set_index("date").sort_index()
+            sofr = pd.to_numeric(df_si["sofr"], errors="coerce").dropna()
+            iorb = pd.to_numeric(df_si["iorb"], errors="coerce").dropna()
+        else:
+            sofr = pd.Series(dtype=float, name="SOFR")
+            iorb = pd.Series(dtype=float, name="IORB")
+
     # --- Assemble daily feature DataFrame ---
     df = pd.DataFrame(index=idx)
     df["SPY"] = prices["SPY"].reindex(idx)
@@ -289,11 +504,28 @@ def compute_model(previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
         df["aaii_bull"] = df["aaii_bear"] = df["aaii_spread"] = np.nan
         latest_aaii_date = None
 
+    if len(cnn_fg) > 0:
+        df["cnn_fg"] = cnn_fg.reindex(idx.union(cnn_fg.index)).sort_index().ffill().reindex(idx)
+        latest_cnn_fg_date = cnn_fg.index.max().strftime("%Y-%m-%d")
+    else:
+        df["cnn_fg"] = np.nan
+        latest_cnn_fg_date = None
+
     df["DGS10"] = dgs10.reindex(idx.union(dgs10.index)).sort_index().ffill().reindex(idx)
     df["HY_OAS"] = hy_oas.reindex(idx.union(hy_oas.index)).sort_index().ffill().reindex(idx)
     df["DGS10_sma200"] = df["DGS10"].rolling(200).mean()
     df["HY_sma200"] = df["HY_OAS"].rolling(200).mean()
     df["HY_sma20"] = df["HY_OAS"].rolling(PARAMS["hy_peak_sma"]).mean()
+
+    if len(sofr) > 0 and len(iorb) > 0:
+        df["SOFR"] = sofr.reindex(idx.union(sofr.index)).sort_index().ffill().reindex(idx)
+        df["IORB"] = iorb.reindex(idx.union(iorb.index)).sort_index().ffill().reindex(idx)
+        df["sofr_iorb_bps"] = (df["SOFR"] - df["IORB"]) * 100.0
+        df["sofr_iorb_sma5"] = df["sofr_iorb_bps"].rolling(PARAMS["sofr_iorb_sma_days"]).mean()
+        latest_sofr_iorb_date = min(sofr.index.max(), iorb.index.max()).strftime("%Y-%m-%d")
+    else:
+        df["SOFR"] = df["IORB"] = df["sofr_iorb_bps"] = df["sofr_iorb_sma5"] = np.nan
+        latest_sofr_iorb_date = None
 
     iso = df.index.isocalendar()
     week_id = iso.year.astype(str) + "-" + iso.week.astype(str).str.zfill(2)
@@ -315,19 +547,24 @@ def compute_model(previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
 
     vix_fear = df["vix_ratio"] > PARAMS["vix_ratio_fear"]
     aaii_fear = df["aaii_spread"].notna() & (df["aaii_spread"] < PARAMS["aaii_spread_fear"])
-    sent_bull = vix_fear | aaii_fear
+    cnn_fear = df["cnn_fg"].notna() & (df["cnn_fg"] <= PARAMS["cnn_fg_fear"])
+    sent_bull = vix_fear | aaii_fear | cnn_fear
 
     vix_greed = df["vix_ratio"] < PARAMS["vix_ratio_greed"]
     aaii_greed = df["aaii_spread"].notna() & (df["aaii_spread"] > PARAMS["aaii_spread_greed"])
-    sent_bear = vix_greed & aaii_greed
+    cnn_greed = df["cnn_fg"].notna() & (df["cnn_fg"] >= PARAMS["cnn_fg_greed"])
+    greed_votes = vix_greed.astype(int) + aaii_greed.astype(int) + cnn_greed.astype(int)
+    sent_bear = greed_votes >= 2
     df["score_sentiment"] = np.where(sent_bull, 1.0, np.where(sent_bear, -1.0, 0.0))
 
     hy_tight = df["HY_OAS"] < df["HY_sma200"]
     hy_stress = df["HY_OAS"] > (df["HY_sma200"] * PARAMS["hy_stress_mult"])
     hy_above = df["HY_OAS"] > df["HY_sma200"]
     rate_friendly = df["DGS10"] <= df["DGS10_sma200"]
-    mon_bull = hy_tight & rate_friendly
-    mon_bear = hy_stress | (hy_above & (~rate_friendly))
+    funding_stress = df["sofr_iorb_sma5"].notna() & (df["sofr_iorb_sma5"] > PARAMS["sofr_iorb_stress_bps"])
+    funding_ok = df["sofr_iorb_sma5"].isna() | (df["sofr_iorb_sma5"] <= PARAMS["sofr_iorb_stress_bps"])
+    mon_bull = hy_tight & rate_friendly & funding_ok
+    mon_bear = hy_stress | funding_stress | (hy_above & (~rate_friendly))
     df["score_monetary"] = np.where(mon_bear, -1.0, np.where(mon_bull, 1.0, 0.0))
 
     combo_bull = (df["SPY"] > df["spy_sma10m"]) & (df["spy_12m_ret"] > df["tbill_ann"])
@@ -443,6 +680,7 @@ def compute_model(previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
         history.append({
             "date": d_str,
             "spy": round_opt(row["SPY"], 2),
+            "spySma200": round_opt(row["spy_sma200"], 2),
             "score": sc,
             "dailyScore": int(round(row["fab5_daily"])),
             "regime": regime_of(sc),
@@ -453,6 +691,16 @@ def compute_model(previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
             "sentiment": int(round(row["score_sentiment"])),
             "monetary": int(round(row["score_monetary"])),
             "combo": int(round(row["score_combo"])),
+            "secPct200": round_opt(row["sec_pct_200"] * 100.0, 1),
+            "rspSpyAbove200": bool(row["rsp_spy"] > row["rsp_spy_sma200"]) if pd.notna(row["rsp_spy_sma200"]) else None,
+            "cnnFg": round_opt(row["cnn_fg"], 1),
+            "aaiiSpread": round_opt(row["aaii_spread"], 1),
+            "vixRatio": round_opt(row["vix_ratio"], 3),
+            "hyOas": round_opt(row["HY_OAS"], 2),
+            "hySma200": round_opt(row["HY_sma200"], 2),
+            "dgs10": round_opt(row["DGS10"], 2),
+            "sofrIorbBps": round_opt(row["sofr_iorb_bps"], 1),
+            "sofrIorbSma5Bps": round_opt(row["sofr_iorb_sma5"], 1),
         })
 
     last = valid.iloc[-1]
@@ -475,7 +723,7 @@ def compute_model(previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     spy_vs_10m = (last["SPY"] / last["spy_sma10m"] - 1.0) * 100.0
     excess_12m = (last["spy_12m_ret"] - last["tbill_ann"]) * 100.0
 
-    # Keep recent AAII points for resilient fallback if AAII ever fails in CI
+    # Keep recent AAII, CNN F&G, and SOFR/IORB points for resilient fallback in CI
     aaii_tail = []
     if len(aaii) > 0:
         for dt, r in aaii.tail(160).iterrows():
@@ -487,8 +735,28 @@ def compute_model(previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
                 "aaii_spread": round_opt(r["aaii_spread"], 2),
             })
 
+    cnn_fg_tail = []
+    if len(cnn_fg) > 0:
+        for dt, val in cnn_fg.tail(600).items():
+            cnn_fg_tail.append({"date": dt.strftime("%Y-%m-%d"), "value": round_opt(val, 2)})
+
+    sofr_iorb_tail = []
+    if len(sofr) > 0 and len(iorb) > 0:
+        si_idx = sofr.index.union(iorb.index).sort_values()
+        si_df = pd.DataFrame(index=si_idx)
+        si_df["sofr"] = sofr.reindex(si_idx).ffill()
+        si_df["iorb"] = iorb.reindex(si_idx).ffill()
+        for dt, r in si_df.dropna().tail(600).iterrows():
+            sofr_iorb_tail.append({
+                "date": dt.strftime("%Y-%m-%d"),
+                "sofr": round_opt(r["sofr"], 4),
+                "iorb": round_opt(r["iorb"], 4),
+            })
+
+    cnn_fg_now = round_opt(last["cnn_fg"], 1)
+
     return {
-        "schema": 1,
+        "schema": 2,
         "asOfUtc": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
         "asOfHkt": now_hkt.strftime("%Y-%m-%d %H:%M HKT"),
         "latestDate": last_date,
@@ -500,6 +768,12 @@ def compute_model(previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
             "sentiment": aaii_source,
             "aaiiDate": latest_aaii_date,
             "aaiiStale": aaii_stale,
+            "cnnFg": cnn_fg_source,
+            "cnnFgDate": latest_cnn_fg_date,
+            "cnnFgStale": cnn_fg_stale,
+            "funding": funding_source,
+            "sofrIorbDate": latest_sofr_iorb_date,
+            "fundingStale": funding_stale,
             "fredDgs10Date": dgs10.index.max().strftime("%Y-%m-%d"),
             "fredCreditDate": hy_oas.index.max().strftime("%Y-%m-%d"),
         },
@@ -538,11 +812,16 @@ def compute_model(previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
                 "aaiiBullPct": round_opt(last["aaii_bull"], 1),
                 "aaiiBearPct": round_opt(last["aaii_bear"], 1),
                 "aaiiDate": latest_aaii_date,
+                "cnnFg": cnn_fg_now,
+                "cnnFgRating": cnn_fg_rating(cnn_fg_now),
+                "cnnFgDate": latest_cnn_fg_date,
                 "vix": round_opt(last["VIX"], 2),
                 "vix3m": round_opt(last["VIX3M"], 2),
                 "vixRatio": round_opt(last["vix_ratio"], 3),
                 "fearThresholdAaii": PARAMS["aaii_spread_fear"],
                 "fearThresholdVixRatio": PARAMS["vix_ratio_fear"],
+                "fearThresholdCnnFg": PARAMS["cnn_fg_fear"],
+                "greedThresholdCnnFg": PARAMS["cnn_fg_greed"],
             },
             "monetary": {
                 "weightPct": 20,
@@ -556,6 +835,12 @@ def compute_model(previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
                 "creditSma200Pct": round_opt(last["HY_sma200"], 2),
                 "creditVs200Pct": round_opt(hy_vs_200, 1),
                 "creditSource": hy_source,
+                "sofrPct": round_opt(last["SOFR"], 2),
+                "iorbPct": round_opt(last["IORB"], 2),
+                "sofrIorbBps": round_opt(last["sofr_iorb_bps"], 1),
+                "sofrIorbSma5Bps": round_opt(last["sofr_iorb_sma5"], 1),
+                "sofrIorbStressBps": PARAMS["sofr_iorb_stress_bps"],
+                "sofrIorbDate": latest_sofr_iorb_date,
             },
             "combo": {
                 "weightPct": 20,
@@ -581,7 +866,11 @@ def compute_model(previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
             "recentTriggers": [e for e in trigger_events if e["date"] >= cutoff_2y.strftime("%Y-%m-%d")],
         },
         "history": history,
-        "rawCache": {"aaii": aaii_tail},
+        "rawCache": {
+            "aaii": aaii_tail,
+            "cnnFg": cnn_fg_tail,
+            "sofrIorb": sofr_iorb_tail,
+        },
     }
 
 
@@ -679,6 +968,10 @@ def render_html(model: Dict[str, Any]) -> str:
             f'</article>'
         )
 
+    cnn_str = f'{sent["cnnFg"]:.1f} ({esc(sent["cnnFgRating"])})' if sent.get("cnnFg") is not None else "—"
+    sofr_spr_str = fmt_signed(mon.get("sofrIorbBps"), 1, " bp")
+    sofr_sma5_str = fmt_signed(mon.get("sofrIorbSma5Bps"), 1, " bp")
+
     cards_html = (
         '<div class="fab5-cards">'
         + card(
@@ -698,11 +991,11 @@ def render_html(model: Dict[str, Any]) -> str:
             sent["weightPct"],
             sent["score"],
             sent["maxScore"],
-            f'AAII {fmt_signed(sent["aaiiSpreadPp"], 1, " pp")} <span>· VIX/VIX3M {sent["vixRatio"]:.2f}</span>',
+            f'CNN F&amp;G {cnn_str} <span>· AAII {fmt_signed(sent["aaiiSpreadPp"], 1, " pp")}</span>',
             [
-                f'AAII Bull / Bear: <strong>{sent["aaiiBullPct"]:.1f}%</strong> / <strong>{sent["aaiiBearPct"]:.1f}%</strong> ({esc(sent["aaiiDate"] or "—")})',
-                f'Panic (+1) trigger: AAII &lt; <strong>−20 pp</strong> or VIX/VIX3M &gt; <strong>1.05</strong>',
-                f'VIX / VIX3M: <strong>{sent["vix"]:.2f}</strong> / <strong>{sent["vix3m"]:.2f}</strong>',
+                f'CNN Fear &amp; Greed: <strong>{cnn_str}</strong> ({esc(sent.get("cnnFgDate") or "—")})',
+                f'AAII Bull / Bear: <strong>{sent["aaiiBullPct"]:.1f}%</strong> / <strong>{sent["aaiiBearPct"]:.1f}%</strong> · VIX/VIX3M: <strong>{sent["vixRatio"]:.2f}</strong>',
+                f'Panic (+1): CNN ≤ <strong>25</strong>, AAII &lt; <strong>−20 pp</strong>, or VIX/3M &gt; <strong>1.05</strong> · Greed (−1): 2 of 3',
             ],
         )
         + card(
@@ -710,11 +1003,11 @@ def render_html(model: Dict[str, Any]) -> str:
             mon["weightPct"],
             mon["score"],
             mon["maxScore"],
-            f'HY OAS {mon["creditSpreadPct"]:.2f}% <span>({fmt_signed(mon["creditVs200Pct"], 1, "%")} vs 200d)</span>',
+            f'HY OAS {mon["creditSpreadPct"]:.2f}% <span>· SOFR−IORB {sofr_spr_str}</span>',
             [
-                f'Credit 200d / 20d SMA: <strong>{mon["creditSma200Pct"]:.2f}%</strong> / <strong>{bp["creditSma20Pct"]:.2f}%</strong>',
+                f'Credit 200d / 20d SMA: <strong>{mon["creditSma200Pct"]:.2f}%</strong> / <strong>{bp["creditSma20Pct"]:.2f}%</strong> ({fmt_signed(mon["creditVs200Pct"], 1, "%")} vs 200d)',
+                f'SOFR − IORB: <strong>{sofr_spr_str}</strong> (5d SMA: <strong>{sofr_sma5_str}</strong> · stress &gt; <strong>+5 bp</strong>)',
                 f'10Y Yield (DGS10): <strong>{mon["dgs10Pct"]:.2f}%</strong> ({fmt_signed(mon["dgs10Vs200Pp"], 2, " pp")} vs 200d {mon["dgs10Sma200Pct"]:.2f}%)',
-                f'Stress trigger: Spread &gt; <strong>+15%</strong> above 200d SMA',
             ],
         )
         + card(
@@ -749,16 +1042,73 @@ def render_html(model: Dict[str, Any]) -> str:
         )
         triggers_note = f'<p class="fab5-triggers-line"><strong>Recent Bottom-Picker Triggers (2Y):</strong> {t_items}</p>'
 
+    def subpanel(canvas_id: str, title: str, legend_html: str, box_cls: str = "") -> str:
+        cls = f"fab5-subpanel-box {box_cls}".strip()
+        return (
+            '<div class="fab5-subpanel">'
+            f'<div class="fab5-subpanel-head">'
+            f'<span class="fab5-subpanel-title">{title}</span>'
+            f'<div class="fab5-subpanel-legend">{legend_html}</div>'
+            '</div>'
+            f'<div class="{cls}"><canvas id="{canvas_id}" aria-label="{esc(title)}"></canvas></div>'
+            '</div>'
+        )
+
+    subpanels_html = (
+        '<div class="fab5-subpanels">'
+        + subpanel(
+            "fab5SubScore",
+            "Composite Score (−5 to +5)",
+            '<span><i class="fab5-dot" style="background:#38bdf8"></i>Weekly Score</span>'
+            '<span><i class="fab5-dash" style="border-color:#6ee7b7"></i>+1.5 Bull</span>'
+            '<span><i class="fab5-dash" style="border-color:#f87171"></i>−1.5 Bear</span>',
+            "is-compact",
+        )
+        + subpanel(
+            "fab5SubBreadth",
+            "Tape — Sector Breadth (% &gt; 200d SMA)",
+            '<span><i class="fab5-dot" style="background:#34d399"></i>Sectors &gt; 200d</span>'
+            '<span><i class="fab5-dash" style="border-color:#6ee7b7"></i>60% Bull</span>'
+            '<span><i class="fab5-dash" style="border-color:#f87171"></i>40% Bear</span>',
+            "is-compact",
+        )
+        + subpanel(
+            "fab5SubSentiment",
+            "Sentiment — CNN Fear &amp; Greed (L) &amp; AAII Spread (R)",
+            '<span><i class="fab5-dot" style="background:#38bdf8"></i>CNN F&amp;G (0–100)</span>'
+            '<span><i class="fab5-dot" style="background:#fbbf24"></i>AAII Spread (pp)</span>'
+            f'<span>VIX/3M now: <strong>{sent["vixRatio"]:.2f}</strong></span>',
+        )
+        + subpanel(
+            "fab5SubMonetary",
+            "Credit &amp; Rates — HY OAS (L) &amp; 10Y Yield (R)",
+            '<span><i class="fab5-dot" style="background:#f87171"></i>HY OAS (%)</span>'
+            '<span><i class="fab5-dash" style="border-color:#94a3b8"></i>HY 200d SMA</span>'
+            '<span><i class="fab5-dot" style="background:#a78bfa"></i>10Y Yield (%)</span>',
+        )
+        + subpanel(
+            "fab5SubFunding",
+            "Funding Liquidity — SOFR − IORB Spread (bps)",
+            '<span><i class="fab5-dot" style="background:#7dd3fc"></i>Daily Spread</span>'
+            '<span><i class="fab5-dot" style="background:#e8eefc"></i>5d SMA</span>'
+            '<span><i class="fab5-dash" style="border-color:#f87171"></i>+5 bp Stress</span>',
+            "is-bottom",
+        )
+        + "</div>"
+    )
+
     chart_html = (
         '<figure class="rates-chart fab5-chart-wrap">'
-        '<figcaption>SPY Price with Fab Five Regime Bands &amp; Bottom-Picker Triggers (Trailing 2 Years)</figcaption>'
+        '<figcaption>SPY Price with Fab Five Regime Bands, Bottom-Picker Triggers &amp; Indicator Sub-Panels (Trailing 2 Years)</figcaption>'
         '<div class="fab5-legend">'
         '<span><i class="fab5-swatch is-bull"></i>Bullish (≥ +1.5)</span>'
         '<span><i class="fab5-swatch is-neutral"></i>Neutral (−1.5 to +1.5)</span>'
         '<span><i class="fab5-swatch is-bear"></i>Bearish (&lt; −1.5)</span>'
         '<span><i class="fab5-swatch is-trigger"></i>50% Early Re-entry Trigger</span>'
+        '<span><i class="fab5-dash" style="border-color:#94a3b8"></i>SPY 200d SMA</span>'
         '</div>'
         '<div class="fab5-canvas-box"><canvas id="fab5Chart" aria-label="SPY price with Fab Five regime bands"></canvas></div>'
+        f'{subpanels_html}'
         f'{triggers_note}'
         '<p class="rates-note">Core Fab Five scores are evaluated on Friday closes (−5 to +5); the Bottom-Picker overlay monitors daily Credit Peak (&lt;20d SMA) + Breadth Thrust during Bearish regimes. JSON feed: <a href="data/fab5_latest.json">data/fab5_latest.json</a>.</p>'
         f'<script type="application/json" id="fab5-data">{chart_payload}</script>'
@@ -770,7 +1120,9 @@ def render_html(model: Dict[str, Any]) -> str:
         f'Updated {esc(model["asOfHkt"])} · Sources: Yahoo Finance, '
         f'{esc(src["rates"])} ({esc(src["fredDgs10Date"])}), '
         f'{esc(src["credit"])} ({esc(src["fredCreditDate"])}), '
-        f'{esc(src["sentiment"])} ({esc(src["aaiiDate"] or "—")}).</p>'
+        f'{esc(src["sentiment"])} ({esc(src["aaiiDate"] or "—")}), '
+        f'{esc(src["cnnFg"])} ({esc(src["cnnFgDate"] or "—")}), '
+        f'{esc(src["funding"])} ({esc(src["sofrIorbDate"] or "—")}).</p>'
     )
 
     return asof + warn_html + banner + cards_html + chart_html

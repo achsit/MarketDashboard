@@ -1,7 +1,7 @@
 {
-  "schema": 1,
-  "asOfUtc": "2026-12-17 09:39 UTC",
-  "asOfHkt": "2026-12-17 17:39 HKT",
+  "schema": 2,
+  "asOfUtc": "2026-12-17 10:03 UTC",
+  "asOfHkt": "2026-12-17 18:03 HKT",
   "latestDate": "2026-12-16",
   "warnings": [],
   "sources": {
@@ -11,16 +11,22 @@
     "sentiment": "AAII Survey (sentiment.xls)",
     "aaiiDate": "2026-12-10",
     "aaiiStale": false,
+    "cnnFg": "CNN Fear & Greed (whit3rabbit CSV + CNN API)",
+    "cnnFgDate": "2026-12-17",
+    "cnnFgStale": false,
+    "funding": "rates.json (NY Fed + FRED)",
+    "sofrIorbDate": "2026-12-15",
+    "fundingStale": false,
     "fredDgs10Date": "2026-12-15",
     "fredCreditDate": "2026-12-15"
   },
   "headline": {
-    "score": -3,
-    "dailyScore": -3,
+    "score": -2,
+    "dailyScore": -2,
     "minScore": -5,
     "maxScore": 5,
     "regime": "BEARISH",
-    "bottomPickerState": "INACTIVE",
+    "bottomPickerState": "CAPITULATION WATCH",
     "allocationPct": 0,
     "allocationLabel": "0% SPY / 100% T-Bills (Defensive)"
   },
@@ -42,18 +48,23 @@
     },
     "sentiment": {
       "weightPct": 20,
-      "score": 0,
+      "score": 1,
       "minScore": -1,
       "maxScore": 1,
       "aaiiSpreadPp": 5.7,
       "aaiiBullPct": 41.5,
       "aaiiBearPct": 35.8,
       "aaiiDate": "2026-12-10",
+      "cnnFg": 22.6,
+      "cnnFgRating": "Extreme Fear",
+      "cnnFgDate": "2026-12-17",
       "vix": 23.77,
       "vix3m": 24.51,
       "vixRatio": 0.97,
       "fearThresholdAaii": -20.0,
-      "fearThresholdVixRatio": 1.05
+      "fearThresholdVixRatio": 1.05,
+      "fearThresholdCnnFg": 25.0,
+      "greedThresholdCnnFg": 75.0
     },
     "monetary": {
       "weightPct": 20,
@@ -66,7 +77,13 @@
       "creditSpreadPct": 3.91,
       "creditSma200Pct": 2.99,
       "creditVs200Pct": 30.9,
-      "creditSource": "FRED BAMLH0A0HYM2 (HY OAS)"
+      "creditSource": "FRED BAMLH0A0HYM2 (HY OAS)",
+      "sofrPct": 4.2,
+      "iorbPct": 4.15,
+      "sofrIorbBps": 5.0,
+      "sofrIorbSma5Bps": 1.4,
+      "sofrIorbStressBps": 5.0,
+      "sofrIorbDate": "2026-12-15"
     },
     "combo": {
       "weightPct": 20,
@@ -80,8 +97,8 @@
     }
   },
   "bottomPicker": {
-    "state": "INACTIVE",
-    "watchDaysLeft": 0,
+    "state": "CAPITULATION WATCH",
+    "watchDaysLeft": 60,
     "creditPeak": false,
     "creditSma20Pct": 3.66,
     "breadthThrust": false,
@@ -105,6 +122,7 @@
     {
       "date": "2024-12-20",
       "spy": 579.76,
+      "spySma200": 537.16,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -114,11 +132,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 27.6,
+      "aaiiSpread": 9.3,
+      "vixRatio": 0.913,
+      "hyOas": 2.86,
+      "hySma200": 3.09,
+      "dgs10": 4.52,
+      "sofrIorbBps": -10.0,
+      "sofrIorbSma5Bps": -6.2
     },
     {
       "date": "2024-12-27",
       "spy": 583.55,
+      "spySma200": 538.94,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -128,11 +157,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 33.8,
+      "aaiiSpread": 3.7,
+      "vixRatio": 0.883,
+      "hyOas": 2.84,
+      "hySma200": 3.08,
+      "dgs10": 4.62,
+      "sofrIorbBps": 6.0,
+      "sofrIorbSma5Bps": -0.0
     },
     {
       "date": "2025-01-03",
       "spy": 580.54,
+      "spySma200": 540.5,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -142,11 +182,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 28.9,
+      "aaiiSpread": 1.3,
+      "vixRatio": 0.889,
+      "hyOas": 2.81,
+      "hySma200": 3.08,
+      "dgs10": 4.6,
+      "sofrIorbBps": -9.0,
+      "sofrIorbSma5Bps": 0.6
     },
     {
       "date": "2025-01-10",
       "spy": 569.31,
+      "spySma200": 541.93,
       "score": 2,
       "dailyScore": 2,
       "regime": "BULLISH",
@@ -156,11 +207,22 @@
       "tape": 1,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 54.5,
+      "rspSpyAbove200": false,
+      "cnnFg": 25.6,
+      "aaiiSpread": -2.7,
+      "vixRatio": 0.932,
+      "hyOas": 2.81,
+      "hySma200": 3.07,
+      "dgs10": 4.77,
+      "sofrIorbBps": -10.0,
+      "sofrIorbSma5Bps": -11.2
     },
     {
       "date": "2025-01-17",
       "spy": 586.07,
+      "spySma200": 543.72,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -170,11 +232,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 36.0,
+      "aaiiSpread": -15.1,
+      "vixRatio": 0.878,
+      "hyOas": 2.64,
+      "hySma200": 3.06,
+      "dgs10": 4.61,
+      "sofrIorbBps": -11.0,
+      "sofrIorbSma5Bps": -11.4
     },
     {
       "date": "2025-01-24",
       "spy": 596.26,
+      "spySma200": 545.57,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -184,11 +257,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 45.8,
+      "aaiiSpread": 14.0,
+      "vixRatio": 0.846,
+      "hyOas": 2.6,
+      "hySma200": 3.05,
+      "dgs10": 4.63,
+      "sofrIorbBps": -6.0,
+      "sofrIorbSma5Bps": -8.6
     },
     {
       "date": "2025-01-31",
       "spy": 590.22,
+      "spySma200": 547.87,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -198,11 +282,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 43.8,
+      "aaiiSpread": 6.9,
+      "vixRatio": 0.891,
+      "hyOas": 2.68,
+      "hySma200": 3.04,
+      "dgs10": 4.58,
+      "sofrIorbBps": -2.0,
+      "sofrIorbSma5Bps": -4.4
     },
     {
       "date": "2025-02-07",
-      "spy": 589.2,
+      "spy": 589.19,
+      "spySma200": 550.5,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -212,11 +307,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 38.4,
+      "aaiiSpread": -9.5,
+      "vixRatio": 0.888,
+      "hyOas": 2.67,
+      "hySma200": 3.02,
+      "dgs10": 4.49,
+      "sofrIorbBps": -5.0,
+      "sofrIorbSma5Bps": -5.6
     },
     {
       "date": "2025-02-14",
       "spy": 597.95,
+      "spySma200": 553.07,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -226,11 +332,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 43.7,
+      "aaiiSpread": -18.9,
+      "vixRatio": 0.829,
+      "hyOas": 2.62,
+      "hySma200": 3.01,
+      "dgs10": 4.47,
+      "sofrIorbBps": -7.0,
+      "sofrIorbSma5Bps": -6.6
     },
     {
       "date": "2025-02-21",
       "spy": 588.38,
+      "spySma200": 555.21,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -240,11 +357,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 37.0,
+      "aaiiSpread": -11.3,
+      "vixRatio": 0.935,
+      "hyOas": 2.78,
+      "hySma200": 3.0,
+      "dgs10": 4.42,
+      "sofrIorbBps": -6.0,
+      "sofrIorbSma5Bps": -5.6
     },
     {
       "date": "2025-02-28",
       "spy": 582.73,
+      "spySma200": 557.16,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -254,11 +382,22 @@
       "tape": 2,
       "sentiment": 1,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 20.7,
+      "aaiiSpread": -41.2,
+      "vixRatio": 0.973,
+      "hyOas": 2.87,
+      "hySma200": 2.99,
+      "dgs10": 4.24,
+      "sofrIorbBps": -1.0,
+      "sofrIorbSma5Bps": -5.0
     },
     {
       "date": "2025-03-07",
       "spy": 564.82,
+      "spySma200": 558.56,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -268,11 +407,22 @@
       "tape": 2,
       "sentiment": 1,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": true,
+      "cnnFg": 17.6,
+      "aaiiSpread": -37.8,
+      "vixRatio": 1.035,
+      "hyOas": 2.97,
+      "hySma200": 2.99,
+      "dgs10": 4.32,
+      "sofrIorbBps": -6.0,
+      "sofrIorbSma5Bps": -6.2
     },
     {
       "date": "2025-03-14",
       "spy": 551.97,
+      "spySma200": 559.39,
       "score": 1,
       "dailyScore": 1,
       "regime": "NEUTRAL",
@@ -282,11 +432,22 @@
       "tape": 1,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 54.5,
+      "rspSpyAbove200": true,
+      "cnnFg": 22.1,
+      "aaiiSpread": -40.1,
+      "vixRatio": 0.982,
+      "hyOas": 3.25,
+      "hySma200": 2.99,
+      "dgs10": 4.31,
+      "sofrIorbBps": -10.0,
+      "sofrIorbSma5Bps": -8.8
     },
     {
       "date": "2025-03-21",
       "spy": 554.78,
+      "spySma200": 560.46,
       "score": 0,
       "dailyScore": 0,
       "regime": "NEUTRAL",
@@ -296,11 +457,22 @@
       "tape": 0,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 45.5,
+      "rspSpyAbove200": true,
+      "cnnFg": 22.7,
+      "aaiiSpread": -36.5,
+      "vixRatio": 0.947,
+      "hyOas": 3.21,
+      "hySma200": 2.99,
+      "dgs10": 4.25,
+      "sofrIorbBps": -10.0,
+      "sofrIorbSma5Bps": -9.8
     },
     {
       "date": "2025-03-28",
       "spy": 546.59,
+      "spySma200": 561.48,
       "score": 0,
       "dailyScore": 0,
       "regime": "NEUTRAL",
@@ -310,11 +482,22 @@
       "tape": 0,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 45.5,
+      "rspSpyAbove200": true,
+      "cnnFg": 26.4,
+      "aaiiSpread": -24.7,
+      "vixRatio": 0.984,
+      "hyOas": 3.47,
+      "hySma200": 2.99,
+      "dgs10": 4.27,
+      "sofrIorbBps": -6.0,
+      "sofrIorbSma5Bps": -6.2
     },
     {
       "date": "2025-04-04",
       "spy": 497.04,
+      "spySma200": 561.72,
       "score": -2,
       "dailyScore": -2,
       "regime": "BEARISH",
@@ -324,11 +507,22 @@
       "tape": -1,
       "sentiment": 1,
       "monetary": -1,
-      "combo": -1
+      "combo": -1,
+      "secPct200": 0.0,
+      "rspSpyAbove200": true,
+      "cnnFg": 5.4,
+      "aaiiSpread": -40.2,
+      "vixRatio": 1.234,
+      "hyOas": 4.45,
+      "hySma200": 3.01,
+      "dgs10": 4.01,
+      "sofrIorbBps": -5.0,
+      "sofrIorbSma5Bps": -1.8
     },
     {
       "date": "2025-04-11",
       "spy": 525.23,
+      "spySma200": 561.28,
       "score": -1,
       "dailyScore": -1,
       "regime": "NEUTRAL",
@@ -338,11 +532,22 @@
       "tape": -1,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 18.2,
+      "rspSpyAbove200": false,
+      "cnnFg": 8.4,
+      "aaiiSpread": -30.4,
+      "vixRatio": 1.108,
+      "hyOas": 4.26,
+      "hySma200": 3.04,
+      "dgs10": 4.48,
+      "sofrIorbBps": -7.0,
+      "sofrIorbSma5Bps": -3.0
     },
     {
       "date": "2025-04-17",
       "spy": 517.82,
+      "spySma200": 561.12,
       "score": -2,
       "dailyScore": -2,
       "regime": "BEARISH",
@@ -352,11 +557,22 @@
       "tape": -2,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 18.2,
+      "rspSpyAbove200": true,
+      "cnnFg": 16.1,
+      "aaiiSpread": -31.4,
+      "vixRatio": 1.01,
+      "hyOas": 4.02,
+      "hySma200": 3.06,
+      "dgs10": 4.34,
+      "sofrIorbBps": -8.0,
+      "sofrIorbSma5Bps": -7.0
     },
     {
       "date": "2025-04-24",
       "spy": 537.77,
+      "spySma200": 560.79,
       "score": -2,
       "dailyScore": -2,
       "regime": "BEARISH",
@@ -366,11 +582,22 @@
       "tape": -2,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 36.4,
+      "rspSpyAbove200": true,
+      "cnnFg": 24.1,
+      "aaiiSpread": -33.6,
+      "vixRatio": 1.001,
+      "hyOas": 3.73,
+      "hySma200": 3.07,
+      "dgs10": 4.32,
+      "sofrIorbBps": -11.0,
+      "sofrIorbSma5Bps": -9.8
     },
     {
       "date": "2025-04-25",
       "spy": 541.66,
+      "spySma200": 560.79,
       "score": -2,
       "dailyScore": -2,
       "regime": "BEARISH",
@@ -380,11 +607,22 @@
       "tape": -2,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 36.4,
+      "rspSpyAbove200": false,
+      "cnnFg": 34.5,
+      "aaiiSpread": -33.6,
+      "vixRatio": 0.979,
+      "hyOas": 3.67,
+      "hySma200": 3.07,
+      "dgs10": 4.29,
+      "sofrIorbBps": -7.0,
+      "sofrIorbSma5Bps": -9.6
     },
     {
       "date": "2025-05-02",
       "spy": 557.51,
+      "spySma200": 560.83,
       "score": -1,
       "dailyScore": -1,
       "regime": "NEUTRAL",
@@ -394,11 +632,22 @@
       "tape": -1,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 54.5,
+      "rspSpyAbove200": false,
+      "cnnFg": 38.3,
+      "aaiiSpread": -38.3,
+      "vixRatio": 0.945,
+      "hyOas": 3.6,
+      "hySma200": 3.09,
+      "dgs10": 4.33,
+      "sofrIorbBps": -4.0,
+      "sofrIorbSma5Bps": -2.4
     },
     {
       "date": "2025-05-09",
       "spy": 555.13,
+      "spySma200": 561.18,
       "score": -2,
       "dailyScore": -2,
       "regime": "BEARISH",
@@ -408,11 +657,22 @@
       "tape": -2,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 45.5,
+      "rspSpyAbove200": false,
+      "cnnFg": 60.0,
+      "aaiiSpread": -22.1,
+      "vixRatio": 0.937,
+      "hyOas": 3.53,
+      "hySma200": 3.1,
+      "dgs10": 4.37,
+      "sofrIorbBps": -12.0,
+      "sofrIorbSma5Bps": -9.6
     },
     {
       "date": "2025-05-16",
       "spy": 584.5,
+      "spySma200": 562.44,
       "score": 1,
       "dailyScore": 1,
       "regime": "NEUTRAL",
@@ -422,11 +682,22 @@
       "tape": 1,
       "sentiment": 0,
       "monetary": -1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 70.6,
+      "aaiiSpread": -8.5,
+      "vixRatio": 0.859,
+      "hyOas": 3.16,
+      "hySma200": 3.1,
+      "dgs10": 4.43,
+      "sofrIorbBps": -10.0,
+      "sofrIorbSma5Bps": -10.4
     },
     {
       "date": "2025-05-23",
       "spy": 569.66,
+      "spySma200": 563.88,
       "score": 1,
       "dailyScore": 1,
       "regime": "NEUTRAL",
@@ -436,11 +707,22 @@
       "tape": 1,
       "sentiment": 0,
       "monetary": -1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 63.6,
+      "rspSpyAbove200": false,
+      "cnnFg": 64.1,
+      "aaiiSpread": 1.0,
+      "vixRatio": 0.937,
+      "hyOas": 3.4,
+      "hySma200": 3.09,
+      "dgs10": 4.51,
+      "sofrIorbBps": -14.0,
+      "sofrIorbSma5Bps": -13.2
     },
     {
       "date": "2025-05-30",
       "spy": 579.77,
+      "spySma200": 565.17,
       "score": 1,
       "dailyScore": 1,
       "regime": "NEUTRAL",
@@ -450,11 +732,22 @@
       "tape": 1,
       "sentiment": 0,
       "monetary": -1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 63.6,
+      "rspSpyAbove200": false,
+      "cnnFg": 61.9,
+      "aaiiSpread": -9.0,
+      "vixRatio": 0.869,
+      "hyOas": 3.31,
+      "hySma200": 3.09,
+      "dgs10": 4.41,
+      "sofrIorbBps": -5.0,
+      "sofrIorbSma5Bps": -8.4
     },
     {
       "date": "2025-06-06",
       "spy": 589.36,
+      "spySma200": 566.4,
       "score": 1,
       "dailyScore": 1,
       "regime": "NEUTRAL",
@@ -464,11 +757,22 @@
       "tape": 1,
       "sentiment": 0,
       "monetary": -1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 63.6,
+      "rspSpyAbove200": false,
+      "cnnFg": 61.8,
+      "aaiiSpread": -8.8,
+      "vixRatio": 0.838,
+      "hyOas": 3.09,
+      "hySma200": 3.08,
+      "dgs10": 4.51,
+      "sofrIorbBps": -11.0,
+      "sofrIorbSma5Bps": -9.4
     },
     {
       "date": "2025-06-13",
       "spy": 587.26,
+      "spySma200": 567.54,
       "score": 1,
       "dailyScore": 1,
       "regime": "NEUTRAL",
@@ -478,11 +782,22 @@
       "tape": 1,
       "sentiment": 0,
       "monetary": -1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 59.5,
+      "aaiiSpread": 3.1,
+      "vixRatio": 0.92,
+      "hyOas": 3.18,
+      "hySma200": 3.08,
+      "dgs10": 4.41,
+      "sofrIorbBps": -12.0,
+      "sofrIorbSma5Bps": -11.8
     },
     {
       "date": "2025-06-20",
       "spy": 586.31,
+      "spySma200": 568.39,
       "score": 1,
       "dailyScore": 1,
       "regime": "NEUTRAL",
@@ -492,11 +807,22 @@
       "tape": 1,
       "sentiment": 0,
       "monetary": -1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 54.5,
+      "aaiiSpread": -8.2,
+      "vixRatio": 0.917,
+      "hyOas": 3.13,
+      "hySma200": 3.08,
+      "dgs10": 4.38,
+      "sofrIorbBps": -11.0,
+      "sofrIorbSma5Bps": -10.4
     },
     {
       "date": "2025-06-27",
       "spy": 606.66,
+      "spySma200": 570.05,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -506,11 +832,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 64.8,
+      "aaiiSpread": -5.2,
+      "vixRatio": 0.839,
+      "hyOas": 3.02,
+      "hySma200": 3.07,
+      "dgs10": 4.29,
+      "sofrIorbBps": -1.0,
+      "sofrIorbSma5Bps": -5.2
     },
     {
       "date": "2025-07-03",
       "spy": 616.96,
+      "spySma200": 571.45,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -520,25 +857,47 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 77.6,
+      "aaiiSpread": 11.9,
+      "vixRatio": 0.853,
+      "hyOas": 2.8,
+      "hySma200": 3.06,
+      "dgs10": 4.35,
+      "sofrIorbBps": -5.0,
+      "sofrIorbSma5Bps": 0.6
     },
     {
       "date": "2025-07-11",
       "spy": 615.26,
-      "score": 3,
-      "dailyScore": 3,
+      "spySma200": 573.03,
+      "score": 2,
+      "dailyScore": 2,
       "regime": "BULLISH",
       "bpState": "INACTIVE",
       "allocationPct": 100,
       "isTrigger": false,
       "tape": 2,
-      "sentiment": 0,
+      "sentiment": -1,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 75.3,
+      "aaiiSpread": 5.7,
+      "vixRatio": 0.847,
+      "hyOas": 2.97,
+      "hySma200": 3.06,
+      "dgs10": 4.43,
+      "sofrIorbBps": -9.0,
+      "sofrIorbSma5Bps": -7.8
     },
     {
       "date": "2025-07-18",
       "spy": 619.16,
+      "spySma200": 574.5,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -548,11 +907,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 73.9,
+      "aaiiSpread": 0.3,
+      "vixRatio": 0.838,
+      "hyOas": 2.93,
+      "hySma200": 3.05,
+      "dgs10": 4.44,
+      "sofrIorbBps": -10.0,
+      "sofrIorbSma5Bps": -6.4
     },
     {
       "date": "2025-07-25",
       "spy": 628.56,
+      "spySma200": 576.17,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -562,11 +932,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 74.7,
+      "aaiiSpread": 2.7,
+      "vixRatio": 0.815,
+      "hyOas": 2.84,
+      "hySma200": 3.05,
+      "dgs10": 4.4,
+      "sofrIorbBps": -4.0,
+      "sofrIorbSma5Bps": -10.0
     },
     {
       "date": "2025-08-01",
       "spy": 613.38,
+      "spySma200": 577.72,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -576,11 +957,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 63.6,
+      "rspSpyAbove200": false,
+      "cnnFg": 49.8,
+      "aaiiSpread": 7.3,
+      "vixRatio": 0.96,
+      "hyOas": 3.13,
+      "hySma200": 3.05,
+      "dgs10": 4.23,
+      "sofrIorbBps": -6.0,
+      "sofrIorbSma5Bps": -4.6
     },
     {
       "date": "2025-08-08",
       "spy": 628.64,
+      "spySma200": 579.07,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -590,11 +982,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 58.4,
+      "aaiiSpread": -8.4,
+      "vixRatio": 0.81,
+      "hyOas": 2.94,
+      "hySma200": 3.05,
+      "dgs10": 4.27,
+      "sofrIorbBps": -5.0,
+      "sofrIorbSma5Bps": -5.8
     },
     {
       "date": "2025-08-15",
       "spy": 634.81,
+      "spySma200": 580.73,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -604,11 +1007,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 63.5,
+      "aaiiSpread": -16.3,
+      "vixRatio": 0.81,
+      "hyOas": 2.88,
+      "hySma200": 3.05,
+      "dgs10": 4.33,
+      "sofrIorbBps": -4.0,
+      "sofrIorbSma5Bps": -5.4
     },
     {
       "date": "2025-08-22",
       "spy": 636.66,
+      "spySma200": 582.44,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -618,11 +1032,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 55.5,
+      "aaiiSpread": -14.0,
+      "vixRatio": 0.801,
+      "hyOas": 2.88,
+      "hySma200": 3.05,
+      "dgs10": 4.26,
+      "sofrIorbBps": -4.0,
+      "sofrIorbSma5Bps": -6.8
     },
     {
       "date": "2025-08-29",
       "spy": 636.4,
+      "spySma200": 584.04,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -632,11 +1057,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 61.5,
+      "aaiiSpread": -4.8,
+      "vixRatio": 0.837,
+      "hyOas": 2.82,
+      "hySma200": 3.05,
+      "dgs10": 4.23,
+      "sofrIorbBps": -6.0,
+      "sofrIorbSma5Bps": -4.2
     },
     {
       "date": "2025-09-05",
       "spy": 638.56,
+      "spySma200": 585.1,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -646,11 +1082,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 58.7,
+      "aaiiSpread": -10.7,
+      "vixRatio": 0.824,
+      "hyOas": 2.83,
+      "hySma200": 3.05,
+      "dgs10": 4.1,
+      "sofrIorbBps": 2.0,
+      "sofrIorbSma5Bps": -1.0
     },
     {
       "date": "2025-09-12",
-      "spy": 648.59,
+      "spy": 648.6,
+      "spySma200": 586.81,
       "score": 5,
       "dailyScore": 5,
       "regime": "BULLISH",
@@ -660,11 +1107,22 @@
       "tape": 2,
       "sentiment": 1,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 61.3,
+      "aaiiSpread": -21.5,
+      "vixRatio": 0.817,
+      "hyOas": 2.79,
+      "hySma200": 3.06,
+      "dgs10": 4.06,
+      "sofrIorbBps": 2.0,
+      "sofrIorbSma5Bps": 0.4
     },
     {
       "date": "2025-09-19",
       "spy": 656.62,
+      "spySma200": 588.49,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -674,11 +1132,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 66.2,
+      "aaiiSpread": -0.7,
+      "vixRatio": 0.836,
+      "hyOas": 2.72,
+      "hySma200": 3.06,
+      "dgs10": 4.14,
+      "sofrIorbBps": -1.0,
+      "sofrIorbSma5Bps": 1.2
     },
     {
       "date": "2025-09-26",
       "spy": 654.76,
+      "spySma200": 590.06,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -688,11 +1157,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 51.3,
+      "aaiiSpread": 2.5,
+      "vixRatio": 0.831,
+      "hyOas": 2.75,
+      "hySma200": 3.06,
+      "dgs10": 4.2,
+      "sofrIorbBps": 1.0,
+      "sofrIorbSma5Bps": -0.4
     },
     {
       "date": "2025-10-03",
       "spy": 662.07,
+      "spySma200": 591.79,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -702,11 +1182,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 52.6,
+      "aaiiSpread": 3.8,
+      "vixRatio": 0.873,
+      "hyOas": 2.8,
+      "hySma200": 3.06,
+      "dgs10": 4.13,
+      "sofrIorbBps": 3.0,
+      "sofrIorbSma5Bps": 4.0
     },
     {
       "date": "2025-10-10",
       "spy": 646.05,
+      "spySma200": 593.75,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -716,53 +1207,97 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 30.1,
+      "aaiiSpread": 10.2,
+      "vixRatio": 0.95,
+      "hyOas": 3.18,
+      "hySma200": 3.07,
+      "dgs10": 4.05,
+      "sofrIorbBps": 0.0,
+      "sofrIorbSma5Bps": -1.2
     },
     {
       "date": "2025-10-17",
       "spy": 657.3,
-      "score": 4,
-      "dailyScore": 4,
+      "spySma200": 595.54,
+      "score": 3,
+      "dailyScore": 3,
       "regime": "BULLISH",
       "bpState": "INACTIVE",
       "allocationPct": 100,
       "isTrigger": false,
       "tape": 2,
-      "sentiment": 0,
-      "monetary": 1,
-      "combo": 1
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 100.0,
+      "rspSpyAbove200": false,
+      "cnnFg": 22.3,
+      "aaiiSpread": -12.4,
+      "vixRatio": 0.941,
+      "hyOas": 3.04,
+      "hySma200": 3.07,
+      "dgs10": 4.02,
+      "sofrIorbBps": 3.0,
+      "sofrIorbSma5Bps": 7.2
     },
     {
       "date": "2025-10-24",
       "spy": 670.02,
-      "score": 4,
-      "dailyScore": 4,
+      "spySma200": 597.71,
+      "score": 2,
+      "dailyScore": 2,
       "regime": "BULLISH",
       "bpState": "INACTIVE",
       "allocationPct": 100,
       "isTrigger": false,
       "tape": 2,
       "sentiment": 0,
-      "monetary": 1,
-      "combo": 1
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 32.5,
+      "aaiiSpread": -5.8,
+      "vixRatio": 0.853,
+      "hyOas": 2.88,
+      "hySma200": 3.08,
+      "dgs10": 4.02,
+      "sofrIorbBps": 9.0,
+      "sofrIorbSma5Bps": 6.6
     },
     {
       "date": "2025-10-31",
       "spy": 674.78,
-      "score": 4,
-      "dailyScore": 4,
+      "spySma200": 600.28,
+      "score": 2,
+      "dailyScore": 2,
       "regime": "BULLISH",
       "bpState": "INACTIVE",
       "allocationPct": 100,
       "isTrigger": false,
       "tape": 2,
       "sentiment": 0,
-      "monetary": 1,
-      "combo": 1
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 34.5,
+      "aaiiSpread": 7.2,
+      "vixRatio": 0.851,
+      "hyOas": 2.94,
+      "hySma200": 3.08,
+      "dgs10": 4.11,
+      "sofrIorbBps": 32.0,
+      "sofrIorbSma5Bps": 17.2
     },
     {
       "date": "2025-11-07",
       "spy": 663.81,
+      "spySma200": 602.24,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -770,69 +1305,124 @@
       "allocationPct": 100,
       "isTrigger": false,
       "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 20.4,
+      "aaiiSpread": 1.7,
+      "vixRatio": 0.9,
+      "hyOas": 3.15,
+      "hySma200": 3.09,
+      "dgs10": 4.11,
+      "sofrIorbBps": 3.0,
+      "sofrIorbSma5Bps": 7.8
     },
     {
       "date": "2025-11-14",
       "spy": 664.76,
-      "score": 4,
-      "dailyScore": 4,
+      "spySma200": 604.21,
+      "score": 3,
+      "dailyScore": 3,
       "regime": "BULLISH",
       "bpState": "INACTIVE",
       "allocationPct": 100,
       "isTrigger": false,
       "tape": 2,
-      "sentiment": 0,
-      "monetary": 1,
-      "combo": 1
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 22.1,
+      "aaiiSpread": -17.5,
+      "vixRatio": 0.919,
+      "hyOas": 3.07,
+      "hySma200": 3.1,
+      "dgs10": 4.14,
+      "sofrIorbBps": 5.0,
+      "sofrIorbSma5Bps": 6.6
     },
     {
       "date": "2025-11-21",
       "spy": 652.0,
-      "score": 3,
-      "dailyScore": 3,
+      "spySma200": 605.76,
+      "score": 4,
+      "dailyScore": 4,
       "regime": "BULLISH",
       "bpState": "INACTIVE",
       "allocationPct": 100,
       "isTrigger": false,
       "tape": 2,
-      "sentiment": 0,
+      "sentiment": 1,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 5.7,
+      "aaiiSpread": -11.0,
+      "vixRatio": 0.978,
+      "hyOas": 3.19,
+      "hySma200": 3.11,
+      "dgs10": 4.06,
+      "sofrIorbBps": 3.0,
+      "sofrIorbSma5Bps": 3.8
     },
     {
       "date": "2025-11-28",
       "spy": 676.1,
-      "score": 4,
-      "dailyScore": 4,
+      "spySma200": 607.32,
+      "score": 3,
+      "dailyScore": 3,
       "regime": "BULLISH",
       "bpState": "INACTIVE",
       "allocationPct": 100,
       "isTrigger": false,
       "tape": 2,
-      "sentiment": 0,
-      "monetary": 1,
-      "combo": 1
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 21.8,
+      "aaiiSpread": -10.7,
+      "vixRatio": 0.832,
+      "hyOas": 2.95,
+      "hySma200": 3.12,
+      "dgs10": 4.02,
+      "sofrIorbBps": 22.0,
+      "sofrIorbSma5Bps": 11.4
     },
     {
       "date": "2025-12-05",
       "spy": 678.37,
-      "score": 4,
-      "dailyScore": 4,
+      "spySma200": 609.23,
+      "score": 2,
+      "dailyScore": 2,
       "regime": "BULLISH",
       "bpState": "INACTIVE",
       "allocationPct": 100,
       "isTrigger": false,
       "tape": 2,
       "sentiment": 0,
-      "monetary": 1,
-      "combo": 1
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 38.1,
+      "aaiiSpread": 13.5,
+      "vixRatio": 0.8,
+      "hyOas": 2.85,
+      "hySma200": 3.12,
+      "dgs10": 4.14,
+      "sofrIorbBps": 3.0,
+      "sofrIorbSma5Bps": 8.6
     },
     {
       "date": "2025-12-12",
       "spy": 674.48,
+      "spySma200": 611.61,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -842,11 +1432,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 39.3,
+      "aaiiSpread": 14.0,
+      "vixRatio": 0.818,
+      "hyOas": 2.91,
+      "hySma200": 3.13,
+      "dgs10": 4.19,
+      "sofrIorbBps": 2.0,
+      "sofrIorbSma5Bps": 2.2
     },
     {
       "date": "2025-12-19",
       "spy": 675.32,
+      "spySma200": 614.11,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -856,11 +1457,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 44.2,
+      "aaiiSpread": 10.9,
+      "vixRatio": 0.817,
+      "hyOas": 2.9,
+      "hySma200": 3.13,
+      "dgs10": 4.16,
+      "sofrIorbBps": 1.0,
+      "sofrIorbSma5Bps": 4.0
     },
     {
       "date": "2025-12-26",
       "spy": 684.96,
+      "spySma200": 616.73,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -870,25 +1482,47 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 54.9,
+      "aaiiSpread": 2.6,
+      "vixRatio": 0.765,
+      "hyOas": 2.86,
+      "hySma200": 3.12,
+      "dgs10": 4.14,
+      "sofrIorbBps": 11.0,
+      "sofrIorbSma5Bps": 3.4
     },
     {
       "date": "2026-01-02",
       "spy": 677.88,
-      "score": 4,
-      "dailyScore": 4,
+      "spySma200": 619.33,
+      "score": 2,
+      "dailyScore": 2,
       "regime": "BULLISH",
       "bpState": "INACTIVE",
       "allocationPct": 100,
       "isTrigger": false,
       "tape": 2,
       "sentiment": 0,
-      "monetary": 1,
-      "combo": 1
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 45.2,
+      "aaiiSpread": 15.0,
+      "vixRatio": 0.805,
+      "hyOas": 2.83,
+      "hySma200": 3.11,
+      "dgs10": 4.19,
+      "sofrIorbBps": 10.0,
+      "sofrIorbSma5Bps": 12.2
     },
     {
       "date": "2026-01-09",
       "spy": 688.69,
+      "spySma200": 622.47,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -898,11 +1532,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 54.1,
+      "aaiiSpread": 12.5,
+      "vixRatio": 0.81,
+      "hyOas": 2.74,
+      "hySma200": 3.1,
+      "dgs10": 4.18,
+      "sofrIorbBps": -1.0,
+      "sofrIorbSma5Bps": 0.8
     },
     {
       "date": "2026-01-16",
       "spy": 686.3,
+      "spySma200": 625.83,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -912,11 +1557,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 100.0,
+      "rspSpyAbove200": false,
+      "cnnFg": 63.8,
+      "aaiiSpread": 21.3,
+      "vixRatio": 0.835,
+      "hyOas": 2.65,
+      "hySma200": 3.09,
+      "dgs10": 4.24,
+      "sofrIorbBps": 0.0,
+      "sofrIorbSma5Bps": -0.2
     },
     {
       "date": "2026-01-23",
       "spy": 683.89,
+      "spySma200": 629.04,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -926,11 +1582,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 100.0,
+      "rspSpyAbove200": false,
+      "cnnFg": 54.9,
+      "aaiiSpread": 10.4,
+      "vixRatio": 0.84,
+      "hyOas": 2.68,
+      "hySma200": 3.06,
+      "dgs10": 4.24,
+      "sofrIorbBps": 0.0,
+      "sofrIorbSma5Bps": -0.8
     },
     {
       "date": "2026-01-30",
       "spy": 686.61,
+      "spySma200": 633.26,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -940,11 +1607,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 100.0,
+      "rspSpyAbove200": false,
+      "cnnFg": 58.6,
+      "aaiiSpread": 13.6,
+      "vixRatio": 0.869,
+      "hyOas": 2.8,
+      "hySma200": 3.02,
+      "dgs10": 4.26,
+      "sofrIorbBps": 3.0,
+      "sofrIorbSma5Bps": 0.8
     },
     {
       "date": "2026-02-06",
       "spy": 685.27,
+      "spySma200": 637.38,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -954,11 +1632,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 100.0,
+      "rspSpyAbove200": true,
+      "cnnFg": 45.4,
+      "aaiiSpread": 10.7,
+      "vixRatio": 1.0,
+      "hyOas": 2.87,
+      "hySma200": 2.99,
+      "dgs10": 4.22,
+      "sofrIorbBps": -1.0,
+      "sofrIorbSma5Bps": 1.4
     },
     {
       "date": "2026-02-13",
       "spy": 676.47,
+      "spySma200": 640.99,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -968,11 +1657,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": true,
+      "cnnFg": 33.8,
+      "aaiiSpread": 0.4,
+      "vixRatio": 0.929,
+      "hyOas": 2.95,
+      "hySma200": 2.97,
+      "dgs10": 4.04,
+      "sofrIorbBps": 1.0,
+      "sofrIorbSma5Bps": -0.2
     },
     {
       "date": "2026-02-20",
       "spy": 684.09,
+      "spySma200": 643.56,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -982,11 +1682,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": true,
+      "cnnFg": 42.3,
+      "aaiiSpread": -2.4,
+      "vixRatio": 0.905,
+      "hyOas": 2.86,
+      "hySma200": 2.95,
+      "dgs10": 4.08,
+      "sofrIorbBps": 1.0,
+      "sofrIorbSma5Bps": 3.6
     },
     {
       "date": "2026-02-27",
       "spy": 680.67,
+      "spySma200": 646.69,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -996,11 +1707,22 @@
       "tape": 2,
       "sentiment": 0,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": true,
+      "cnnFg": 41.2,
+      "aaiiSpread": -6.6,
+      "vixRatio": 0.921,
+      "hyOas": 3.1,
+      "hySma200": 2.94,
+      "dgs10": 3.97,
+      "sofrIorbBps": 3.0,
+      "sofrIorbSma5Bps": 2.0
     },
     {
       "date": "2026-03-06",
       "spy": 667.17,
+      "spySma200": 649.06,
       "score": 4,
       "dailyScore": 4,
       "regime": "BULLISH",
@@ -1010,25 +1732,47 @@
       "tape": 2,
       "sentiment": 1,
       "monetary": 0,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": true,
+      "cnnFg": 25.3,
+      "aaiiSpread": -2.5,
+      "vixRatio": 1.07,
+      "hyOas": 3.13,
+      "hySma200": 2.93,
+      "dgs10": 4.15,
+      "sofrIorbBps": 0.0,
+      "sofrIorbSma5Bps": 2.8
     },
     {
       "date": "2026-03-13",
       "spy": 657.16,
-      "score": 2,
-      "dailyScore": 2,
+      "spySma200": 651.32,
+      "score": 3,
+      "dailyScore": 3,
       "regime": "BULLISH",
       "bpState": "INACTIVE",
       "allocationPct": 100,
       "isTrigger": false,
       "tape": 2,
-      "sentiment": 0,
+      "sentiment": 1,
       "monetary": -1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": true,
+      "cnnFg": 16.7,
+      "aaiiSpread": -14.4,
+      "vixRatio": 0.997,
+      "hyOas": 3.28,
+      "hySma200": 2.93,
+      "dgs10": 4.28,
+      "sofrIorbBps": 0.0,
+      "sofrIorbSma5Bps": -0.4
     },
     {
       "date": "2026-03-20",
       "spy": 645.3,
+      "spySma200": 653.21,
       "score": 1,
       "dailyScore": 1,
       "regime": "NEUTRAL",
@@ -1038,11 +1782,22 @@
       "tape": 1,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 54.5,
+      "rspSpyAbove200": true,
+      "cnnFg": 8.4,
+      "aaiiSpread": -21.6,
+      "vixRatio": 0.976,
+      "hyOas": 3.24,
+      "hySma200": 2.93,
+      "dgs10": 4.39,
+      "sofrIorbBps": -3.0,
+      "sofrIorbSma5Bps": -0.8
     },
     {
       "date": "2026-03-27",
       "spy": 630.89,
+      "spySma200": 654.64,
       "score": 0,
       "dailyScore": 0,
       "regime": "NEUTRAL",
@@ -1052,403 +1807,22 @@
       "tape": 0,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 45.5,
+      "rspSpyAbove200": true,
+      "cnnFg": 8.2,
+      "aaiiSpread": -17.7,
+      "vixRatio": 1.061,
+      "hyOas": 3.42,
+      "hySma200": 2.93,
+      "dgs10": 4.44,
+      "sofrIorbBps": -2.0,
+      "sofrIorbSma5Bps": -1.6
     },
     {
       "date": "2026-04-02",
       "spy": 652.52,
-      "score": 0,
-      "dailyScore": 0,
-      "regime": "NEUTRAL",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 1,
-      "sentiment": 0,
-      "monetary": -1,
-      "combo": 0
-    },
-    {
-      "date": "2026-04-10",
-      "spy": 676.04,
-      "score": 2,
-      "dailyScore": 2,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": -1,
-      "combo": 1
-    },
-    {
-      "date": "2026-04-17",
-      "spy": 706.56,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-04-24",
-      "spy": 710.34,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-05-01",
-      "spy": 717.02,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-05-08",
-      "spy": 733.9,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-05-15",
-      "spy": 735.44,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-05-22",
-      "spy": 741.88,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-05-29",
-      "spy": 752.67,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-06-05",
-      "spy": 733.83,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-06-12",
-      "spy": 738.01,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-06-18",
-      "spy": 744.89,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-06-26",
-      "spy": 727.18,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-07-02",
-      "spy": 742.94,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-07-10",
-      "spy": 753.08,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-07-17",
-      "spy": 741.45,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-07-24",
-      "spy": 737.1,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-07-31",
-      "spy": 745.18,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-08-07",
-      "spy": 771.34,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-08-14",
-      "spy": 774.42,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-08-21",
-      "spy": 763.82,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-08-28",
-      "spy": 767.44,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-09-04",
-      "spy": 768.28,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-09-11",
-      "spy": 762.4,
-      "score": 3,
-      "dailyScore": 3,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-09-18",
-      "spy": 761.69,
-      "score": 2,
-      "dailyScore": 2,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 0,
-      "sentiment": 1,
-      "monetary": 0,
-      "combo": 1
-    },
-    {
-      "date": "2026-09-25",
-      "spy": 771.35,
-      "score": 0,
-      "dailyScore": 0,
-      "regime": "NEUTRAL",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 0,
-      "sentiment": 0,
-      "monetary": -1,
-      "combo": 1
-    },
-    {
-      "date": "2026-10-02",
-      "spy": 769.64,
-      "score": 0,
-      "dailyScore": 0,
-      "regime": "NEUTRAL",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 0,
-      "sentiment": 0,
-      "monetary": -1,
-      "combo": 1
-    },
-    {
-      "date": "2026-10-09",
-      "spy": 778.57,
-      "score": 0,
-      "dailyScore": 0,
-      "regime": "NEUTRAL",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 0,
-      "sentiment": 0,
-      "monetary": -1,
-      "combo": 1
-    },
-    {
-      "date": "2026-10-16",
-      "spy": 763.25,
+      "spySma200": 655.72,
       "score": 1,
       "dailyScore": 1,
       "regime": "NEUTRAL",
@@ -1456,55 +1830,724 @@
       "allocationPct": 100,
       "isTrigger": false,
       "tape": 1,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0,
+      "secPct200": 63.6,
+      "rspSpyAbove200": true,
+      "cnnFg": 18.3,
+      "aaiiSpread": -17.9,
+      "vixRatio": 0.966,
+      "hyOas": 3.17,
+      "hySma200": 2.94,
+      "dgs10": 4.31,
+      "sofrIorbBps": 1.0,
+      "sofrIorbSma5Bps": 0.0
+    },
+    {
+      "date": "2026-04-10",
+      "spy": 676.04,
+      "spySma200": 657.64,
+      "score": 2,
+      "dailyScore": 2,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
       "sentiment": 0,
       "monetary": -1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": true,
+      "cnnFg": 38.1,
+      "aaiiSpread": -7.2,
+      "vixRatio": 0.88,
+      "hyOas": 2.94,
+      "hySma200": 2.93,
+      "dgs10": 4.31,
+      "sofrIorbBps": -4.0,
+      "sofrIorbSma5Bps": -4.2
+    },
+    {
+      "date": "2026-04-17",
+      "spy": 706.56,
+      "spySma200": 659.87,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 100.0,
+      "rspSpyAbove200": false,
+      "cnnFg": 68.6,
+      "aaiiSpread": -11.1,
+      "vixRatio": 0.852,
+      "hyOas": 2.83,
+      "hySma200": 2.93,
+      "dgs10": 4.26,
+      "sofrIorbBps": 0.0,
+      "sofrIorbSma5Bps": 1.6
+    },
+    {
+      "date": "2026-04-24",
+      "spy": 710.34,
+      "spySma200": 662.17,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 65.4,
+      "aaiiSpread": 11.6,
+      "vixRatio": 0.878,
+      "hyOas": 2.86,
+      "hySma200": 2.93,
+      "dgs10": 4.31,
+      "sofrIorbBps": 1.0,
+      "sofrIorbSma5Bps": -0.8
+    },
+    {
+      "date": "2026-05-01",
+      "spy": 717.02,
+      "spySma200": 664.57,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 71.2,
+      "aaiiSpread": -1.6,
+      "vixRatio": 0.834,
+      "hyOas": 2.77,
+      "hySma200": 2.92,
+      "dgs10": 4.39,
+      "sofrIorbBps": -1.0,
+      "sofrIorbSma5Bps": -0.4
+    },
+    {
+      "date": "2026-05-08",
+      "spy": 733.9,
+      "spySma200": 667.18,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 67.3,
+      "aaiiSpread": 5.4,
+      "vixRatio": 0.839,
+      "hyOas": 2.81,
+      "hySma200": 2.92,
+      "dgs10": 4.38,
+      "sofrIorbBps": -5.0,
+      "sofrIorbSma5Bps": -3.8
+    },
+    {
+      "date": "2026-05-15",
+      "spy": 735.44,
+      "spySma200": 669.94,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 63.6,
+      "rspSpyAbove200": false,
+      "cnnFg": 63.2,
+      "aaiiSpread": 2.7,
+      "vixRatio": 0.863,
+      "hyOas": 2.8,
+      "hySma200": 2.92,
+      "dgs10": 4.59,
+      "sofrIorbBps": -10.0,
+      "sofrIorbSma5Bps": -7.0
+    },
+    {
+      "date": "2026-05-22",
+      "spy": 741.88,
+      "spySma200": 672.84,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 58.2,
+      "aaiiSpread": -11.9,
+      "vixRatio": 0.834,
+      "hyOas": 2.74,
+      "hySma200": 2.92,
+      "dgs10": 4.56,
+      "sofrIorbBps": -10.0,
+      "sofrIorbSma5Bps": -13.0
+    },
+    {
+      "date": "2026-05-29",
+      "spy": 752.67,
+      "spySma200": 675.26,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 60.5,
+      "aaiiSpread": -6.3,
+      "vixRatio": 0.821,
+      "hyOas": 2.72,
+      "hySma200": 2.91,
+      "dgs10": 4.45,
+      "sofrIorbBps": -2.0,
+      "sofrIorbSma5Bps": -3.8
+    },
+    {
+      "date": "2026-06-05",
+      "spy": 733.83,
+      "spySma200": 678.13,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 41.9,
+      "aaiiSpread": -0.7,
+      "vixRatio": 0.986,
+      "hyOas": 2.76,
+      "hySma200": 2.91,
+      "dgs10": 4.55,
+      "sofrIorbBps": -2.0,
+      "sofrIorbSma5Bps": -2.2
+    },
+    {
+      "date": "2026-06-12",
+      "spy": 738.01,
+      "spySma200": 680.62,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": true,
+      "cnnFg": 33.5,
+      "aaiiSpread": -17.3,
+      "vixRatio": 0.862,
+      "hyOas": 2.71,
+      "hySma200": 2.9,
+      "dgs10": 4.48,
+      "sofrIorbBps": 0.0,
+      "sofrIorbSma5Bps": -3.6
+    },
+    {
+      "date": "2026-06-18",
+      "spy": 744.89,
+      "spySma200": 682.79,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": false,
+      "cnnFg": 37.3,
+      "aaiiSpread": -2.8,
+      "vixRatio": 0.838,
+      "hyOas": 2.66,
+      "hySma200": 2.9,
+      "dgs10": 4.46,
+      "sofrIorbBps": -3.0,
+      "sofrIorbSma5Bps": -0.6
+    },
+    {
+      "date": "2026-06-26",
+      "spy": 727.18,
+      "spySma200": 685.14,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 1,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": true,
+      "cnnFg": 24.7,
+      "aaiiSpread": 8.8,
+      "vixRatio": 0.915,
+      "hyOas": 2.83,
+      "hySma200": 2.9,
+      "dgs10": 4.38,
+      "sofrIorbBps": -3.0,
+      "sofrIorbSma5Bps": -2.8
+    },
+    {
+      "date": "2026-07-02",
+      "spy": 742.94,
+      "spySma200": 687.03,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": true,
+      "cnnFg": 32.5,
+      "aaiiSpread": -10.9,
+      "vixRatio": 0.848,
+      "hyOas": 2.75,
+      "hySma200": 2.9,
+      "dgs10": 4.49,
+      "sofrIorbBps": -1.0,
+      "sofrIorbSma5Bps": -0.6
+    },
+    {
+      "date": "2026-07-10",
+      "spy": 753.08,
+      "spySma200": 689.38,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 90.9,
+      "rspSpyAbove200": false,
+      "cnnFg": 46.8,
+      "aaiiSpread": -0.9,
+      "vixRatio": 0.809,
+      "hyOas": 2.69,
+      "hySma200": 2.9,
+      "dgs10": 4.56,
+      "sofrIorbBps": -10.0,
+      "sofrIorbSma5Bps": -6.8
+    },
+    {
+      "date": "2026-07-17",
+      "spy": 741.45,
+      "spySma200": 691.72,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": true,
+      "cnnFg": 37.0,
+      "aaiiSpread": 12.0,
+      "vixRatio": 0.914,
+      "hyOas": 2.73,
+      "hySma200": 2.9,
+      "dgs10": 4.55,
+      "sofrIorbBps": -6.0,
+      "sofrIorbSma5Bps": -3.4
+    },
+    {
+      "date": "2026-07-24",
+      "spy": 737.1,
+      "spySma200": 693.71,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": true,
+      "cnnFg": 40.8,
+      "aaiiSpread": -12.8,
+      "vixRatio": 0.906,
+      "hyOas": 2.79,
+      "hySma200": 2.89,
+      "dgs10": 4.69,
+      "sofrIorbBps": -1.0,
+      "sofrIorbSma5Bps": -3.4
+    },
+    {
+      "date": "2026-07-31",
+      "spy": 745.18,
+      "spySma200": 695.68,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": true,
+      "cnnFg": 39.6,
+      "aaiiSpread": -11.1,
+      "vixRatio": 0.841,
+      "hyOas": 2.85,
+      "hySma200": 2.89,
+      "dgs10": 4.75,
+      "sofrIorbBps": 1.0,
+      "sofrIorbSma5Bps": 0.0
+    },
+    {
+      "date": "2026-08-07",
+      "spy": 771.34,
+      "spySma200": 698.4,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": true,
+      "cnnFg": 65.1,
+      "aaiiSpread": -0.9,
+      "vixRatio": 0.796,
+      "hyOas": 2.7,
+      "hySma200": 2.88,
+      "dgs10": 4.65,
+      "sofrIorbBps": -3.0,
+      "sofrIorbSma5Bps": -0.6
+    },
+    {
+      "date": "2026-08-14",
+      "spy": 774.42,
+      "spySma200": 701.01,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": true,
+      "cnnFg": 64.3,
+      "aaiiSpread": -3.2,
+      "vixRatio": 0.772,
+      "hyOas": 2.67,
+      "hySma200": 2.88,
+      "dgs10": 4.68,
+      "sofrIorbBps": -3.0,
+      "sofrIorbSma5Bps": -2.4
+    },
+    {
+      "date": "2026-08-21",
+      "spy": 763.82,
+      "spySma200": 703.24,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": true,
+      "cnnFg": 54.7,
+      "aaiiSpread": -4.4,
+      "vixRatio": 0.818,
+      "hyOas": 2.7,
+      "hySma200": 2.87,
+      "dgs10": 4.74,
+      "sofrIorbBps": 0.0,
+      "sofrIorbSma5Bps": -0.8
+    },
+    {
+      "date": "2026-08-28",
+      "spy": 767.44,
+      "spySma200": 705.67,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 81.8,
+      "rspSpyAbove200": true,
+      "cnnFg": 53.7,
+      "aaiiSpread": -11.5,
+      "vixRatio": 0.826,
+      "hyOas": 2.6,
+      "hySma200": 2.86,
+      "dgs10": 4.73,
+      "sofrIorbBps": 0.0,
+      "sofrIorbSma5Bps": -0.2
+    },
+    {
+      "date": "2026-09-04",
+      "spy": 768.28,
+      "spySma200": 708.11,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 45.2,
+      "aaiiSpread": 2.2,
+      "vixRatio": 0.825,
+      "hyOas": 2.68,
+      "hySma200": 2.85,
+      "dgs10": 4.78,
+      "sofrIorbBps": 0.0,
+      "sofrIorbSma5Bps": 1.0
+    },
+    {
+      "date": "2026-09-11",
+      "spy": 762.4,
+      "spySma200": 710.29,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": false,
+      "cnnFg": 33.1,
+      "aaiiSpread": -1.4,
+      "vixRatio": 0.852,
+      "hyOas": 2.65,
+      "hySma200": 2.84,
+      "dgs10": 4.96,
+      "sofrIorbBps": -3.0,
+      "sofrIorbSma5Bps": -1.6
+    },
+    {
+      "date": "2026-09-18",
+      "spy": 761.69,
+      "spySma200": 712.48,
+      "score": 2,
+      "dailyScore": 2,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 0,
+      "sentiment": 1,
+      "monetary": 0,
+      "combo": 1,
+      "secPct200": 36.4,
+      "rspSpyAbove200": false,
+      "cnnFg": 28.5,
+      "aaiiSpread": -24.5,
+      "vixRatio": 0.812,
+      "hyOas": 2.68,
+      "hySma200": 2.84,
+      "dgs10": 5.01,
+      "sofrIorbBps": -5.0,
+      "sofrIorbSma5Bps": -3.4
+    },
+    {
+      "date": "2026-09-25",
+      "spy": 771.35,
+      "spySma200": 714.84,
+      "score": 0,
+      "dailyScore": 0,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 0,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 36.4,
+      "rspSpyAbove200": false,
+      "cnnFg": 36.9,
+      "aaiiSpread": -15.4,
+      "vixRatio": 0.829,
+      "hyOas": 2.93,
+      "hySma200": 2.83,
+      "dgs10": 5.17,
+      "sofrIorbBps": 0.0,
+      "sofrIorbSma5Bps": -2.6
+    },
+    {
+      "date": "2026-10-02",
+      "spy": 769.64,
+      "spySma200": 717.04,
+      "score": 0,
+      "dailyScore": 0,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 0,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 36.4,
+      "rspSpyAbove200": false,
+      "cnnFg": 38.2,
+      "aaiiSpread": -11.8,
+      "vixRatio": 0.85,
+      "hyOas": 3.1,
+      "hySma200": 2.84,
+      "dgs10": 5.28,
+      "sofrIorbBps": -2.0,
+      "sofrIorbSma5Bps": -1.4
+    },
+    {
+      "date": "2026-10-09",
+      "spy": 778.57,
+      "spySma200": 719.66,
+      "score": 0,
+      "dailyScore": 0,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 0,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 45.5,
+      "rspSpyAbove200": false,
+      "cnnFg": 43.5,
+      "aaiiSpread": 1.3,
+      "vixRatio": 0.835,
+      "hyOas": 3.11,
+      "hySma200": 2.84,
+      "dgs10": 5.24,
+      "sofrIorbBps": -3.0,
+      "sofrIorbSma5Bps": -1.8
+    },
+    {
+      "date": "2026-10-16",
+      "spy": 763.25,
+      "spySma200": 721.88,
+      "score": 2,
+      "dailyScore": 2,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 54.5,
+      "rspSpyAbove200": false,
+      "cnnFg": 18.2,
+      "aaiiSpread": -2.9,
+      "vixRatio": 0.975,
+      "hyOas": 3.31,
+      "hySma200": 2.85,
+      "dgs10": 5.09,
+      "sofrIorbBps": -2.0,
+      "sofrIorbSma5Bps": -1.8
     },
     {
       "date": "2026-10-23",
       "spy": 759.97,
-      "score": 2,
-      "dailyScore": 2,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": -1,
-      "combo": 1
-    },
-    {
-      "date": "2026-10-30",
-      "spy": 755.72,
-      "score": 2,
-      "dailyScore": 2,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": -1,
-      "combo": 1
-    },
-    {
-      "date": "2026-11-06",
-      "spy": 735.29,
-      "score": 2,
-      "dailyScore": 2,
-      "regime": "BULLISH",
-      "bpState": "INACTIVE",
-      "allocationPct": 100,
-      "isTrigger": false,
-      "tape": 2,
-      "sentiment": 0,
-      "monetary": -1,
-      "combo": 1
-    },
-    {
-      "date": "2026-11-13",
-      "spy": 754.37,
+      "spySma200": 724.0,
       "score": 3,
       "dailyScore": 3,
       "regime": "BULLISH",
@@ -1514,11 +2557,97 @@
       "tape": 2,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 1
+      "combo": 1,
+      "secPct200": 54.5,
+      "rspSpyAbove200": true,
+      "cnnFg": 16.7,
+      "aaiiSpread": -8.9,
+      "vixRatio": 0.95,
+      "hyOas": 3.38,
+      "hySma200": 2.86,
+      "dgs10": 5.0,
+      "sofrIorbBps": 2.0,
+      "sofrIorbSma5Bps": -1.0
+    },
+    {
+      "date": "2026-10-30",
+      "spy": 755.72,
+      "spySma200": 725.98,
+      "score": 2,
+      "dailyScore": 2,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": true,
+      "cnnFg": 26.3,
+      "aaiiSpread": -3.6,
+      "vixRatio": 0.935,
+      "hyOas": 3.44,
+      "hySma200": 2.88,
+      "dgs10": 4.94,
+      "sofrIorbBps": 5.0,
+      "sofrIorbSma5Bps": 4.2
+    },
+    {
+      "date": "2026-11-06",
+      "spy": 735.29,
+      "spySma200": 727.65,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 63.6,
+      "rspSpyAbove200": true,
+      "cnnFg": 24.4,
+      "aaiiSpread": -14.3,
+      "vixRatio": 1.042,
+      "hyOas": 3.42,
+      "hySma200": 2.89,
+      "dgs10": 4.86,
+      "sofrIorbBps": -1.0,
+      "sofrIorbSma5Bps": 3.4
+    },
+    {
+      "date": "2026-11-13",
+      "spy": 754.37,
+      "spySma200": 729.32,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 1,
+      "secPct200": 72.7,
+      "rspSpyAbove200": true,
+      "cnnFg": 37.4,
+      "aaiiSpread": -20.7,
+      "vixRatio": 0.936,
+      "hyOas": 3.23,
+      "hySma200": 2.91,
+      "dgs10": 5.15,
+      "sofrIorbBps": 0.0,
+      "sofrIorbSma5Bps": -0.8
     },
     {
       "date": "2026-11-20",
       "spy": 689.81,
+      "spySma200": 730.29,
       "score": -1,
       "dailyScore": -1,
       "regime": "NEUTRAL",
@@ -1528,11 +2657,22 @@
       "tape": -1,
       "sentiment": 1,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 36.4,
+      "rspSpyAbove200": true,
+      "cnnFg": 18.6,
+      "aaiiSpread": -8.9,
+      "vixRatio": 1.16,
+      "hyOas": 3.76,
+      "hySma200": 2.92,
+      "dgs10": 4.92,
+      "sofrIorbBps": 2.0,
+      "sofrIorbSma5Bps": 1.6
     },
     {
       "date": "2026-11-27",
       "spy": 728.32,
+      "spySma200": 730.98,
       "score": 0,
       "dailyScore": 0,
       "regime": "NEUTRAL",
@@ -1542,11 +2682,22 @@
       "tape": 1,
       "sentiment": 0,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 63.6,
+      "rspSpyAbove200": true,
+      "cnnFg": 29.5,
+      "aaiiSpread": -8.3,
+      "vixRatio": 1.0,
+      "hyOas": 3.68,
+      "hySma200": 2.94,
+      "dgs10": 4.94,
+      "sofrIorbBps": 8.0,
+      "sofrIorbSma5Bps": 4.2
     },
     {
       "date": "2026-12-04",
       "spy": 728.08,
+      "spySma200": 732.42,
       "score": 0,
       "dailyScore": 0,
       "regime": "NEUTRAL",
@@ -1556,11 +2707,22 @@
       "tape": 1,
       "sentiment": 0,
       "monetary": -1,
-      "combo": 0
+      "combo": 0,
+      "secPct200": 72.7,
+      "rspSpyAbove200": true,
+      "cnnFg": 33.7,
+      "aaiiSpread": 8.1,
+      "vixRatio": 0.961,
+      "hyOas": 3.55,
+      "hySma200": 2.96,
+      "dgs10": 5.01,
+      "sofrIorbBps": 1.0,
+      "sofrIorbSma5Bps": 7.6
     },
     {
       "date": "2026-12-11",
       "spy": 705.29,
+      "spySma200": 733.24,
       "score": -2,
       "dailyScore": -2,
       "regime": "BEARISH",
@@ -1570,21 +2732,42 @@
       "tape": 0,
       "sentiment": 0,
       "monetary": -1,
-      "combo": -1
+      "combo": -1,
+      "secPct200": 45.5,
+      "rspSpyAbove200": true,
+      "cnnFg": 27.8,
+      "aaiiSpread": 5.7,
+      "vixRatio": 0.96,
+      "hyOas": 3.8,
+      "hySma200": 2.98,
+      "dgs10": 4.88,
+      "sofrIorbBps": -2.0,
+      "sofrIorbSma5Bps": 0.2
     },
     {
       "date": "2026-12-16",
       "spy": 696.15,
-      "score": -3,
-      "dailyScore": -3,
+      "spySma200": 733.47,
+      "score": -2,
+      "dailyScore": -2,
       "regime": "BEARISH",
-      "bpState": "INACTIVE",
+      "bpState": "CAPITULATION WATCH",
       "allocationPct": 0,
       "isTrigger": false,
       "tape": -1,
-      "sentiment": 0,
+      "sentiment": 1,
       "monetary": -1,
-      "combo": -1
+      "combo": -1,
+      "secPct200": 27.3,
+      "rspSpyAbove200": true,
+      "cnnFg": 22.6,
+      "aaiiSpread": 5.7,
+      "vixRatio": 0.97,
+      "hyOas": 3.91,
+      "hySma200": 2.99,
+      "dgs10": 4.84,
+      "sofrIorbBps": 5.0,
+      "sofrIorbSma5Bps": 1.4
     }
   ],
   "rawCache": {
@@ -2708,6 +3891,5410 @@
         "aaii_neutral": 22.6,
         "aaii_bear": 35.8,
         "aaii_spread": 5.7
+      }
+    ],
+    "cnnFg": [
+      {
+        "date": "2024-07-30",
+        "value": 40.8
+      },
+      {
+        "date": "2024-07-31",
+        "value": 46.89
+      },
+      {
+        "date": "2024-08-01",
+        "value": 42.69
+      },
+      {
+        "date": "2024-08-02",
+        "value": 41.39
+      },
+      {
+        "date": "2024-08-05",
+        "value": 33.06
+      },
+      {
+        "date": "2024-08-06",
+        "value": 19.01
+      },
+      {
+        "date": "2024-08-07",
+        "value": 16.56
+      },
+      {
+        "date": "2024-08-08",
+        "value": 17.66
+      },
+      {
+        "date": "2024-08-09",
+        "value": 24.09
+      },
+      {
+        "date": "2024-08-12",
+        "value": 23.8
+      },
+      {
+        "date": "2024-08-13",
+        "value": 25.51
+      },
+      {
+        "date": "2024-08-14",
+        "value": 26.43
+      },
+      {
+        "date": "2024-08-15",
+        "value": 32.37
+      },
+      {
+        "date": "2024-08-16",
+        "value": 33.74
+      },
+      {
+        "date": "2024-08-19",
+        "value": 39.89
+      },
+      {
+        "date": "2024-08-20",
+        "value": 44.69
+      },
+      {
+        "date": "2024-08-21",
+        "value": 50.23
+      },
+      {
+        "date": "2024-08-22",
+        "value": 46.77
+      },
+      {
+        "date": "2024-08-23",
+        "value": 51.57
+      },
+      {
+        "date": "2024-08-26",
+        "value": 52.94
+      },
+      {
+        "date": "2024-08-27",
+        "value": 52.29
+      },
+      {
+        "date": "2024-08-28",
+        "value": 51.09
+      },
+      {
+        "date": "2024-08-29",
+        "value": 56.06
+      },
+      {
+        "date": "2024-08-30",
+        "value": 60.31
+      },
+      {
+        "date": "2024-09-03",
+        "value": 56.34
+      },
+      {
+        "date": "2024-09-04",
+        "value": 56.63
+      },
+      {
+        "date": "2024-09-05",
+        "value": 50.63
+      },
+      {
+        "date": "2024-09-06",
+        "value": 39.34
+      },
+      {
+        "date": "2024-09-09",
+        "value": 41.97
+      },
+      {
+        "date": "2024-09-10",
+        "value": 39.69
+      },
+      {
+        "date": "2024-09-11",
+        "value": 43.09
+      },
+      {
+        "date": "2024-09-12",
+        "value": 42.97
+      },
+      {
+        "date": "2024-09-13",
+        "value": 48.63
+      },
+      {
+        "date": "2024-09-16",
+        "value": 50.31
+      },
+      {
+        "date": "2024-09-17",
+        "value": 54.63
+      },
+      {
+        "date": "2024-09-18",
+        "value": 55.17
+      },
+      {
+        "date": "2024-09-19",
+        "value": 63.8
+      },
+      {
+        "date": "2024-09-20",
+        "value": 61.2
+      },
+      {
+        "date": "2024-09-23",
+        "value": 63.86
+      },
+      {
+        "date": "2024-09-24",
+        "value": 66.43
+      },
+      {
+        "date": "2024-09-25",
+        "value": 65.74
+      },
+      {
+        "date": "2024-09-26",
+        "value": 70.74
+      },
+      {
+        "date": "2024-09-27",
+        "value": 67.31
+      },
+      {
+        "date": "2024-09-30",
+        "value": 73.69
+      },
+      {
+        "date": "2024-10-01",
+        "value": 70.31
+      },
+      {
+        "date": "2024-10-02",
+        "value": 70.57
+      },
+      {
+        "date": "2024-10-03",
+        "value": 69.43
+      },
+      {
+        "date": "2024-10-04",
+        "value": 71.4
+      },
+      {
+        "date": "2024-10-07",
+        "value": 70.83
+      },
+      {
+        "date": "2024-10-08",
+        "value": 71.17
+      },
+      {
+        "date": "2024-10-09",
+        "value": 71.14
+      },
+      {
+        "date": "2024-10-10",
+        "value": 70.29
+      },
+      {
+        "date": "2024-10-11",
+        "value": 71.66
+      },
+      {
+        "date": "2024-10-14",
+        "value": 74.23
+      },
+      {
+        "date": "2024-10-15",
+        "value": 71.14
+      },
+      {
+        "date": "2024-10-16",
+        "value": 69.03
+      },
+      {
+        "date": "2024-10-17",
+        "value": 68.57
+      },
+      {
+        "date": "2024-10-18",
+        "value": 72.43
+      },
+      {
+        "date": "2024-10-21",
+        "value": 69.8
+      },
+      {
+        "date": "2024-10-22",
+        "value": 70.37
+      },
+      {
+        "date": "2024-10-23",
+        "value": 63.2
+      },
+      {
+        "date": "2024-10-24",
+        "value": 62.94
+      },
+      {
+        "date": "2024-10-25",
+        "value": 58.74
+      },
+      {
+        "date": "2024-10-28",
+        "value": 60.86
+      },
+      {
+        "date": "2024-10-29",
+        "value": 60.06
+      },
+      {
+        "date": "2024-10-30",
+        "value": 57.2
+      },
+      {
+        "date": "2024-10-31",
+        "value": 40.46
+      },
+      {
+        "date": "2024-11-01",
+        "value": 50.49
+      },
+      {
+        "date": "2024-11-04",
+        "value": 42.43
+      },
+      {
+        "date": "2024-11-05",
+        "value": 43.54
+      },
+      {
+        "date": "2024-11-06",
+        "value": 44.0
+      },
+      {
+        "date": "2024-11-07",
+        "value": 59.06
+      },
+      {
+        "date": "2024-11-08",
+        "value": 59.43
+      },
+      {
+        "date": "2024-11-11",
+        "value": 66.6
+      },
+      {
+        "date": "2024-11-12",
+        "value": 66.71
+      },
+      {
+        "date": "2024-11-13",
+        "value": 66.31
+      },
+      {
+        "date": "2024-11-14",
+        "value": 60.31
+      },
+      {
+        "date": "2024-11-15",
+        "value": 51.2
+      },
+      {
+        "date": "2024-11-18",
+        "value": 50.29
+      },
+      {
+        "date": "2024-11-19",
+        "value": 49.51
+      },
+      {
+        "date": "2024-11-20",
+        "value": 49.51
+      },
+      {
+        "date": "2024-11-21",
+        "value": 56.6
+      },
+      {
+        "date": "2024-11-22",
+        "value": 60.71
+      },
+      {
+        "date": "2024-11-25",
+        "value": 62.89
+      },
+      {
+        "date": "2024-11-26",
+        "value": 65.91
+      },
+      {
+        "date": "2024-11-27",
+        "value": 64.4
+      },
+      {
+        "date": "2024-11-29",
+        "value": 65.0
+      },
+      {
+        "date": "2024-12-02",
+        "value": 65.31
+      },
+      {
+        "date": "2024-12-03",
+        "value": 59.57
+      },
+      {
+        "date": "2024-12-04",
+        "value": 57.49
+      },
+      {
+        "date": "2024-12-05",
+        "value": 54.91
+      },
+      {
+        "date": "2024-12-06",
+        "value": 52.14
+      },
+      {
+        "date": "2024-12-09",
+        "value": 49.26
+      },
+      {
+        "date": "2024-12-10",
+        "value": 46.97
+      },
+      {
+        "date": "2024-12-11",
+        "value": 49.2
+      },
+      {
+        "date": "2024-12-12",
+        "value": 47.11
+      },
+      {
+        "date": "2024-12-13",
+        "value": 49.11
+      },
+      {
+        "date": "2024-12-16",
+        "value": 56.06
+      },
+      {
+        "date": "2024-12-17",
+        "value": 51.4
+      },
+      {
+        "date": "2024-12-18",
+        "value": 33.13
+      },
+      {
+        "date": "2024-12-19",
+        "value": 19.51
+      },
+      {
+        "date": "2024-12-20",
+        "value": 27.6
+      },
+      {
+        "date": "2024-12-23",
+        "value": 30.14
+      },
+      {
+        "date": "2024-12-24",
+        "value": 34.51
+      },
+      {
+        "date": "2024-12-26",
+        "value": 34.17
+      },
+      {
+        "date": "2024-12-27",
+        "value": 33.83
+      },
+      {
+        "date": "2024-12-30",
+        "value": 28.6
+      },
+      {
+        "date": "2024-12-31",
+        "value": 26.31
+      },
+      {
+        "date": "2025-01-02",
+        "value": 24.31
+      },
+      {
+        "date": "2025-01-03",
+        "value": 28.89
+      },
+      {
+        "date": "2025-01-06",
+        "value": 33.77
+      },
+      {
+        "date": "2025-01-07",
+        "value": 34.31
+      },
+      {
+        "date": "2025-01-08",
+        "value": 31.91
+      },
+      {
+        "date": "2025-01-10",
+        "value": 25.63
+      },
+      {
+        "date": "2025-01-13",
+        "value": 25.34
+      },
+      {
+        "date": "2025-01-14",
+        "value": 25.14
+      },
+      {
+        "date": "2025-01-15",
+        "value": 27.43
+      },
+      {
+        "date": "2025-01-16",
+        "value": 27.34
+      },
+      {
+        "date": "2025-01-17",
+        "value": 36.03
+      },
+      {
+        "date": "2025-01-21",
+        "value": 39.91
+      },
+      {
+        "date": "2025-01-22",
+        "value": 41.63
+      },
+      {
+        "date": "2025-01-23",
+        "value": 43.69
+      },
+      {
+        "date": "2025-01-24",
+        "value": 45.8
+      },
+      {
+        "date": "2025-01-27",
+        "value": 37.97
+      },
+      {
+        "date": "2025-01-28",
+        "value": 40.63
+      },
+      {
+        "date": "2025-01-29",
+        "value": 42.4
+      },
+      {
+        "date": "2025-01-30",
+        "value": 45.91
+      },
+      {
+        "date": "2025-01-31",
+        "value": 43.77
+      },
+      {
+        "date": "2025-02-03",
+        "value": 37.4
+      },
+      {
+        "date": "2025-02-04",
+        "value": 37.14
+      },
+      {
+        "date": "2025-02-05",
+        "value": 38.63
+      },
+      {
+        "date": "2025-02-06",
+        "value": 39.69
+      },
+      {
+        "date": "2025-02-07",
+        "value": 38.37
+      },
+      {
+        "date": "2025-02-10",
+        "value": 44.71
+      },
+      {
+        "date": "2025-02-11",
+        "value": 45.4
+      },
+      {
+        "date": "2025-02-12",
+        "value": 41.37
+      },
+      {
+        "date": "2025-02-13",
+        "value": 46.6
+      },
+      {
+        "date": "2025-02-14",
+        "value": 43.69
+      },
+      {
+        "date": "2025-02-18",
+        "value": 46.8
+      },
+      {
+        "date": "2025-02-19",
+        "value": 47.63
+      },
+      {
+        "date": "2025-02-20",
+        "value": 44.23
+      },
+      {
+        "date": "2025-02-21",
+        "value": 36.97
+      },
+      {
+        "date": "2025-02-24",
+        "value": 29.54
+      },
+      {
+        "date": "2025-02-25",
+        "value": 24.2
+      },
+      {
+        "date": "2025-02-26",
+        "value": 21.26
+      },
+      {
+        "date": "2025-02-27",
+        "value": 12.76
+      },
+      {
+        "date": "2025-02-28",
+        "value": 20.66
+      },
+      {
+        "date": "2025-03-03",
+        "value": 12.34
+      },
+      {
+        "date": "2025-03-04",
+        "value": 11.04
+      },
+      {
+        "date": "2025-03-05",
+        "value": 11.51
+      },
+      {
+        "date": "2025-03-06",
+        "value": 17.2
+      },
+      {
+        "date": "2025-03-07",
+        "value": 17.64
+      },
+      {
+        "date": "2025-03-10",
+        "value": 17.07
+      },
+      {
+        "date": "2025-03-11",
+        "value": 15.11
+      },
+      {
+        "date": "2025-03-12",
+        "value": 15.91
+      },
+      {
+        "date": "2025-03-13",
+        "value": 15.19
+      },
+      {
+        "date": "2025-03-14",
+        "value": 22.06
+      },
+      {
+        "date": "2025-03-17",
+        "value": 22.57
+      },
+      {
+        "date": "2025-03-18",
+        "value": 22.23
+      },
+      {
+        "date": "2025-03-19",
+        "value": 21.6
+      },
+      {
+        "date": "2025-03-20",
+        "value": 21.69
+      },
+      {
+        "date": "2025-03-21",
+        "value": 22.69
+      },
+      {
+        "date": "2025-03-24",
+        "value": 25.4
+      },
+      {
+        "date": "2025-03-25",
+        "value": 29.29
+      },
+      {
+        "date": "2025-03-26",
+        "value": 28.89
+      },
+      {
+        "date": "2025-03-27",
+        "value": 28.34
+      },
+      {
+        "date": "2025-03-28",
+        "value": 26.37
+      },
+      {
+        "date": "2025-03-31",
+        "value": 21.11
+      },
+      {
+        "date": "2025-04-01",
+        "value": 19.57
+      },
+      {
+        "date": "2025-04-02",
+        "value": 22.6
+      },
+      {
+        "date": "2025-04-03",
+        "value": 12.14
+      },
+      {
+        "date": "2025-04-04",
+        "value": 5.39
+      },
+      {
+        "date": "2025-04-07",
+        "value": 4.0
+      },
+      {
+        "date": "2025-04-08",
+        "value": 2.9
+      },
+      {
+        "date": "2025-04-09",
+        "value": 9.5
+      },
+      {
+        "date": "2025-04-10",
+        "value": 5.61
+      },
+      {
+        "date": "2025-04-11",
+        "value": 8.39
+      },
+      {
+        "date": "2025-04-14",
+        "value": 12.34
+      },
+      {
+        "date": "2025-04-15",
+        "value": 13.11
+      },
+      {
+        "date": "2025-04-16",
+        "value": 11.14
+      },
+      {
+        "date": "2025-04-17",
+        "value": 16.06
+      },
+      {
+        "date": "2025-04-21",
+        "value": 12.37
+      },
+      {
+        "date": "2025-04-22",
+        "value": 13.6
+      },
+      {
+        "date": "2025-04-23",
+        "value": 21.54
+      },
+      {
+        "date": "2025-04-24",
+        "value": 24.09
+      },
+      {
+        "date": "2025-04-25",
+        "value": 34.51
+      },
+      {
+        "date": "2025-04-28",
+        "value": 32.14
+      },
+      {
+        "date": "2025-04-29",
+        "value": 32.74
+      },
+      {
+        "date": "2025-04-30",
+        "value": 32.37
+      },
+      {
+        "date": "2025-05-01",
+        "value": 41.26
+      },
+      {
+        "date": "2025-05-02",
+        "value": 38.29
+      },
+      {
+        "date": "2025-05-05",
+        "value": 53.06
+      },
+      {
+        "date": "2025-05-06",
+        "value": 54.66
+      },
+      {
+        "date": "2025-05-07",
+        "value": 54.14
+      },
+      {
+        "date": "2025-05-08",
+        "value": 57.66
+      },
+      {
+        "date": "2025-05-09",
+        "value": 60.03
+      },
+      {
+        "date": "2025-05-12",
+        "value": 64.49
+      },
+      {
+        "date": "2025-05-13",
+        "value": 68.2
+      },
+      {
+        "date": "2025-05-14",
+        "value": 70.4
+      },
+      {
+        "date": "2025-05-15",
+        "value": 69.14
+      },
+      {
+        "date": "2025-05-16",
+        "value": 70.6
+      },
+      {
+        "date": "2025-05-19",
+        "value": 69.74
+      },
+      {
+        "date": "2025-05-20",
+        "value": 69.17
+      },
+      {
+        "date": "2025-05-21",
+        "value": 66.23
+      },
+      {
+        "date": "2025-05-22",
+        "value": 66.8
+      },
+      {
+        "date": "2025-05-23",
+        "value": 64.09
+      },
+      {
+        "date": "2025-05-27",
+        "value": 65.74
+      },
+      {
+        "date": "2025-05-28",
+        "value": 64.74
+      },
+      {
+        "date": "2025-05-29",
+        "value": 64.46
+      },
+      {
+        "date": "2025-05-30",
+        "value": 61.91
+      },
+      {
+        "date": "2025-06-02",
+        "value": 62.43
+      },
+      {
+        "date": "2025-06-03",
+        "value": 54.57
+      },
+      {
+        "date": "2025-06-04",
+        "value": 54.89
+      },
+      {
+        "date": "2025-06-05",
+        "value": 57.97
+      },
+      {
+        "date": "2025-06-06",
+        "value": 61.77
+      },
+      {
+        "date": "2025-06-09",
+        "value": 63.43
+      },
+      {
+        "date": "2025-06-10",
+        "value": 64.0
+      },
+      {
+        "date": "2025-06-11",
+        "value": 64.2
+      },
+      {
+        "date": "2025-06-12",
+        "value": 64.6
+      },
+      {
+        "date": "2025-06-13",
+        "value": 59.54
+      },
+      {
+        "date": "2025-06-16",
+        "value": 61.11
+      },
+      {
+        "date": "2025-06-17",
+        "value": 57.43
+      },
+      {
+        "date": "2025-06-18",
+        "value": 54.29
+      },
+      {
+        "date": "2025-06-20",
+        "value": 54.51
+      },
+      {
+        "date": "2025-06-23",
+        "value": 56.6
+      },
+      {
+        "date": "2025-06-24",
+        "value": 57.89
+      },
+      {
+        "date": "2025-06-25",
+        "value": 59.26
+      },
+      {
+        "date": "2025-06-26",
+        "value": 63.0
+      },
+      {
+        "date": "2025-06-27",
+        "value": 64.8
+      },
+      {
+        "date": "2025-06-30",
+        "value": 69.23
+      },
+      {
+        "date": "2025-07-01",
+        "value": 67.54
+      },
+      {
+        "date": "2025-07-02",
+        "value": 63.71
+      },
+      {
+        "date": "2025-07-03",
+        "value": 77.63
+      },
+      {
+        "date": "2025-07-07",
+        "value": 75.09
+      },
+      {
+        "date": "2025-07-08",
+        "value": 74.63
+      },
+      {
+        "date": "2025-07-09",
+        "value": 75.91
+      },
+      {
+        "date": "2025-07-10",
+        "value": 76.97
+      },
+      {
+        "date": "2025-07-11",
+        "value": 75.26
+      },
+      {
+        "date": "2025-07-14",
+        "value": 76.11
+      },
+      {
+        "date": "2025-07-15",
+        "value": 73.49
+      },
+      {
+        "date": "2025-07-16",
+        "value": 72.94
+      },
+      {
+        "date": "2025-07-17",
+        "value": 74.17
+      },
+      {
+        "date": "2025-07-18",
+        "value": 73.94
+      },
+      {
+        "date": "2025-07-21",
+        "value": 73.29
+      },
+      {
+        "date": "2025-07-22",
+        "value": 73.89
+      },
+      {
+        "date": "2025-07-23",
+        "value": 76.37
+      },
+      {
+        "date": "2025-07-24",
+        "value": 75.26
+      },
+      {
+        "date": "2025-07-25",
+        "value": 74.66
+      },
+      {
+        "date": "2025-07-28",
+        "value": 73.8
+      },
+      {
+        "date": "2025-07-29",
+        "value": 70.63
+      },
+      {
+        "date": "2025-07-30",
+        "value": 68.03
+      },
+      {
+        "date": "2025-07-31",
+        "value": 63.71
+      },
+      {
+        "date": "2025-08-01",
+        "value": 49.8
+      },
+      {
+        "date": "2025-08-04",
+        "value": 56.89
+      },
+      {
+        "date": "2025-08-05",
+        "value": 55.03
+      },
+      {
+        "date": "2025-08-06",
+        "value": 55.31
+      },
+      {
+        "date": "2025-08-07",
+        "value": 54.71
+      },
+      {
+        "date": "2025-08-08",
+        "value": 58.37
+      },
+      {
+        "date": "2025-08-11",
+        "value": 57.63
+      },
+      {
+        "date": "2025-08-12",
+        "value": 62.26
+      },
+      {
+        "date": "2025-08-13",
+        "value": 63.34
+      },
+      {
+        "date": "2025-08-14",
+        "value": 63.26
+      },
+      {
+        "date": "2025-08-15",
+        "value": 63.54
+      },
+      {
+        "date": "2025-08-18",
+        "value": 64.2
+      },
+      {
+        "date": "2025-08-19",
+        "value": 59.89
+      },
+      {
+        "date": "2025-08-20",
+        "value": 55.91
+      },
+      {
+        "date": "2025-08-21",
+        "value": 52.6
+      },
+      {
+        "date": "2025-08-22",
+        "value": 55.54
+      },
+      {
+        "date": "2025-08-25",
+        "value": 53.94
+      },
+      {
+        "date": "2025-08-26",
+        "value": 55.4
+      },
+      {
+        "date": "2025-08-27",
+        "value": 59.11
+      },
+      {
+        "date": "2025-08-28",
+        "value": 64.43
+      },
+      {
+        "date": "2025-08-29",
+        "value": 61.54
+      },
+      {
+        "date": "2025-09-02",
+        "value": 62.46
+      },
+      {
+        "date": "2025-09-03",
+        "value": 61.37
+      },
+      {
+        "date": "2025-09-04",
+        "value": 61.17
+      },
+      {
+        "date": "2025-09-05",
+        "value": 58.69
+      },
+      {
+        "date": "2025-09-08",
+        "value": 58.23
+      },
+      {
+        "date": "2025-09-09",
+        "value": 57.94
+      },
+      {
+        "date": "2025-09-10",
+        "value": 57.94
+      },
+      {
+        "date": "2025-09-11",
+        "value": 60.34
+      },
+      {
+        "date": "2025-09-12",
+        "value": 61.34
+      },
+      {
+        "date": "2025-09-15",
+        "value": 64.46
+      },
+      {
+        "date": "2025-09-16",
+        "value": 64.37
+      },
+      {
+        "date": "2025-09-17",
+        "value": 63.77
+      },
+      {
+        "date": "2025-09-18",
+        "value": 66.54
+      },
+      {
+        "date": "2025-09-19",
+        "value": 66.23
+      },
+      {
+        "date": "2025-09-22",
+        "value": 66.51
+      },
+      {
+        "date": "2025-09-23",
+        "value": 56.77
+      },
+      {
+        "date": "2025-09-24",
+        "value": 54.57
+      },
+      {
+        "date": "2025-09-25",
+        "value": 50.66
+      },
+      {
+        "date": "2025-09-26",
+        "value": 51.29
+      },
+      {
+        "date": "2025-09-29",
+        "value": 50.97
+      },
+      {
+        "date": "2025-09-30",
+        "value": 51.4
+      },
+      {
+        "date": "2025-10-01",
+        "value": 52.49
+      },
+      {
+        "date": "2025-10-02",
+        "value": 54.54
+      },
+      {
+        "date": "2025-10-03",
+        "value": 52.57
+      },
+      {
+        "date": "2025-10-06",
+        "value": 53.97
+      },
+      {
+        "date": "2025-10-07",
+        "value": 51.86
+      },
+      {
+        "date": "2025-10-08",
+        "value": 52.94
+      },
+      {
+        "date": "2025-10-09",
+        "value": 48.63
+      },
+      {
+        "date": "2025-10-10",
+        "value": 30.14
+      },
+      {
+        "date": "2025-10-13",
+        "value": 29.74
+      },
+      {
+        "date": "2025-10-14",
+        "value": 28.29
+      },
+      {
+        "date": "2025-10-15",
+        "value": 27.41
+      },
+      {
+        "date": "2025-10-16",
+        "value": 23.11
+      },
+      {
+        "date": "2025-10-17",
+        "value": 22.33
+      },
+      {
+        "date": "2025-10-20",
+        "value": 29.86
+      },
+      {
+        "date": "2025-10-21",
+        "value": 28.54
+      },
+      {
+        "date": "2025-10-22",
+        "value": 26.37
+      },
+      {
+        "date": "2025-10-23",
+        "value": 27.57
+      },
+      {
+        "date": "2025-10-24",
+        "value": 32.46
+      },
+      {
+        "date": "2025-10-27",
+        "value": 37.34
+      },
+      {
+        "date": "2025-10-28",
+        "value": 39.34
+      },
+      {
+        "date": "2025-10-29",
+        "value": 42.11
+      },
+      {
+        "date": "2025-10-30",
+        "value": 37.06
+      },
+      {
+        "date": "2025-10-31",
+        "value": 34.46
+      },
+      {
+        "date": "2025-11-03",
+        "value": 32.6
+      },
+      {
+        "date": "2025-11-04",
+        "value": 20.94
+      },
+      {
+        "date": "2025-11-05",
+        "value": 23.06
+      },
+      {
+        "date": "2025-11-06",
+        "value": 24.34
+      },
+      {
+        "date": "2025-11-07",
+        "value": 20.43
+      },
+      {
+        "date": "2025-11-10",
+        "value": 29.94
+      },
+      {
+        "date": "2025-11-11",
+        "value": 30.46
+      },
+      {
+        "date": "2025-11-12",
+        "value": 34.57
+      },
+      {
+        "date": "2025-11-13",
+        "value": 24.54
+      },
+      {
+        "date": "2025-11-14",
+        "value": 22.06
+      },
+      {
+        "date": "2025-11-17",
+        "value": 11.64
+      },
+      {
+        "date": "2025-11-18",
+        "value": 8.9
+      },
+      {
+        "date": "2025-11-19",
+        "value": 7.86
+      },
+      {
+        "date": "2025-11-20",
+        "value": 5.17
+      },
+      {
+        "date": "2025-11-21",
+        "value": 5.66
+      },
+      {
+        "date": "2025-11-24",
+        "value": 13.69
+      },
+      {
+        "date": "2025-11-25",
+        "value": 15.03
+      },
+      {
+        "date": "2025-11-26",
+        "value": 17.66
+      },
+      {
+        "date": "2025-11-28",
+        "value": 21.77
+      },
+      {
+        "date": "2025-12-01",
+        "value": 22.09
+      },
+      {
+        "date": "2025-12-02",
+        "value": 23.26
+      },
+      {
+        "date": "2025-12-03",
+        "value": 24.77
+      },
+      {
+        "date": "2025-12-04",
+        "value": 36.03
+      },
+      {
+        "date": "2025-12-05",
+        "value": 38.14
+      },
+      {
+        "date": "2025-12-08",
+        "value": 40.77
+      },
+      {
+        "date": "2025-12-09",
+        "value": 40.94
+      },
+      {
+        "date": "2025-12-10",
+        "value": 36.37
+      },
+      {
+        "date": "2025-12-11",
+        "value": 43.74
+      },
+      {
+        "date": "2025-12-12",
+        "value": 39.29
+      },
+      {
+        "date": "2025-12-15",
+        "value": 49.31
+      },
+      {
+        "date": "2025-12-16",
+        "value": 46.4
+      },
+      {
+        "date": "2025-12-17",
+        "value": 37.69
+      },
+      {
+        "date": "2025-12-18",
+        "value": 42.37
+      },
+      {
+        "date": "2025-12-19",
+        "value": 44.2
+      },
+      {
+        "date": "2025-12-22",
+        "value": 54.89
+      },
+      {
+        "date": "2025-12-23",
+        "value": 58.57
+      },
+      {
+        "date": "2025-12-24",
+        "value": 58.0
+      },
+      {
+        "date": "2025-12-26",
+        "value": 54.86
+      },
+      {
+        "date": "2025-12-29",
+        "value": 47.89
+      },
+      {
+        "date": "2025-12-30",
+        "value": 46.11
+      },
+      {
+        "date": "2025-12-31",
+        "value": 43.26
+      },
+      {
+        "date": "2026-01-02",
+        "value": 45.23
+      },
+      {
+        "date": "2026-01-05",
+        "value": 47.6
+      },
+      {
+        "date": "2026-01-06",
+        "value": 52.86
+      },
+      {
+        "date": "2026-01-07",
+        "value": 48.57
+      },
+      {
+        "date": "2026-01-08",
+        "value": 48.37
+      },
+      {
+        "date": "2026-01-09",
+        "value": 54.11
+      },
+      {
+        "date": "2026-01-12",
+        "value": 58.0
+      },
+      {
+        "date": "2026-01-13",
+        "value": 59.09
+      },
+      {
+        "date": "2026-01-14",
+        "value": 58.63
+      },
+      {
+        "date": "2026-01-15",
+        "value": 63.66
+      },
+      {
+        "date": "2026-01-16",
+        "value": 63.77
+      },
+      {
+        "date": "2026-01-20",
+        "value": 50.86
+      },
+      {
+        "date": "2026-01-21",
+        "value": 53.86
+      },
+      {
+        "date": "2026-01-22",
+        "value": 54.77
+      },
+      {
+        "date": "2026-01-23",
+        "value": 54.89
+      },
+      {
+        "date": "2026-01-26",
+        "value": 57.66
+      },
+      {
+        "date": "2026-01-27",
+        "value": 64.97
+      },
+      {
+        "date": "2026-01-28",
+        "value": 65.54
+      },
+      {
+        "date": "2026-01-29",
+        "value": 63.83
+      },
+      {
+        "date": "2026-01-30",
+        "value": 58.6
+      },
+      {
+        "date": "2026-02-02",
+        "value": 63.4
+      },
+      {
+        "date": "2026-02-03",
+        "value": 43.34
+      },
+      {
+        "date": "2026-02-04",
+        "value": 47.23
+      },
+      {
+        "date": "2026-02-05",
+        "value": 34.94
+      },
+      {
+        "date": "2026-02-06",
+        "value": 45.37
+      },
+      {
+        "date": "2026-02-09",
+        "value": 48.49
+      },
+      {
+        "date": "2026-02-10",
+        "value": 47.23
+      },
+      {
+        "date": "2026-02-11",
+        "value": 49.91
+      },
+      {
+        "date": "2026-02-12",
+        "value": 36.36
+      },
+      {
+        "date": "2026-02-13",
+        "value": 33.84
+      },
+      {
+        "date": "2026-02-17",
+        "value": 33.31
+      },
+      {
+        "date": "2026-02-18",
+        "value": 34.16
+      },
+      {
+        "date": "2026-02-19",
+        "value": 34.4
+      },
+      {
+        "date": "2026-02-20",
+        "value": 42.34
+      },
+      {
+        "date": "2026-02-23",
+        "value": 32.54
+      },
+      {
+        "date": "2026-02-24",
+        "value": 40.26
+      },
+      {
+        "date": "2026-02-25",
+        "value": 43.14
+      },
+      {
+        "date": "2026-02-26",
+        "value": 42.91
+      },
+      {
+        "date": "2026-02-27",
+        "value": 41.17
+      },
+      {
+        "date": "2026-03-02",
+        "value": 34.29
+      },
+      {
+        "date": "2026-03-03",
+        "value": 31.63
+      },
+      {
+        "date": "2026-03-04",
+        "value": 33.07
+      },
+      {
+        "date": "2026-03-05",
+        "value": 31.63
+      },
+      {
+        "date": "2026-03-06",
+        "value": 25.26
+      },
+      {
+        "date": "2026-03-09",
+        "value": 22.23
+      },
+      {
+        "date": "2026-03-10",
+        "value": 20.27
+      },
+      {
+        "date": "2026-03-11",
+        "value": 18.31
+      },
+      {
+        "date": "2026-03-13",
+        "value": 16.67
+      },
+      {
+        "date": "2026-03-16",
+        "value": 23.91
+      },
+      {
+        "date": "2026-03-17",
+        "value": 22.89
+      },
+      {
+        "date": "2026-03-18",
+        "value": 13.61
+      },
+      {
+        "date": "2026-03-19",
+        "value": 18.31
+      },
+      {
+        "date": "2026-03-20",
+        "value": 8.4
+      },
+      {
+        "date": "2026-03-23",
+        "value": 11.63
+      },
+      {
+        "date": "2026-03-24",
+        "value": 10.36
+      },
+      {
+        "date": "2026-03-25",
+        "value": 16.54
+      },
+      {
+        "date": "2026-03-26",
+        "value": 10.26
+      },
+      {
+        "date": "2026-03-27",
+        "value": 8.17
+      },
+      {
+        "date": "2026-03-30",
+        "value": 5.77
+      },
+      {
+        "date": "2026-03-31",
+        "value": 14.89
+      },
+      {
+        "date": "2026-04-01",
+        "value": 15.86
+      },
+      {
+        "date": "2026-04-02",
+        "value": 18.29
+      },
+      {
+        "date": "2026-04-06",
+        "value": 21.86
+      },
+      {
+        "date": "2026-04-07",
+        "value": 21.57
+      },
+      {
+        "date": "2026-04-08",
+        "value": 29.17
+      },
+      {
+        "date": "2026-04-09",
+        "value": 33.8
+      },
+      {
+        "date": "2026-04-10",
+        "value": 38.06
+      },
+      {
+        "date": "2026-04-13",
+        "value": 40.97
+      },
+      {
+        "date": "2026-04-14",
+        "value": 47.26
+      },
+      {
+        "date": "2026-04-15",
+        "value": 56.2
+      },
+      {
+        "date": "2026-04-16",
+        "value": 61.49
+      },
+      {
+        "date": "2026-04-17",
+        "value": 68.57
+      },
+      {
+        "date": "2026-04-20",
+        "value": 69.97
+      },
+      {
+        "date": "2026-04-21",
+        "value": 67.57
+      },
+      {
+        "date": "2026-04-22",
+        "value": 68.46
+      },
+      {
+        "date": "2026-04-23",
+        "value": 66.17
+      },
+      {
+        "date": "2026-04-24",
+        "value": 65.4
+      },
+      {
+        "date": "2026-04-27",
+        "value": 66.29
+      },
+      {
+        "date": "2026-04-28",
+        "value": 67.43
+      },
+      {
+        "date": "2026-04-29",
+        "value": 66.23
+      },
+      {
+        "date": "2026-04-30",
+        "value": 69.51
+      },
+      {
+        "date": "2026-05-01",
+        "value": 71.17
+      },
+      {
+        "date": "2026-05-04",
+        "value": 66.89
+      },
+      {
+        "date": "2026-05-05",
+        "value": 67.26
+      },
+      {
+        "date": "2026-05-06",
+        "value": 68.74
+      },
+      {
+        "date": "2026-05-07",
+        "value": 67.29
+      },
+      {
+        "date": "2026-05-08",
+        "value": 67.29
+      },
+      {
+        "date": "2026-05-11",
+        "value": 66.63
+      },
+      {
+        "date": "2026-05-12",
+        "value": 65.69
+      },
+      {
+        "date": "2026-05-13",
+        "value": 64.97
+      },
+      {
+        "date": "2026-05-14",
+        "value": 65.91
+      },
+      {
+        "date": "2026-05-15",
+        "value": 63.23
+      },
+      {
+        "date": "2026-05-18",
+        "value": 62.09
+      },
+      {
+        "date": "2026-05-19",
+        "value": 59.26
+      },
+      {
+        "date": "2026-05-20",
+        "value": 60.51
+      },
+      {
+        "date": "2026-05-21",
+        "value": 57.51
+      },
+      {
+        "date": "2026-05-22",
+        "value": 58.23
+      },
+      {
+        "date": "2026-05-26",
+        "value": 59.83
+      },
+      {
+        "date": "2026-05-27",
+        "value": 60.63
+      },
+      {
+        "date": "2026-05-28",
+        "value": 60.71
+      },
+      {
+        "date": "2026-05-29",
+        "value": 60.46
+      },
+      {
+        "date": "2026-06-01",
+        "value": 59.46
+      },
+      {
+        "date": "2026-06-02",
+        "value": 56.97
+      },
+      {
+        "date": "2026-06-03",
+        "value": 54.63
+      },
+      {
+        "date": "2026-06-04",
+        "value": 54.57
+      },
+      {
+        "date": "2026-06-05",
+        "value": 41.86
+      },
+      {
+        "date": "2026-06-08",
+        "value": 39.37
+      },
+      {
+        "date": "2026-06-09",
+        "value": 33.77
+      },
+      {
+        "date": "2026-06-10",
+        "value": 27.29
+      },
+      {
+        "date": "2026-06-11",
+        "value": 29.69
+      },
+      {
+        "date": "2026-06-12",
+        "value": 33.51
+      },
+      {
+        "date": "2026-06-15",
+        "value": 40.14
+      },
+      {
+        "date": "2026-06-16",
+        "value": 39.51
+      },
+      {
+        "date": "2026-06-17",
+        "value": 32.94
+      },
+      {
+        "date": "2026-06-18",
+        "value": 37.34
+      },
+      {
+        "date": "2026-06-22",
+        "value": 33.94
+      },
+      {
+        "date": "2026-06-23",
+        "value": 28.46
+      },
+      {
+        "date": "2026-06-24",
+        "value": 26.46
+      },
+      {
+        "date": "2026-06-25",
+        "value": 25.43
+      },
+      {
+        "date": "2026-06-26",
+        "value": 24.66
+      },
+      {
+        "date": "2026-06-29",
+        "value": 26.86
+      },
+      {
+        "date": "2026-06-30",
+        "value": 29.97
+      },
+      {
+        "date": "2026-07-01",
+        "value": 31.63
+      },
+      {
+        "date": "2026-07-02",
+        "value": 32.54
+      },
+      {
+        "date": "2026-07-06",
+        "value": 41.66
+      },
+      {
+        "date": "2026-07-07",
+        "value": 39.77
+      },
+      {
+        "date": "2026-07-08",
+        "value": 38.63
+      },
+      {
+        "date": "2026-07-09",
+        "value": 44.71
+      },
+      {
+        "date": "2026-07-10",
+        "value": 46.83
+      },
+      {
+        "date": "2026-07-13",
+        "value": 40.86
+      },
+      {
+        "date": "2026-07-14",
+        "value": 41.06
+      },
+      {
+        "date": "2026-07-15",
+        "value": 44.43
+      },
+      {
+        "date": "2026-07-16",
+        "value": 41.86
+      },
+      {
+        "date": "2026-07-17",
+        "value": 37.0
+      },
+      {
+        "date": "2026-07-20",
+        "value": 36.0
+      },
+      {
+        "date": "2026-07-21",
+        "value": 42.77
+      },
+      {
+        "date": "2026-07-22",
+        "value": 44.43
+      },
+      {
+        "date": "2026-07-23",
+        "value": 40.86
+      },
+      {
+        "date": "2026-07-24",
+        "value": 40.77
+      },
+      {
+        "date": "2026-07-27",
+        "value": 38.23
+      },
+      {
+        "date": "2026-07-28",
+        "value": 37.14
+      },
+      {
+        "date": "2026-07-29",
+        "value": 25.56
+      },
+      {
+        "date": "2026-07-30",
+        "value": 38.11
+      },
+      {
+        "date": "2026-07-31",
+        "value": 39.57
+      },
+      {
+        "date": "2026-08-03",
+        "value": 46.14
+      },
+      {
+        "date": "2026-08-04",
+        "value": 58.97
+      },
+      {
+        "date": "2026-08-05",
+        "value": 60.23
+      },
+      {
+        "date": "2026-08-06",
+        "value": 59.69
+      },
+      {
+        "date": "2026-08-07",
+        "value": 65.14
+      },
+      {
+        "date": "2026-08-10",
+        "value": 64.37
+      },
+      {
+        "date": "2026-08-11",
+        "value": 60.09
+      },
+      {
+        "date": "2026-08-12",
+        "value": 61.69
+      },
+      {
+        "date": "2026-08-13",
+        "value": 66.11
+      },
+      {
+        "date": "2026-08-14",
+        "value": 64.31
+      },
+      {
+        "date": "2026-08-17",
+        "value": 59.14
+      },
+      {
+        "date": "2026-08-18",
+        "value": 54.63
+      },
+      {
+        "date": "2026-08-19",
+        "value": 56.63
+      },
+      {
+        "date": "2026-08-20",
+        "value": 51.37
+      },
+      {
+        "date": "2026-08-21",
+        "value": 54.66
+      },
+      {
+        "date": "2026-08-24",
+        "value": 54.97
+      },
+      {
+        "date": "2026-08-25",
+        "value": 59.6
+      },
+      {
+        "date": "2026-08-26",
+        "value": 53.94
+      },
+      {
+        "date": "2026-08-27",
+        "value": 57.31
+      },
+      {
+        "date": "2026-08-28",
+        "value": 53.74
+      },
+      {
+        "date": "2026-08-31",
+        "value": 49.2
+      },
+      {
+        "date": "2026-09-01",
+        "value": 44.86
+      },
+      {
+        "date": "2026-09-02",
+        "value": 46.06
+      },
+      {
+        "date": "2026-09-03",
+        "value": 47.51
+      },
+      {
+        "date": "2026-09-04",
+        "value": 45.23
+      },
+      {
+        "date": "2026-09-08",
+        "value": 39.14
+      },
+      {
+        "date": "2026-09-09",
+        "value": 38.2
+      },
+      {
+        "date": "2026-09-10",
+        "value": 31.91
+      },
+      {
+        "date": "2026-09-11",
+        "value": 33.11
+      },
+      {
+        "date": "2026-09-14",
+        "value": 32.09
+      },
+      {
+        "date": "2026-09-15",
+        "value": 29.26
+      },
+      {
+        "date": "2026-09-16",
+        "value": 27.03
+      },
+      {
+        "date": "2026-09-17",
+        "value": 29.46
+      },
+      {
+        "date": "2026-09-18",
+        "value": 28.49
+      },
+      {
+        "date": "2026-09-21",
+        "value": 33.94
+      },
+      {
+        "date": "2026-09-22",
+        "value": 35.23
+      },
+      {
+        "date": "2026-09-23",
+        "value": 33.66
+      },
+      {
+        "date": "2026-09-24",
+        "value": 34.51
+      },
+      {
+        "date": "2026-09-25",
+        "value": 36.91
+      },
+      {
+        "date": "2026-09-28",
+        "value": 32.4
+      },
+      {
+        "date": "2026-09-29",
+        "value": 31.06
+      },
+      {
+        "date": "2026-09-30",
+        "value": 30.31
+      },
+      {
+        "date": "2026-10-01",
+        "value": 29.23
+      },
+      {
+        "date": "2026-10-02",
+        "value": 38.2
+      },
+      {
+        "date": "2026-10-05",
+        "value": 43.09
+      },
+      {
+        "date": "2026-10-06",
+        "value": 47.03
+      },
+      {
+        "date": "2026-10-07",
+        "value": 44.71
+      },
+      {
+        "date": "2026-10-08",
+        "value": 39.17
+      },
+      {
+        "date": "2026-10-09",
+        "value": 43.51
+      },
+      {
+        "date": "2026-10-12",
+        "value": 45.23
+      },
+      {
+        "date": "2026-10-13",
+        "value": 45.6
+      },
+      {
+        "date": "2026-10-14",
+        "value": 28.79
+      },
+      {
+        "date": "2026-10-15",
+        "value": 32.0
+      },
+      {
+        "date": "2026-10-16",
+        "value": 18.21
+      },
+      {
+        "date": "2026-10-19",
+        "value": 19.51
+      },
+      {
+        "date": "2026-10-20",
+        "value": 28.74
+      },
+      {
+        "date": "2026-10-21",
+        "value": 30.26
+      },
+      {
+        "date": "2026-10-22",
+        "value": 19.99
+      },
+      {
+        "date": "2026-10-23",
+        "value": 16.69
+      },
+      {
+        "date": "2026-10-26",
+        "value": 29.83
+      },
+      {
+        "date": "2026-10-27",
+        "value": 32.89
+      },
+      {
+        "date": "2026-10-28",
+        "value": 34.4
+      },
+      {
+        "date": "2026-10-29",
+        "value": 30.77
+      },
+      {
+        "date": "2026-10-30",
+        "value": 26.32
+      },
+      {
+        "date": "2026-11-02",
+        "value": 19.39
+      },
+      {
+        "date": "2026-11-03",
+        "value": 23.54
+      },
+      {
+        "date": "2026-11-04",
+        "value": 34.17
+      },
+      {
+        "date": "2026-11-05",
+        "value": 19.99
+      },
+      {
+        "date": "2026-11-06",
+        "value": 24.35
+      },
+      {
+        "date": "2026-11-09",
+        "value": 31.51
+      },
+      {
+        "date": "2026-11-10",
+        "value": 37.37
+      },
+      {
+        "date": "2026-11-11",
+        "value": 35.94
+      },
+      {
+        "date": "2026-11-12",
+        "value": 40.34
+      },
+      {
+        "date": "2026-11-13",
+        "value": 37.37
+      },
+      {
+        "date": "2026-11-16",
+        "value": 31.07
+      },
+      {
+        "date": "2026-11-17",
+        "value": 25.95
+      },
+      {
+        "date": "2026-11-18",
+        "value": 29.89
+      },
+      {
+        "date": "2026-11-19",
+        "value": 15.87
+      },
+      {
+        "date": "2026-11-20",
+        "value": 18.59
+      },
+      {
+        "date": "2026-11-23",
+        "value": 14.88
+      },
+      {
+        "date": "2026-11-24",
+        "value": 10.96
+      },
+      {
+        "date": "2026-11-25",
+        "value": 20.91
+      },
+      {
+        "date": "2026-11-26",
+        "value": 21.34
+      },
+      {
+        "date": "2026-11-27",
+        "value": 29.46
+      },
+      {
+        "date": "2026-11-30",
+        "value": 30.03
+      },
+      {
+        "date": "2026-12-01",
+        "value": 32.46
+      },
+      {
+        "date": "2026-12-02",
+        "value": 43.2
+      },
+      {
+        "date": "2026-12-03",
+        "value": 41.94
+      },
+      {
+        "date": "2026-12-04",
+        "value": 33.66
+      },
+      {
+        "date": "2026-12-07",
+        "value": 31.29
+      },
+      {
+        "date": "2026-12-08",
+        "value": 29.29
+      },
+      {
+        "date": "2026-12-09",
+        "value": 27.91
+      },
+      {
+        "date": "2026-12-10",
+        "value": 24.49
+      },
+      {
+        "date": "2026-12-11",
+        "value": 27.8
+      },
+      {
+        "date": "2026-12-14",
+        "value": 25.77
+      },
+      {
+        "date": "2026-12-15",
+        "value": 24.03
+      },
+      {
+        "date": "2026-12-16",
+        "value": 22.57
+      },
+      {
+        "date": "2026-12-17",
+        "value": 22.57
+      }
+    ],
+    "sofrIorb": [
+      {
+        "date": "2025-04-25",
+        "sofr": 4.33,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-04-26",
+        "sofr": 4.33,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-04-27",
+        "sofr": 4.33,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-04-28",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-04-29",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-04-30",
+        "sofr": 4.41,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-01",
+        "sofr": 4.39,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-02",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-03",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-04",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-05",
+        "sofr": 4.33,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-06",
+        "sofr": 4.32,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-07",
+        "sofr": 4.3,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-08",
+        "sofr": 4.29,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-09",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-10",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-11",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-12",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-13",
+        "sofr": 4.3,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-14",
+        "sofr": 4.29,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-15",
+        "sofr": 4.31,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-16",
+        "sofr": 4.3,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-17",
+        "sofr": 4.3,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-18",
+        "sofr": 4.3,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-19",
+        "sofr": 4.29,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-20",
+        "sofr": 4.27,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-21",
+        "sofr": 4.26,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-22",
+        "sofr": 4.26,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-23",
+        "sofr": 4.26,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-24",
+        "sofr": 4.26,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-25",
+        "sofr": 4.26,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-26",
+        "sofr": 4.26,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-27",
+        "sofr": 4.31,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-28",
+        "sofr": 4.33,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-29",
+        "sofr": 4.33,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-30",
+        "sofr": 4.35,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-05-31",
+        "sofr": 4.35,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-01",
+        "sofr": 4.35,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-02",
+        "sofr": 4.35,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-03",
+        "sofr": 4.32,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-04",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-05",
+        "sofr": 4.29,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-06",
+        "sofr": 4.29,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-07",
+        "sofr": 4.29,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-08",
+        "sofr": 4.29,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-09",
+        "sofr": 4.29,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-10",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-11",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-12",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-13",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-14",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-15",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-16",
+        "sofr": 4.32,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-17",
+        "sofr": 4.31,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-18",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-19",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-20",
+        "sofr": 4.29,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-21",
+        "sofr": 4.29,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-22",
+        "sofr": 4.29,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-23",
+        "sofr": 4.29,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-24",
+        "sofr": 4.3,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-25",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-26",
+        "sofr": 4.4,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-27",
+        "sofr": 4.39,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-28",
+        "sofr": 4.39,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-29",
+        "sofr": 4.39,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-06-30",
+        "sofr": 4.45,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-01",
+        "sofr": 4.44,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-02",
+        "sofr": 4.4,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-03",
+        "sofr": 4.35,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-04",
+        "sofr": 4.35,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-05",
+        "sofr": 4.35,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-06",
+        "sofr": 4.35,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-07",
+        "sofr": 4.33,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-08",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-09",
+        "sofr": 4.32,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-10",
+        "sofr": 4.31,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-11",
+        "sofr": 4.31,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-12",
+        "sofr": 4.31,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-13",
+        "sofr": 4.31,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-14",
+        "sofr": 4.33,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-15",
+        "sofr": 4.37,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-16",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-17",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-18",
+        "sofr": 4.3,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-19",
+        "sofr": 4.3,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-20",
+        "sofr": 4.3,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-21",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-22",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-23",
+        "sofr": 4.28,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-24",
+        "sofr": 4.3,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-25",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-26",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-27",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-28",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-29",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-30",
+        "sofr": 4.32,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-07-31",
+        "sofr": 4.39,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-01",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-02",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-03",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-04",
+        "sofr": 4.33,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-05",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-06",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-07",
+        "sofr": 4.35,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-08",
+        "sofr": 4.35,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-09",
+        "sofr": 4.35,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-10",
+        "sofr": 4.35,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-11",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-12",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-13",
+        "sofr": 4.33,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-14",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-15",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-16",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-17",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-18",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-19",
+        "sofr": 4.33,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-20",
+        "sofr": 4.31,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-21",
+        "sofr": 4.32,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-22",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-23",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-24",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-25",
+        "sofr": 4.37,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-26",
+        "sofr": 4.38,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-27",
+        "sofr": 4.36,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-28",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-29",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-30",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-08-31",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-01",
+        "sofr": 4.34,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-02",
+        "sofr": 4.39,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-03",
+        "sofr": 4.39,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-04",
+        "sofr": 4.41,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-05",
+        "sofr": 4.42,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-06",
+        "sofr": 4.42,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-07",
+        "sofr": 4.42,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-08",
+        "sofr": 4.4,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-09",
+        "sofr": 4.4,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-10",
+        "sofr": 4.39,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-11",
+        "sofr": 4.41,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-12",
+        "sofr": 4.42,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-13",
+        "sofr": 4.42,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-14",
+        "sofr": 4.42,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-15",
+        "sofr": 4.51,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-16",
+        "sofr": 4.39,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-17",
+        "sofr": 4.38,
+        "iorb": 4.4
+      },
+      {
+        "date": "2025-09-18",
+        "sofr": 4.14,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-09-19",
+        "sofr": 4.14,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-09-20",
+        "sofr": 4.14,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-09-21",
+        "sofr": 4.14,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-09-22",
+        "sofr": 4.14,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-09-23",
+        "sofr": 4.12,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-09-24",
+        "sofr": 4.13,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-09-25",
+        "sofr": 4.18,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-09-26",
+        "sofr": 4.16,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-09-27",
+        "sofr": 4.16,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-09-28",
+        "sofr": 4.16,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-09-29",
+        "sofr": 4.13,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-09-30",
+        "sofr": 4.24,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-01",
+        "sofr": 4.2,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-02",
+        "sofr": 4.2,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-03",
+        "sofr": 4.18,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-04",
+        "sofr": 4.18,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-05",
+        "sofr": 4.18,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-06",
+        "sofr": 4.15,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-07",
+        "sofr": 4.14,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-08",
+        "sofr": 4.12,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-09",
+        "sofr": 4.13,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-10",
+        "sofr": 4.15,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-11",
+        "sofr": 4.15,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-12",
+        "sofr": 4.15,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-13",
+        "sofr": 4.15,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-14",
+        "sofr": 4.19,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-15",
+        "sofr": 4.29,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-16",
+        "sofr": 4.3,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-17",
+        "sofr": 4.18,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-18",
+        "sofr": 4.18,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-19",
+        "sofr": 4.18,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-20",
+        "sofr": 4.16,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-21",
+        "sofr": 4.23,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-22",
+        "sofr": 4.21,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-23",
+        "sofr": 4.24,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-24",
+        "sofr": 4.24,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-25",
+        "sofr": 4.24,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-26",
+        "sofr": 4.24,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-27",
+        "sofr": 4.27,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-28",
+        "sofr": 4.31,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-29",
+        "sofr": 4.27,
+        "iorb": 4.15
+      },
+      {
+        "date": "2025-10-30",
+        "sofr": 4.04,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-10-31",
+        "sofr": 4.22,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-01",
+        "sofr": 4.22,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-02",
+        "sofr": 4.22,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-03",
+        "sofr": 4.13,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-04",
+        "sofr": 4.0,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-05",
+        "sofr": 3.91,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-06",
+        "sofr": 3.92,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-07",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-08",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-09",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-10",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-11",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-12",
+        "sofr": 3.98,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-13",
+        "sofr": 4.0,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-14",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-15",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-16",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-17",
+        "sofr": 4.0,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-18",
+        "sofr": 3.94,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-19",
+        "sofr": 3.91,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-20",
+        "sofr": 3.91,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-21",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-22",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-23",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-24",
+        "sofr": 3.96,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-25",
+        "sofr": 4.01,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-26",
+        "sofr": 4.05,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-27",
+        "sofr": 4.05,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-28",
+        "sofr": 4.12,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-29",
+        "sofr": 4.12,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-11-30",
+        "sofr": 4.12,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-12-01",
+        "sofr": 4.12,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-12-02",
+        "sofr": 4.01,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-12-03",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-12-04",
+        "sofr": 3.92,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-12-05",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-12-06",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-12-07",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-12-08",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-12-09",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-12-10",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2025-12-11",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-12",
+        "sofr": 3.67,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-13",
+        "sofr": 3.67,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-14",
+        "sofr": 3.67,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-15",
+        "sofr": 3.75,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-16",
+        "sofr": 3.69,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-17",
+        "sofr": 3.69,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-18",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-19",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-20",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-21",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-22",
+        "sofr": 3.68,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-23",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-24",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-25",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-26",
+        "sofr": 3.76,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-27",
+        "sofr": 3.76,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-28",
+        "sofr": 3.76,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-29",
+        "sofr": 3.77,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-30",
+        "sofr": 3.71,
+        "iorb": 3.65
+      },
+      {
+        "date": "2025-12-31",
+        "sofr": 3.87,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-01",
+        "sofr": 3.87,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-02",
+        "sofr": 3.75,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-03",
+        "sofr": 3.75,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-04",
+        "sofr": 3.75,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-05",
+        "sofr": 3.7,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-06",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-07",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-08",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-09",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-10",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-11",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-12",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-13",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-14",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-15",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-16",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-17",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-18",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-19",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-20",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-21",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-22",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-23",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-24",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-25",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-26",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-27",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-28",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-29",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-30",
+        "sofr": 3.68,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-01-31",
+        "sofr": 3.68,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-01",
+        "sofr": 3.68,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-02",
+        "sofr": 3.69,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-03",
+        "sofr": 3.69,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-04",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-05",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-06",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-07",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-08",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-09",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-10",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-11",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-12",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-13",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-14",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-15",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-16",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-17",
+        "sofr": 3.71,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-18",
+        "sofr": 3.73,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-19",
+        "sofr": 3.67,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-20",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-21",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-22",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-23",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-24",
+        "sofr": 3.67,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-25",
+        "sofr": 3.67,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-26",
+        "sofr": 3.67,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-27",
+        "sofr": 3.68,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-02-28",
+        "sofr": 3.68,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-01",
+        "sofr": 3.68,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-02",
+        "sofr": 3.71,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-03",
+        "sofr": 3.7,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-04",
+        "sofr": 3.67,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-05",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-06",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-07",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-08",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-09",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-10",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-11",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-12",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-13",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-14",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-15",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-16",
+        "sofr": 3.7,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-17",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-18",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-19",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-20",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-21",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-22",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-23",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-24",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-25",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-26",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-27",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-28",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-29",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-30",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-03-31",
+        "sofr": 3.68,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-01",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-02",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-03",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-04",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-05",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-06",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-07",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-08",
+        "sofr": 3.59,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-09",
+        "sofr": 3.57,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-10",
+        "sofr": 3.61,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-11",
+        "sofr": 3.61,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-12",
+        "sofr": 3.61,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-13",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-14",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-15",
+        "sofr": 3.72,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-16",
+        "sofr": 3.67,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-17",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-18",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-19",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-20",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-21",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-22",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-23",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-24",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-25",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-26",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-27",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-28",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-29",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-04-30",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-01",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-02",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-03",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-04",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-05",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-06",
+        "sofr": 3.61,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-07",
+        "sofr": 3.6,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-08",
+        "sofr": 3.6,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-09",
+        "sofr": 3.6,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-10",
+        "sofr": 3.6,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-11",
+        "sofr": 3.6,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-12",
+        "sofr": 3.6,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-13",
+        "sofr": 3.59,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-14",
+        "sofr": 3.56,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-15",
+        "sofr": 3.55,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-16",
+        "sofr": 3.55,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-17",
+        "sofr": 3.55,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-18",
+        "sofr": 3.53,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-19",
+        "sofr": 3.51,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-20",
+        "sofr": 3.5,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-21",
+        "sofr": 3.51,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-22",
+        "sofr": 3.55,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-23",
+        "sofr": 3.55,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-24",
+        "sofr": 3.55,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-25",
+        "sofr": 3.55,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-26",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-27",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-28",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-29",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-30",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-05-31",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-01",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-02",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-03",
+        "sofr": 3.61,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-04",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-05",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-06",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-07",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-08",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-09",
+        "sofr": 3.6,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-10",
+        "sofr": 3.59,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-11",
+        "sofr": 3.6,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-12",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-13",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-14",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-15",
+        "sofr": 3.69,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-16",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-17",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-18",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-19",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-20",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-21",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-22",
+        "sofr": 3.61,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-23",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-24",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-25",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-26",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-27",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-28",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-29",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-06-30",
+        "sofr": 3.68,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-01",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-02",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-03",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-04",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-05",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-06",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-07",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-08",
+        "sofr": 3.58,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-09",
+        "sofr": 3.53,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-10",
+        "sofr": 3.55,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-11",
+        "sofr": 3.55,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-12",
+        "sofr": 3.55,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-13",
+        "sofr": 3.6,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-14",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-15",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-16",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-17",
+        "sofr": 3.59,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-18",
+        "sofr": 3.59,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-19",
+        "sofr": 3.59,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-20",
+        "sofr": 3.57,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-21",
+        "sofr": 3.61,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-22",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-23",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-24",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-25",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-26",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-27",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-28",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-29",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-30",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-07-31",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-01",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-02",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-03",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-04",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-05",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-06",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-07",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-08",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-09",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-10",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-11",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-12",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-13",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-14",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-15",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-16",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-17",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-18",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-19",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-20",
+        "sofr": 3.63,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-21",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-22",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-23",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-24",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-25",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-26",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-27",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-28",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-29",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-30",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-08-31",
+        "sofr": 3.68,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-01",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-02",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-03",
+        "sofr": 3.66,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-04",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-05",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-06",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-07",
+        "sofr": 3.65,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-08",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-09",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-10",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-11",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-12",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-13",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-14",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-15",
+        "sofr": 3.64,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-16",
+        "sofr": 3.62,
+        "iorb": 3.65
+      },
+      {
+        "date": "2026-09-17",
+        "sofr": 3.85,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-18",
+        "sofr": 3.85,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-19",
+        "sofr": 3.85,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-20",
+        "sofr": 3.85,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-21",
+        "sofr": 3.85,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-22",
+        "sofr": 3.87,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-23",
+        "sofr": 3.87,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-24",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-25",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-26",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-27",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-28",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-29",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-09-30",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-01",
+        "sofr": 3.87,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-02",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-03",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-04",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-05",
+        "sofr": 3.89,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-06",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-07",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-08",
+        "sofr": 3.87,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-09",
+        "sofr": 3.87,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-10",
+        "sofr": 3.87,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-11",
+        "sofr": 3.87,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-12",
+        "sofr": 3.87,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-13",
+        "sofr": 3.89,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-14",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-15",
+        "sofr": 3.89,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-16",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-17",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-18",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-19",
+        "sofr": 3.87,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-20",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-21",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-22",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-23",
+        "sofr": 3.92,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-24",
+        "sofr": 3.92,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-25",
+        "sofr": 3.92,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-26",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-27",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-28",
+        "sofr": 3.94,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-29",
+        "sofr": 3.94,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-30",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-10-31",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-01",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-02",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-03",
+        "sofr": 3.97,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-04",
+        "sofr": 3.94,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-05",
+        "sofr": 3.92,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-06",
+        "sofr": 3.89,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-07",
+        "sofr": 3.89,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-08",
+        "sofr": 3.89,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-09",
+        "sofr": 3.88,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-10",
+        "sofr": 3.89,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-11",
+        "sofr": 3.89,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-12",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-13",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-14",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-15",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-16",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-17",
+        "sofr": 3.92,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-18",
+        "sofr": 3.9,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-19",
+        "sofr": 3.91,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-20",
+        "sofr": 3.92,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-21",
+        "sofr": 3.92,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-22",
+        "sofr": 3.92,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-23",
+        "sofr": 3.92,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-24",
+        "sofr": 3.94,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-25",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-26",
+        "sofr": 3.95,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-27",
+        "sofr": 3.98,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-28",
+        "sofr": 3.98,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-29",
+        "sofr": 3.98,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-11-30",
+        "sofr": 4.03,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-12-01",
+        "sofr": 4.02,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-12-02",
+        "sofr": 3.99,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-12-03",
+        "sofr": 3.93,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-12-04",
+        "sofr": 3.91,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-12-05",
+        "sofr": 3.91,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-12-06",
+        "sofr": 3.91,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-12-07",
+        "sofr": 3.91,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-12-08",
+        "sofr": 3.91,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-12-09",
+        "sofr": 3.91,
+        "iorb": 3.9
+      },
+      {
+        "date": "2026-12-10",
+        "sofr": 4.15,
+        "iorb": 4.15
+      },
+      {
+        "date": "2026-12-11",
+        "sofr": 4.13,
+        "iorb": 4.15
+      },
+      {
+        "date": "2026-12-12",
+        "sofr": 4.13,
+        "iorb": 4.15
+      },
+      {
+        "date": "2026-12-13",
+        "sofr": 4.13,
+        "iorb": 4.15
+      },
+      {
+        "date": "2026-12-14",
+        "sofr": 4.14,
+        "iorb": 4.15
+      },
+      {
+        "date": "2026-12-15",
+        "sofr": 4.2,
+        "iorb": 4.15
       }
     ]
   }

@@ -50,8 +50,11 @@ FRED_SERIES = {
     # FRED caps ICE BofA BAMLH0A0HYM2 public CSV to trailing 3 years;
     # BAA10Y (Moody's Baa Corporate Spread vs 10Y) provides full daily history since 1986.
     "HY_OAS": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y&cosd=2003-01-01",
+    "SOFR": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2018-04-01",
+    "IORB": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2021-07-29",
 }
 AAII_XLS_URL = "https://www.aaii.com/files/surveys/sentiment.xls"
+CNN_FG_CSV_URL = "https://raw.githubusercontent.com/whit3rabbit/fear-greed-data/main/fear-greed.csv"
 BROWSER_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -69,7 +72,13 @@ class ModelParams:
     vix_ratio_fear: float = 1.05        # VIX / VIX3M > 1.05 (backwardation) -> contrarian +1
     vix_ratio_greed: float = 0.85       # VIX / VIX3M < 0.85 (complacency)
     vix_fallback_fear: float = 28.0     # Used only pre-Jul 2006 before ^VIX3M existed
+    cnn_fg_fear: float = 25.0           # CNN Fear & Greed <= 25 -> contrarian +1
+    cnn_fg_greed: float = 75.0          # CNN Fear & Greed >= 75 -> participates in 2-of-3 greed -1
+    use_cnn_fg: bool = True
     hy_stress_mult: float = 1.15        # Credit spread > 1.15 * 200d SMA -> credit stress
+    sofr_iorb_stress_bps: float = 5.0   # 5d SMA of SOFR - IORB > +5 bps -> funding stress
+    sofr_iorb_sma_days: int = 5
+    use_sofr_iorb: bool = True
     bear_threshold: float = -1.5
     bull_threshold: float = 1.5
 
@@ -237,6 +246,29 @@ def fetch_aaii(aaii_file: Optional[str] = None, use_cache: bool = True) -> Tuple
     return df, f"AAII official sentiment.xls ({df.index.min().date()} to {df.index.max().date()}, {len(df)} wks)"
 
 
+def fetch_cnn_fg(use_cache: bool = True) -> pd.Series:
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cache_file = CACHE_DIR / "cnn_fg.csv"
+    if use_cache and cache_file.exists():
+        df = pd.read_csv(cache_file)
+        if len(df) > 500:
+            df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
+            df["Fear Greed"] = pd.to_numeric(df["Fear Greed"], errors="coerce")
+            s = df.dropna(subset=["Date", "Fear Greed"]).set_index("Date")["Fear Greed"].sort_index()
+            s.name = "cnn_fg"
+            return s
+
+    r = requests.get(CNN_FG_CSV_URL, headers={"User-Agent": BROWSER_UA}, timeout=30)
+    r.raise_for_status()
+    cache_file.write_text(r.text, encoding="utf-8")
+    df = pd.read_csv(io.StringIO(r.text))
+    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
+    df["Fear Greed"] = pd.to_numeric(df["Fear Greed"], errors="coerce")
+    s = df.dropna(subset=["Date", "Fear Greed"]).set_index("Date")["Fear Greed"].sort_index()
+    s.name = "cnn_fg"
+    return s
+
+
 # ---------------------------------------------------------------------------
 # Feature Engineering with Strict Point-in-Time Alignment
 # ---------------------------------------------------------------------------
@@ -246,11 +278,14 @@ def build_dataset(
     dgs10: pd.Series,
     hy_oas: pd.Series,
     aaii: pd.DataFrame,
+    cnn_fg: Optional[pd.Series] = None,
+    sofr: Optional[pd.Series] = None,
+    iorb: Optional[pd.Series] = None,
 ) -> pd.DataFrame:
     """
     Aligns all inputs to SPY trading days with strict publication lags:
-      - FRED DGS10 & BAA10Y: shifted forward +2 trading days (T+1 release + safety buffer)
-      - Weekly AAII Survey:  Thursday release -> shifted +1 trading day, forward-filled
+      - FRED DGS10, BAA10Y, SOFR, IORB: shifted forward +2 trading days (T+1 release + safety buffer)
+      - Weekly AAII Survey & CNN F&G:   shifted +1 trading day, forward-filled
     """
     idx = prices["SPY"].dropna().index
     df = pd.DataFrame(index=idx)
@@ -280,7 +315,7 @@ def build_dataset(
     df["rsp_spy"] = df["RSP"] / df["SPY"]
     df["rsp_spy_sma200"] = df["rsp_spy"].rolling(200).mean()
 
-    # --- Sentiment raw features (AAII + VIX/VIX3M) ---
+    # --- Sentiment raw features (AAII + VIX/VIX3M + CNN Fear & Greed) ---
     df["vix_ratio"] = df["VIX"] / df["VIX3M"]
     if len(aaii) > 0:
         for col in ("aaii_bull", "aaii_bear", "aaii_spread"):
@@ -291,6 +326,12 @@ def build_dataset(
         df["aaii_bear"] = np.nan
         df["aaii_spread"] = np.nan
 
+    if cnn_fg is not None and len(cnn_fg) > 0:
+        fg_aligned = cnn_fg.reindex(idx.union(cnn_fg.index)).sort_index().ffill().reindex(idx)
+        df["cnn_fg"] = fg_aligned.shift(1)
+    else:
+        df["cnn_fg"] = np.nan
+
     # --- Monetary raw features (FRED shifted +2 trading days for T+1 lag) ---
     dgs10_aligned = dgs10.reindex(idx.union(dgs10.index)).sort_index().ffill().reindex(idx)
     hy_aligned = hy_oas.reindex(idx.union(hy_oas.index)).sort_index().ffill().reindex(idx)
@@ -299,6 +340,15 @@ def build_dataset(
     df["DGS10_sma200"] = df["DGS10"].rolling(200).mean()
     df["HY_sma200"] = df["HY_OAS"].rolling(200).mean()
     df["HY_sma20"] = df["HY_OAS"].rolling(20).mean()
+
+    if sofr is not None and iorb is not None and len(sofr) > 0 and len(iorb) > 0:
+        sofr_aligned = sofr.reindex(idx.union(sofr.index)).sort_index().ffill().reindex(idx)
+        iorb_aligned = iorb.reindex(idx.union(iorb.index)).sort_index().ffill().reindex(idx)
+        df["SOFR"] = sofr_aligned.shift(2)
+        df["IORB"] = iorb_aligned.shift(2)
+        df["sofr_iorb_bps"] = (df["SOFR"] - df["IORB"]) * 100.0
+    else:
+        df["SOFR"] = df["IORB"] = df["sofr_iorb_bps"] = np.nan
 
     # --- Combo raw features ---
     df["spy_sma10m"] = df["SPY"].rolling(210).mean()
@@ -334,28 +384,40 @@ def compute_signals(df: pd.DataFrame, params: ModelParams) -> pd.DataFrame:
     tape_breadth = np.where(breadth_bull, 1.0, np.where(breadth_bear, -1.0, 0.0))
     out["score_tape"] = tape_trend + tape_breadth
 
-    # 2. Sentiment (20%, -1 to +1, contrarian): AAII Bull-Bear Spread + VIX/VIX3M
+    # 2. Sentiment (20%, -1 to +1, contrarian): AAII + VIX/VIX3M + CNN Fear & Greed
     has_vix3m = out["vix_ratio"].notna()
     has_aaii = out["aaii_spread"].notna()
+    has_cnn = out["cnn_fg"].notna() if params.use_cnn_fg else pd.Series(False, index=out.index)
 
     vix_fear = np.where(has_vix3m, out["vix_ratio"] > params.vix_ratio_fear, out["VIX"] > params.vix_fallback_fear)
     aaii_fear = np.where(has_aaii, out["aaii_spread"] < params.aaii_spread_fear, False)
-    sent_bull = vix_fear | aaii_fear
+    cnn_fear = np.where(has_cnn, out["cnn_fg"] <= params.cnn_fg_fear, False)
+    sent_bull = vix_fear | aaii_fear | cnn_fear
 
     vix_greed = np.where(has_vix3m, out["vix_ratio"] < params.vix_ratio_greed, out["VIX"] < 13.0)
     aaii_greed = np.where(has_aaii, out["aaii_spread"] > params.aaii_spread_greed, True)
-    sent_bear = vix_greed & aaii_greed
+    cnn_greed = np.where(has_cnn, out["cnn_fg"] >= params.cnn_fg_greed, False)
+    greed_votes = vix_greed.astype(int) + aaii_greed.astype(int) + cnn_greed.astype(int)
+    sent_bear = greed_votes >= 2
 
     out["score_sentiment"] = np.where(sent_bull, 1.0, np.where(sent_bear, -1.0, 0.0))
 
-    # 3. Monetary (20%, -1 to +1)
+    # 3. Monetary (20%, -1 to +1): Credit + 10Y Yield + SOFR-IORB funding stress
     hy_tight = out["HY_OAS"] < out["HY_sma200"]
     hy_stress = out["HY_OAS"] > (out["HY_sma200"] * params.hy_stress_mult)
     hy_above = out["HY_OAS"] > out["HY_sma200"]
     rate_friendly = out["DGS10"] <= out["DGS10_sma200"]
 
-    mon_bull = hy_tight & rate_friendly
-    mon_bear = hy_stress | (hy_above & (~rate_friendly))
+    if params.use_sofr_iorb:
+        sofr_sma = out["sofr_iorb_bps"].rolling(params.sofr_iorb_sma_days).mean()
+        funding_stress = sofr_sma.notna() & (sofr_sma > params.sofr_iorb_stress_bps)
+        funding_ok = sofr_sma.isna() | (sofr_sma <= params.sofr_iorb_stress_bps)
+    else:
+        funding_stress = pd.Series(False, index=out.index)
+        funding_ok = pd.Series(True, index=out.index)
+
+    mon_bull = hy_tight & rate_friendly & funding_ok
+    mon_bear = hy_stress | funding_stress | (hy_above & (~rate_friendly))
     out["score_monetary"] = np.where(mon_bear, -1.0, np.where(mon_bull, 1.0, 0.0))
 
     # 4. Combo (20%, -1 to +1)
@@ -542,7 +604,14 @@ def analyze_crash_reentry(df: pd.DataFrame, weight_col: str) -> Dict[str, str]:
 def run_sensitivity_sweep(df_raw: pd.DataFrame, start: str) -> pd.DataFrame:
     base = ModelParams()
     configs = [
-        ("Baseline (AAII < -20)", base),
+        ("New Baseline (CNN<=25, SOFR>5bp)", base),
+        ("Orig Variant C (no CNN/SOFR)", replace(base, use_cnn_fg=False, use_sofr_iorb=False)),
+        ("CNN F&G only (no SOFR)", replace(base, use_sofr_iorb=False)),
+        ("SOFR-IORB only (no CNN)", replace(base, use_cnn_fg=False)),
+        ("CNN F&G Fear <= 20", replace(base, cnn_fg_fear=20.0)),
+        ("CNN F&G Fear <= 30", replace(base, cnn_fg_fear=30.0)),
+        ("SOFR-IORB 5d > +8bp", replace(base, sofr_iorb_stress_bps=8.0)),
+        ("SOFR-IORB 5d > +10bp", replace(base, sofr_iorb_stress_bps=10.0)),
         ("AAII Fear < -15", replace(base, aaii_spread_fear=-15.0)),
         ("AAII Fear < -25", replace(base, aaii_spread_fear=-25.0)),
         ("Breadth 55%/45%", replace(base, breadth_bull=0.55, breadth_bear=0.45)),
@@ -551,8 +620,6 @@ def run_sensitivity_sweep(df_raw: pd.DataFrame, start: str) -> pd.DataFrame:
         ("VIX/VIX3M > 1.10", replace(base, vix_ratio_fear=1.10)),
         ("HY Spike 1.10x", replace(base, cap_hy_mult=1.10, hy_stress_mult=1.10)),
         ("HY Spike 1.20x", replace(base, cap_hy_mult=1.20, hy_stress_mult=1.20)),
-        ("HY Peak 15d SMA", replace(base, hy_peak_sma=15)),
-        ("HY Peak 25d SMA", replace(base, hy_peak_sma=25)),
         ("Confirm @ +1.5 (NDR)", replace(base, confirm_threshold=1.5)),
     ]
     rows = []
@@ -574,7 +641,7 @@ def run_sensitivity_sweep(df_raw: pd.DataFrame, start: str) -> pd.DataFrame:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Fab Five Proxy (AAII) + Bottom-Picking Backtest")
+    parser = argparse.ArgumentParser(description="Fab Five Proxy (AAII + CNN F&G + SOFR-IORB) + Bottom-Picking Backtest")
     parser.add_argument("--start", default="2006-07-01", help="Backtest start date (YYYY-MM-DD)")
     parser.add_argument("--aaii-file", default=None, help="Optional local AAII sentiment.xls")
     parser.add_argument("--no-cache", action="store_true", help="Force fresh download of all data")
@@ -583,21 +650,40 @@ def main() -> None:
     args = parser.parse_args()
 
     use_cache = not args.no_cache
-    print("Fetching market data (yfinance, FRED, AAII)...")
+    print("Fetching market data (yfinance, FRED, AAII, CNN F&G)...")
     prices = fetch_yf_prices(start="2003-01-01", use_cache=use_cache)
     dgs10 = fetch_fred_series("DGS10", FRED_SERIES["DGS10"], use_cache=use_cache)
     hy_oas = fetch_fred_series("HY_OAS", FRED_SERIES["HY_OAS"], use_cache=use_cache)
     aaii, aaii_note = fetch_aaii(args.aaii_file, use_cache=use_cache)
+    cnn_fg = fetch_cnn_fg(use_cache=use_cache)
+    try:
+        sofr = fetch_fred_series("SOFR", FRED_SERIES["SOFR"], use_cache=use_cache)
+        iorb = fetch_fred_series("IORB", FRED_SERIES["IORB"], use_cache=use_cache)
+    except Exception:
+        import json as _json
+        rdata = _json.loads((Path(__file__).resolve().parent.parent / "data" / "rates.json").read_text(encoding="utf-8"))
+        sofr = pd.Series(
+            [p["value"] for p in rdata["series"]["fredSofr"]["points"]],
+            index=pd.to_datetime([p["date"] for p in rdata["series"]["fredSofr"]["points"]]),
+            name="SOFR",
+        )
+        iorb = pd.Series(
+            [p["value"] for p in rdata["series"]["fredIorb"]["points"]],
+            index=pd.to_datetime([p["date"] for p in rdata["series"]["fredIorb"]["points"]]),
+            name="IORB",
+        )
 
-    df_raw = build_dataset(prices, dgs10, hy_oas, aaii)
+    df_raw = build_dataset(prices, dgs10, hy_oas, aaii, cnn_fg=cnn_fg, sofr=sofr, iorb=iorb)
     params = ModelParams()
     sig_full = compute_signals(df_raw, params)
     sig = sig_full.loc[args.start:].dropna(subset=["SPY", "fab5_score"])
 
     print(f"\nBacktest Window: {sig.index.min().date()} to {sig.index.max().date()} ({len(sig)} trading days)")
     print(f"AAII Source:     {aaii_note}")
+    print(f"CNN F&G Start:   {sig['cnn_fg'].first_valid_index().date() if sig['cnn_fg'].notna().any() else 'N/A'}")
+    print(f"SOFR-IORB Start: {sig['sofr_iorb_bps'].first_valid_index().date() if sig['sofr_iorb_bps'].notna().any() else 'N/A'}")
     print(f"VIX3M Start:     {sig['VIX3M'].first_valid_index().date() if sig['VIX3M'].notna().any() else 'N/A'}")
-    print(f"FRED Lag:        +2 trading days | AAII Lag: +1 trading day | Execution: Next-day close ({args.cost_bps:.0f} bps cost)")
+    print(f"FRED Lag:        +2 trading days | AAII/CNN Lag: +1 trading day | Execution: Next-day close ({args.cost_bps:.0f} bps cost)")
 
     variants = [
         ("Baseline: B&H SPY", "w_bh"),

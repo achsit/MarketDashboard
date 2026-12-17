@@ -1311,7 +1311,62 @@
     .fab5-swatch.is-neutral { background: rgba(245,158,11,.28); border: 1px solid #fbbf24; }
     .fab5-swatch.is-bear { background: rgba(239,68,68,.35); border: 1px solid #f87171; }
     .fab5-swatch.is-trigger { background: #38bdf8; border: 1px solid #e0f2fe; transform: rotate(45deg); width: 9px; height: 9px; border-radius: 1px; }
-    .fab5-canvas-box { position: relative; height: 320px; width: 100%; }
+    .fab5-canvas-box { position: relative; height: 290px; width: 100%; padding: 0 11px; box-sizing: border-box; }
+    .fab5-subpanels {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .fab5-subpanel {
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 12px;
+      padding: 8px 10px 6px;
+    }
+    .fab5-subpanel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .fab5-subpanel-title {
+      font-size: .78rem;
+      font-weight: 600;
+      color: #dbe7fb;
+      letter-spacing: .01em;
+    }
+    .fab5-subpanel-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: .72rem;
+      color: var(--muted);
+    }
+    .fab5-subpanel-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .fab5-subpanel-legend strong { color: #e8eefc; font-weight: 600; }
+    .fab5-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+    }
+    .fab5-dash {
+      display: inline-block;
+      width: 12px;
+      height: 0;
+      border-top: 2px dashed #94a3b8;
+    }
+    .fab5-subpanel-box { position: relative; height: 145px; width: 100%; }
+    .fab5-subpanel-box.is-compact { height: 125px; }
+    .fab5-subpanel-box.is-bottom { height: 150px; }
     .fab5-triggers-line {
       margin: 10px 0 0;
       font-size: .82rem;
@@ -1608,9 +1663,9 @@
     </section>
 
     <section id="fab5">
-      <div class="section-head"><div><h2>9. Fab Five Regime &amp; Bottom-Picker</h2><p>Two-layer macro trend proxy (Tape 40%, AAII/VIX Sentiment 20%, Credit/Rates Monetary 20%, Combo 20%) paired with a daily Credit Peak + Breadth Thrust bottom-picking overlay.</p></div></div>
+      <div class="section-head"><div><h2>9. Fab Five Regime &amp; Bottom-Picker</h2><p>Two-layer macro trend proxy (Tape 40%, CNN F&amp;G / AAII / VIX Sentiment 20%, Credit / Rates / SOFR−IORB Monetary 20%, Combo 20%) paired with a daily Credit Peak + Breadth Thrust bottom-picking overlay.</p></div></div>
       <!-- FAB5:START -->
-<p class="rates-asof">US session 2026-12-16. Updated 2026-12-17 17:39 HKT · Sources: Yahoo Finance, FRED DGS10 (2026-12-15), FRED BAMLH0A0HYM2 (HY OAS) (2026-12-15), AAII Survey (sentiment.xls) (2026-12-10).</p><div class="fab5-banner is-bear"><div class="fab5-banner-main"><span class="fab5-kicker">Core Regime (Friday Eval)</span><div class="fab5-regime-row"><span class="fab5-pill is-bear">BEARISH</span><span class="fab5-score">−3 / +5</span><span class="fab5-subscore">Daily snapshot: −3 / +5</span></div><p class="fab5-alloc">Target Exposure: <strong>0% SPY / 100% T-Bills (Defensive)</strong></p></div><div class="fab5-banner-overlay"><span class="fab5-kicker">Bottom-Picker Overlay (Daily)</span><div class="fab5-regime-row"><span class="fab5-pill is-inactive">INACTIVE</span></div><p class="fab5-overlay-meta">Credit Peak (&lt;20d SMA): <strong>NO</strong> · Breadth Thrust: <strong>NO</strong> (2/11 sectors &gt; 20d SMA)</p></div></div><div class="fab5-cards"><article class="fab5-card is-bear"><div class="fab5-card-top"><div><p class="fab5-card-title">Tape</p><span class="fab5-card-wt">40% weight</span></div><span class="fab5-score-badge is-bear">−1 / +2</span></div><p class="fab5-card-primary">SPY $696.15 <span>(−5.1% vs 200d)</span></p><ul class="fab5-card-metrics"><li>50d / 200d SMA: <strong>$744.09</strong> / <strong>$733.47</strong></li><li>Sector Breadth &gt;200d: <strong>3/11 (27%)</strong> (Bull ≥60%, Bear ≤40%)</li><li>RSP/SPY Ratio: <strong>0.3002</strong> (above 200d SMA)</li></ul></article><article class="fab5-card is-neutral"><div class="fab5-card-top"><div><p class="fab5-card-title">Sentiment (Contrarian)</p><span class="fab5-card-wt">20% weight</span></div><span class="fab5-score-badge is-neutral">0 / +1</span></div><p class="fab5-card-primary">AAII +5.7 pp <span>· VIX/VIX3M 0.97</span></p><ul class="fab5-card-metrics"><li>AAII Bull / Bear: <strong>41.5%</strong> / <strong>35.8%</strong> (2026-12-10)</li><li>Panic (+1) trigger: AAII &lt; <strong>−20 pp</strong> or VIX/VIX3M &gt; <strong>1.05</strong></li><li>VIX / VIX3M: <strong>23.77</strong> / <strong>24.51</strong></li></ul></article><article class="fab5-card is-bear"><div class="fab5-card-top"><div><p class="fab5-card-title">Monetary</p><span class="fab5-card-wt">20% weight</span></div><span class="fab5-score-badge is-bear">−1 / +1</span></div><p class="fab5-card-primary">HY OAS 3.91% <span>(+30.9% vs 200d)</span></p><ul class="fab5-card-metrics"><li>Credit 200d / 20d SMA: <strong>2.99%</strong> / <strong>3.66%</strong></li><li>10Y Yield (DGS10): <strong>4.84%</strong> (+0.16 pp vs 200d 4.68%)</li><li>Stress trigger: Spread &gt; <strong>+15%</strong> above 200d SMA</li></ul></article><article class="fab5-card is-bear"><div class="fab5-card-top"><div><p class="fab5-card-title">Combo</p><span class="fab5-card-wt">20% weight</span></div><span class="fab5-score-badge is-bear">−1 / +1</span></div><p class="fab5-card-primary">12M vs T-Bill −0.9%</p><ul class="fab5-card-metrics"><li>SPY vs 10M SMA (210d): <strong>−4.8%</strong></li><li>SPY 12M Return: <strong>+3.4%</strong></li><li>3M T-Bill (^IRX): <strong>4.28%</strong></li></ul></article></div><figure class="rates-chart fab5-chart-wrap"><figcaption>SPY Price with Fab Five Regime Bands &amp; Bottom-Picker Triggers (Trailing 2 Years)</figcaption><div class="fab5-legend"><span><i class="fab5-swatch is-bull"></i>Bullish (≥ +1.5)</span><span><i class="fab5-swatch is-neutral"></i>Neutral (−1.5 to +1.5)</span><span><i class="fab5-swatch is-bear"></i>Bearish (&lt; −1.5)</span><span><i class="fab5-swatch is-trigger"></i>50% Early Re-entry Trigger</span></div><div class="fab5-canvas-box"><canvas id="fab5Chart" aria-label="SPY price with Fab Five regime bands"></canvas></div><p class="fab5-triggers-line"><strong>Recent Bottom-Picker Triggers (2Y):</strong> 2025-04-24 (SPY $537.77, HY 3.73%)</p><p class="rates-note">Core Fab Five scores are evaluated on Friday closes (−5 to +5); the Bottom-Picker overlay monitors daily Credit Peak (&lt;20d SMA) + Breadth Thrust during Bearish regimes. JSON feed: <a href="data/fab5_latest.json">data/fab5_latest.json</a>.</p><script type="application/json" id="fab5-data">{"history":[{"date":"2024-12-20","spy":579.76,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2024-12-27","spy":583.55,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-01-03","spy":580.54,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-01-10","spy":569.31,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-01-17","spy":586.07,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-01-24","spy":596.26,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-01-31","spy":590.22,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-02-07","spy":589.2,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-02-14","spy":597.95,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-02-21","spy":588.38,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-02-28","spy":582.73,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":0,"combo":1},{"date":"2025-03-07","spy":564.82,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":0,"combo":1},{"date":"2025-03-14","spy":551.97,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-03-21","spy":554.78,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-03-28","spy":546.59,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-04-04","spy":497.04,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"CAPITULATION WATCH","allocationPct":0,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":-1},{"date":"2025-04-11","spy":525.23,"score":-1,"dailyScore":-1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-04-17","spy":517.82,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"CAPITULATION WATCH","allocationPct":0,"isTrigger":false,"tape":-2,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-04-24","spy":537.77,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"RE-ENTRY TRIGGERED","allocationPct":50,"isTrigger":true,"tape":-2,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-04-25","spy":541.66,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"RE-ENTRY TRIGGERED","allocationPct":50,"isTrigger":false,"tape":-2,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-05-02","spy":557.51,"score":-1,"dailyScore":-1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-05-09","spy":555.13,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"INACTIVE","allocationPct":0,"isTrigger":false,"tape":-2,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-05-16","spy":584.5,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2025-05-23","spy":569.66,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2025-05-30","spy":579.77,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2025-06-06","spy":589.36,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2025-06-13","spy":587.26,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2025-06-20","spy":586.31,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2025-06-27","spy":606.66,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-07-03","spy":616.96,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-07-11","spy":615.26,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-07-18","spy":619.16,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-07-25","spy":628.56,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-08-01","spy":613.38,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-08-08","spy":628.64,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-08-15","spy":634.81,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-08-22","spy":636.66,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-08-29","spy":636.4,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-09-05","spy":638.56,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-09-12","spy":648.59,"score":5,"dailyScore":5,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":1,"combo":1},{"date":"2025-09-19","spy":656.62,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-09-26","spy":654.76,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-10-03","spy":662.07,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-10-10","spy":646.05,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-10-17","spy":657.3,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-10-24","spy":670.02,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-10-31","spy":674.78,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-11-07","spy":663.81,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-11-14","spy":664.76,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-11-21","spy":652.0,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-11-28","spy":676.1,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-12-05","spy":678.37,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-12-12","spy":674.48,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-12-19","spy":675.32,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-12-26","spy":684.96,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2026-01-02","spy":677.88,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2026-01-09","spy":688.69,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2026-01-16","spy":686.3,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-01-23","spy":683.89,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-01-30","spy":686.61,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-02-06","spy":685.27,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2026-02-13","spy":676.47,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2026-02-20","spy":684.09,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2026-02-27","spy":680.67,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-03-06","spy":667.17,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":0,"combo":1},{"date":"2026-03-13","spy":657.16,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-03-20","spy":645.3,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":1,"monetary":-1,"combo":0},{"date":"2026-03-27","spy":630.89,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":1,"monetary":-1,"combo":0},{"date":"2026-04-02","spy":652.52,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":0},{"date":"2026-04-10","spy":676.04,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-04-17","spy":706.56,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-04-24","spy":710.34,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-05-01","spy":717.02,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-05-08","spy":733.9,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-05-15","spy":735.44,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-05-22","spy":741.88,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-05-29","spy":752.67,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-06-05","spy":733.83,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-06-12","spy":738.01,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-06-18","spy":744.89,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-06-26","spy":727.18,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-07-02","spy":742.94,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-07-10","spy":753.08,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-07-17","spy":741.45,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-07-24","spy":737.1,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-07-31","spy":745.18,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-08-07","spy":771.34,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-08-14","spy":774.42,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-08-21","spy":763.82,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-08-28","spy":767.44,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-09-04","spy":768.28,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-09-11","spy":762.4,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-09-18","spy":761.69,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":1,"monetary":0,"combo":1},{"date":"2026-09-25","spy":771.35,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-10-02","spy":769.64,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-10-09","spy":778.57,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-10-16","spy":763.25,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-10-23","spy":759.97,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-10-30","spy":755.72,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-11-06","spy":735.29,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-11-13","spy":754.37,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":-1,"combo":1},{"date":"2026-11-20","spy":689.81,"score":-1,"dailyScore":-1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":0},{"date":"2026-11-27","spy":728.32,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":0},{"date":"2026-12-04","spy":728.08,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":0},{"date":"2026-12-11","spy":705.29,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"INACTIVE","allocationPct":0,"isTrigger":false,"tape":0,"sentiment":0,"monetary":-1,"combo":-1},{"date":"2026-12-16","spy":696.15,"score":-3,"dailyScore":-3,"regime":"BEARISH","bpState":"INACTIVE","allocationPct":0,"isTrigger":false,"tape":-1,"sentiment":0,"monetary":-1,"combo":-1}],"recentTriggers":[{"date":"2025-04-24","spy":537.77,"score":-2,"hyOas":3.73,"secPct20":81.8,"aaiiSpread":-33.6,"vixRatio":1.0}]}</script></figure>
+<p class="rates-asof">US session 2026-12-16. Updated 2026-12-17 18:03 HKT · Sources: Yahoo Finance, FRED DGS10 (2026-12-15), FRED BAMLH0A0HYM2 (HY OAS) (2026-12-15), AAII Survey (sentiment.xls) (2026-12-10), CNN Fear &amp; Greed (whit3rabbit CSV + CNN API) (2026-12-17), rates.json (NY Fed + FRED) (2026-12-15).</p><div class="fab5-banner is-bear"><div class="fab5-banner-main"><span class="fab5-kicker">Core Regime (Friday Eval)</span><div class="fab5-regime-row"><span class="fab5-pill is-bear">BEARISH</span><span class="fab5-score">−2 / +5</span><span class="fab5-subscore">Daily snapshot: −2 / +5</span></div><p class="fab5-alloc">Target Exposure: <strong>0% SPY / 100% T-Bills (Defensive)</strong></p></div><div class="fab5-banner-overlay"><span class="fab5-kicker">Bottom-Picker Overlay (Daily)</span><div class="fab5-regime-row"><span class="fab5-pill is-watch">CAPITULATION WATCH</span></div><p class="fab5-overlay-meta">Credit Peak (&lt;20d SMA): <strong>NO</strong> · Breadth Thrust: <strong>NO</strong> (2/11 sectors &gt; 20d SMA)</p></div></div><div class="fab5-cards"><article class="fab5-card is-bear"><div class="fab5-card-top"><div><p class="fab5-card-title">Tape</p><span class="fab5-card-wt">40% weight</span></div><span class="fab5-score-badge is-bear">−1 / +2</span></div><p class="fab5-card-primary">SPY $696.15 <span>(−5.1% vs 200d)</span></p><ul class="fab5-card-metrics"><li>50d / 200d SMA: <strong>$744.09</strong> / <strong>$733.47</strong></li><li>Sector Breadth &gt;200d: <strong>3/11 (27%)</strong> (Bull ≥60%, Bear ≤40%)</li><li>RSP/SPY Ratio: <strong>0.3002</strong> (above 200d SMA)</li></ul></article><article class="fab5-card is-bull"><div class="fab5-card-top"><div><p class="fab5-card-title">Sentiment (Contrarian)</p><span class="fab5-card-wt">20% weight</span></div><span class="fab5-score-badge is-bull">+1 / +1</span></div><p class="fab5-card-primary">CNN F&amp;G 22.6 (Extreme Fear) <span>· AAII +5.7 pp</span></p><ul class="fab5-card-metrics"><li>CNN Fear &amp; Greed: <strong>22.6 (Extreme Fear)</strong> (2026-12-17)</li><li>AAII Bull / Bear: <strong>41.5%</strong> / <strong>35.8%</strong> · VIX/VIX3M: <strong>0.97</strong></li><li>Panic (+1): CNN ≤ <strong>25</strong>, AAII &lt; <strong>−20 pp</strong>, or VIX/3M &gt; <strong>1.05</strong> · Greed (−1): 2 of 3</li></ul></article><article class="fab5-card is-bear"><div class="fab5-card-top"><div><p class="fab5-card-title">Monetary</p><span class="fab5-card-wt">20% weight</span></div><span class="fab5-score-badge is-bear">−1 / +1</span></div><p class="fab5-card-primary">HY OAS 3.91% <span>· SOFR−IORB +5.0 bp</span></p><ul class="fab5-card-metrics"><li>Credit 200d / 20d SMA: <strong>2.99%</strong> / <strong>3.66%</strong> (+30.9% vs 200d)</li><li>SOFR − IORB: <strong>+5.0 bp</strong> (5d SMA: <strong>+1.4 bp</strong> · stress &gt; <strong>+5 bp</strong>)</li><li>10Y Yield (DGS10): <strong>4.84%</strong> (+0.16 pp vs 200d 4.68%)</li></ul></article><article class="fab5-card is-bear"><div class="fab5-card-top"><div><p class="fab5-card-title">Combo</p><span class="fab5-card-wt">20% weight</span></div><span class="fab5-score-badge is-bear">−1 / +1</span></div><p class="fab5-card-primary">12M vs T-Bill −0.9%</p><ul class="fab5-card-metrics"><li>SPY vs 10M SMA (210d): <strong>−4.8%</strong></li><li>SPY 12M Return: <strong>+3.4%</strong></li><li>3M T-Bill (^IRX): <strong>4.28%</strong></li></ul></article></div><figure class="rates-chart fab5-chart-wrap"><figcaption>SPY Price with Fab Five Regime Bands, Bottom-Picker Triggers &amp; Indicator Sub-Panels (Trailing 2 Years)</figcaption><div class="fab5-legend"><span><i class="fab5-swatch is-bull"></i>Bullish (≥ +1.5)</span><span><i class="fab5-swatch is-neutral"></i>Neutral (−1.5 to +1.5)</span><span><i class="fab5-swatch is-bear"></i>Bearish (&lt; −1.5)</span><span><i class="fab5-swatch is-trigger"></i>50% Early Re-entry Trigger</span><span><i class="fab5-dash" style="border-color:#94a3b8"></i>SPY 200d SMA</span></div><div class="fab5-canvas-box"><canvas id="fab5Chart" aria-label="SPY price with Fab Five regime bands"></canvas></div><div class="fab5-subpanels"><div class="fab5-subpanel"><div class="fab5-subpanel-head"><span class="fab5-subpanel-title">Composite Score (−5 to +5)</span><div class="fab5-subpanel-legend"><span><i class="fab5-dot" style="background:#38bdf8"></i>Weekly Score</span><span><i class="fab5-dash" style="border-color:#6ee7b7"></i>+1.5 Bull</span><span><i class="fab5-dash" style="border-color:#f87171"></i>−1.5 Bear</span></div></div><div class="fab5-subpanel-box is-compact"><canvas id="fab5SubScore" aria-label="Composite Score (−5 to +5)"></canvas></div></div><div class="fab5-subpanel"><div class="fab5-subpanel-head"><span class="fab5-subpanel-title">Tape — Sector Breadth (% &gt; 200d SMA)</span><div class="fab5-subpanel-legend"><span><i class="fab5-dot" style="background:#34d399"></i>Sectors &gt; 200d</span><span><i class="fab5-dash" style="border-color:#6ee7b7"></i>60% Bull</span><span><i class="fab5-dash" style="border-color:#f87171"></i>40% Bear</span></div></div><div class="fab5-subpanel-box is-compact"><canvas id="fab5SubBreadth" aria-label="Tape — Sector Breadth (% &amp;gt; 200d SMA)"></canvas></div></div><div class="fab5-subpanel"><div class="fab5-subpanel-head"><span class="fab5-subpanel-title">Sentiment — CNN Fear &amp; Greed (L) &amp; AAII Spread (R)</span><div class="fab5-subpanel-legend"><span><i class="fab5-dot" style="background:#38bdf8"></i>CNN F&amp;G (0–100)</span><span><i class="fab5-dot" style="background:#fbbf24"></i>AAII Spread (pp)</span><span>VIX/3M now: <strong>0.97</strong></span></div></div><div class="fab5-subpanel-box"><canvas id="fab5SubSentiment" aria-label="Sentiment — CNN Fear &amp;amp; Greed (L) &amp;amp; AAII Spread (R)"></canvas></div></div><div class="fab5-subpanel"><div class="fab5-subpanel-head"><span class="fab5-subpanel-title">Credit &amp; Rates — HY OAS (L) &amp; 10Y Yield (R)</span><div class="fab5-subpanel-legend"><span><i class="fab5-dot" style="background:#f87171"></i>HY OAS (%)</span><span><i class="fab5-dash" style="border-color:#94a3b8"></i>HY 200d SMA</span><span><i class="fab5-dot" style="background:#a78bfa"></i>10Y Yield (%)</span></div></div><div class="fab5-subpanel-box"><canvas id="fab5SubMonetary" aria-label="Credit &amp;amp; Rates — HY OAS (L) &amp;amp; 10Y Yield (R)"></canvas></div></div><div class="fab5-subpanel"><div class="fab5-subpanel-head"><span class="fab5-subpanel-title">Funding Liquidity — SOFR − IORB Spread (bps)</span><div class="fab5-subpanel-legend"><span><i class="fab5-dot" style="background:#7dd3fc"></i>Daily Spread</span><span><i class="fab5-dot" style="background:#e8eefc"></i>5d SMA</span><span><i class="fab5-dash" style="border-color:#f87171"></i>+5 bp Stress</span></div></div><div class="fab5-subpanel-box is-bottom"><canvas id="fab5SubFunding" aria-label="Funding Liquidity — SOFR − IORB Spread (bps)"></canvas></div></div></div><p class="fab5-triggers-line"><strong>Recent Bottom-Picker Triggers (2Y):</strong> 2025-04-24 (SPY $537.77, HY 3.73%)</p><p class="rates-note">Core Fab Five scores are evaluated on Friday closes (−5 to +5); the Bottom-Picker overlay monitors daily Credit Peak (&lt;20d SMA) + Breadth Thrust during Bearish regimes. JSON feed: <a href="data/fab5_latest.json">data/fab5_latest.json</a>.</p><script type="application/json" id="fab5-data">{"history":[{"date":"2024-12-20","spy":579.76,"spySma200":537.16,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":27.6,"aaiiSpread":9.3,"vixRatio":0.913,"hyOas":2.86,"hySma200":3.09,"dgs10":4.52,"sofrIorbBps":-10.0,"sofrIorbSma5Bps":-6.2},{"date":"2024-12-27","spy":583.55,"spySma200":538.94,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":33.8,"aaiiSpread":3.7,"vixRatio":0.883,"hyOas":2.84,"hySma200":3.08,"dgs10":4.62,"sofrIorbBps":6.0,"sofrIorbSma5Bps":-0.0},{"date":"2025-01-03","spy":580.54,"spySma200":540.5,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":28.9,"aaiiSpread":1.3,"vixRatio":0.889,"hyOas":2.81,"hySma200":3.08,"dgs10":4.6,"sofrIorbBps":-9.0,"sofrIorbSma5Bps":0.6},{"date":"2025-01-10","spy":569.31,"spySma200":541.93,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":0,"combo":1,"secPct200":54.5,"rspSpyAbove200":false,"cnnFg":25.6,"aaiiSpread":-2.7,"vixRatio":0.932,"hyOas":2.81,"hySma200":3.07,"dgs10":4.77,"sofrIorbBps":-10.0,"sofrIorbSma5Bps":-11.2},{"date":"2025-01-17","spy":586.07,"spySma200":543.72,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":36.0,"aaiiSpread":-15.1,"vixRatio":0.878,"hyOas":2.64,"hySma200":3.06,"dgs10":4.61,"sofrIorbBps":-11.0,"sofrIorbSma5Bps":-11.4},{"date":"2025-01-24","spy":596.26,"spySma200":545.57,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":45.8,"aaiiSpread":14.0,"vixRatio":0.846,"hyOas":2.6,"hySma200":3.05,"dgs10":4.63,"sofrIorbBps":-6.0,"sofrIorbSma5Bps":-8.6},{"date":"2025-01-31","spy":590.22,"spySma200":547.87,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":43.8,"aaiiSpread":6.9,"vixRatio":0.891,"hyOas":2.68,"hySma200":3.04,"dgs10":4.58,"sofrIorbBps":-2.0,"sofrIorbSma5Bps":-4.4},{"date":"2025-02-07","spy":589.19,"spySma200":550.5,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":38.4,"aaiiSpread":-9.5,"vixRatio":0.888,"hyOas":2.67,"hySma200":3.02,"dgs10":4.49,"sofrIorbBps":-5.0,"sofrIorbSma5Bps":-5.6},{"date":"2025-02-14","spy":597.95,"spySma200":553.07,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":43.7,"aaiiSpread":-18.9,"vixRatio":0.829,"hyOas":2.62,"hySma200":3.01,"dgs10":4.47,"sofrIorbBps":-7.0,"sofrIorbSma5Bps":-6.6},{"date":"2025-02-21","spy":588.38,"spySma200":555.21,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":37.0,"aaiiSpread":-11.3,"vixRatio":0.935,"hyOas":2.78,"hySma200":3.0,"dgs10":4.42,"sofrIorbBps":-6.0,"sofrIorbSma5Bps":-5.6},{"date":"2025-02-28","spy":582.73,"spySma200":557.16,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":20.7,"aaiiSpread":-41.2,"vixRatio":0.973,"hyOas":2.87,"hySma200":2.99,"dgs10":4.24,"sofrIorbBps":-1.0,"sofrIorbSma5Bps":-5.0},{"date":"2025-03-07","spy":564.82,"spySma200":558.56,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":0,"combo":1,"secPct200":72.7,"rspSpyAbove200":true,"cnnFg":17.6,"aaiiSpread":-37.8,"vixRatio":1.035,"hyOas":2.97,"hySma200":2.99,"dgs10":4.32,"sofrIorbBps":-6.0,"sofrIorbSma5Bps":-6.2},{"date":"2025-03-14","spy":551.97,"spySma200":559.39,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":1,"monetary":-1,"combo":0,"secPct200":54.5,"rspSpyAbove200":true,"cnnFg":22.1,"aaiiSpread":-40.1,"vixRatio":0.982,"hyOas":3.25,"hySma200":2.99,"dgs10":4.31,"sofrIorbBps":-10.0,"sofrIorbSma5Bps":-8.8},{"date":"2025-03-21","spy":554.78,"spySma200":560.46,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":1,"monetary":-1,"combo":0,"secPct200":45.5,"rspSpyAbove200":true,"cnnFg":22.7,"aaiiSpread":-36.5,"vixRatio":0.947,"hyOas":3.21,"hySma200":2.99,"dgs10":4.25,"sofrIorbBps":-10.0,"sofrIorbSma5Bps":-9.8},{"date":"2025-03-28","spy":546.59,"spySma200":561.48,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":1,"monetary":-1,"combo":0,"secPct200":45.5,"rspSpyAbove200":true,"cnnFg":26.4,"aaiiSpread":-24.7,"vixRatio":0.984,"hyOas":3.47,"hySma200":2.99,"dgs10":4.27,"sofrIorbBps":-6.0,"sofrIorbSma5Bps":-6.2},{"date":"2025-04-04","spy":497.04,"spySma200":561.72,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"CAPITULATION WATCH","allocationPct":0,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":-1,"secPct200":0.0,"rspSpyAbove200":true,"cnnFg":5.4,"aaiiSpread":-40.2,"vixRatio":1.234,"hyOas":4.45,"hySma200":3.01,"dgs10":4.01,"sofrIorbBps":-5.0,"sofrIorbSma5Bps":-1.8},{"date":"2025-04-11","spy":525.23,"spySma200":561.28,"score":-1,"dailyScore":-1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":0,"secPct200":18.2,"rspSpyAbove200":false,"cnnFg":8.4,"aaiiSpread":-30.4,"vixRatio":1.108,"hyOas":4.26,"hySma200":3.04,"dgs10":4.48,"sofrIorbBps":-7.0,"sofrIorbSma5Bps":-3.0},{"date":"2025-04-17","spy":517.82,"spySma200":561.12,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"CAPITULATION WATCH","allocationPct":0,"isTrigger":false,"tape":-2,"sentiment":1,"monetary":-1,"combo":0,"secPct200":18.2,"rspSpyAbove200":true,"cnnFg":16.1,"aaiiSpread":-31.4,"vixRatio":1.01,"hyOas":4.02,"hySma200":3.06,"dgs10":4.34,"sofrIorbBps":-8.0,"sofrIorbSma5Bps":-7.0},{"date":"2025-04-24","spy":537.77,"spySma200":560.79,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"RE-ENTRY TRIGGERED","allocationPct":50,"isTrigger":true,"tape":-2,"sentiment":1,"monetary":-1,"combo":0,"secPct200":36.4,"rspSpyAbove200":true,"cnnFg":24.1,"aaiiSpread":-33.6,"vixRatio":1.001,"hyOas":3.73,"hySma200":3.07,"dgs10":4.32,"sofrIorbBps":-11.0,"sofrIorbSma5Bps":-9.8},{"date":"2025-04-25","spy":541.66,"spySma200":560.79,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"RE-ENTRY TRIGGERED","allocationPct":50,"isTrigger":false,"tape":-2,"sentiment":1,"monetary":-1,"combo":0,"secPct200":36.4,"rspSpyAbove200":false,"cnnFg":34.5,"aaiiSpread":-33.6,"vixRatio":0.979,"hyOas":3.67,"hySma200":3.07,"dgs10":4.29,"sofrIorbBps":-7.0,"sofrIorbSma5Bps":-9.6},{"date":"2025-05-02","spy":557.51,"spySma200":560.83,"score":-1,"dailyScore":-1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":0,"secPct200":54.5,"rspSpyAbove200":false,"cnnFg":38.3,"aaiiSpread":-38.3,"vixRatio":0.945,"hyOas":3.6,"hySma200":3.09,"dgs10":4.33,"sofrIorbBps":-4.0,"sofrIorbSma5Bps":-2.4},{"date":"2025-05-09","spy":555.13,"spySma200":561.18,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"INACTIVE","allocationPct":0,"isTrigger":false,"tape":-2,"sentiment":1,"monetary":-1,"combo":0,"secPct200":45.5,"rspSpyAbove200":false,"cnnFg":60.0,"aaiiSpread":-22.1,"vixRatio":0.937,"hyOas":3.53,"hySma200":3.1,"dgs10":4.37,"sofrIorbBps":-12.0,"sofrIorbSma5Bps":-9.6},{"date":"2025-05-16","spy":584.5,"spySma200":562.44,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":70.6,"aaiiSpread":-8.5,"vixRatio":0.859,"hyOas":3.16,"hySma200":3.1,"dgs10":4.43,"sofrIorbBps":-10.0,"sofrIorbSma5Bps":-10.4},{"date":"2025-05-23","spy":569.66,"spySma200":563.88,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1,"secPct200":63.6,"rspSpyAbove200":false,"cnnFg":64.1,"aaiiSpread":1.0,"vixRatio":0.937,"hyOas":3.4,"hySma200":3.09,"dgs10":4.51,"sofrIorbBps":-14.0,"sofrIorbSma5Bps":-13.2},{"date":"2025-05-30","spy":579.77,"spySma200":565.17,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1,"secPct200":63.6,"rspSpyAbove200":false,"cnnFg":61.9,"aaiiSpread":-9.0,"vixRatio":0.869,"hyOas":3.31,"hySma200":3.09,"dgs10":4.41,"sofrIorbBps":-5.0,"sofrIorbSma5Bps":-8.4},{"date":"2025-06-06","spy":589.36,"spySma200":566.4,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1,"secPct200":63.6,"rspSpyAbove200":false,"cnnFg":61.8,"aaiiSpread":-8.8,"vixRatio":0.838,"hyOas":3.09,"hySma200":3.08,"dgs10":4.51,"sofrIorbBps":-11.0,"sofrIorbSma5Bps":-9.4},{"date":"2025-06-13","spy":587.26,"spySma200":567.54,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":59.5,"aaiiSpread":3.1,"vixRatio":0.92,"hyOas":3.18,"hySma200":3.08,"dgs10":4.41,"sofrIorbBps":-12.0,"sofrIorbSma5Bps":-11.8},{"date":"2025-06-20","spy":586.31,"spySma200":568.39,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":54.5,"aaiiSpread":-8.2,"vixRatio":0.917,"hyOas":3.13,"hySma200":3.08,"dgs10":4.38,"sofrIorbBps":-11.0,"sofrIorbSma5Bps":-10.4},{"date":"2025-06-27","spy":606.66,"spySma200":570.05,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":64.8,"aaiiSpread":-5.2,"vixRatio":0.839,"hyOas":3.02,"hySma200":3.07,"dgs10":4.29,"sofrIorbBps":-1.0,"sofrIorbSma5Bps":-5.2},{"date":"2025-07-03","spy":616.96,"spySma200":571.45,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":77.6,"aaiiSpread":11.9,"vixRatio":0.853,"hyOas":2.8,"hySma200":3.06,"dgs10":4.35,"sofrIorbBps":-5.0,"sofrIorbSma5Bps":0.6},{"date":"2025-07-11","spy":615.26,"spySma200":573.03,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":-1,"monetary":0,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":75.3,"aaiiSpread":5.7,"vixRatio":0.847,"hyOas":2.97,"hySma200":3.06,"dgs10":4.43,"sofrIorbBps":-9.0,"sofrIorbSma5Bps":-7.8},{"date":"2025-07-18","spy":619.16,"spySma200":574.5,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":73.9,"aaiiSpread":0.3,"vixRatio":0.838,"hyOas":2.93,"hySma200":3.05,"dgs10":4.44,"sofrIorbBps":-10.0,"sofrIorbSma5Bps":-6.4},{"date":"2025-07-25","spy":628.56,"spySma200":576.17,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":74.7,"aaiiSpread":2.7,"vixRatio":0.815,"hyOas":2.84,"hySma200":3.05,"dgs10":4.4,"sofrIorbBps":-4.0,"sofrIorbSma5Bps":-10.0},{"date":"2025-08-01","spy":613.38,"spySma200":577.72,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":63.6,"rspSpyAbove200":false,"cnnFg":49.8,"aaiiSpread":7.3,"vixRatio":0.96,"hyOas":3.13,"hySma200":3.05,"dgs10":4.23,"sofrIorbBps":-6.0,"sofrIorbSma5Bps":-4.6},{"date":"2025-08-08","spy":628.64,"spySma200":579.07,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":58.4,"aaiiSpread":-8.4,"vixRatio":0.81,"hyOas":2.94,"hySma200":3.05,"dgs10":4.27,"sofrIorbBps":-5.0,"sofrIorbSma5Bps":-5.8},{"date":"2025-08-15","spy":634.81,"spySma200":580.73,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":63.5,"aaiiSpread":-16.3,"vixRatio":0.81,"hyOas":2.88,"hySma200":3.05,"dgs10":4.33,"sofrIorbBps":-4.0,"sofrIorbSma5Bps":-5.4},{"date":"2025-08-22","spy":636.66,"spySma200":582.44,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":55.5,"aaiiSpread":-14.0,"vixRatio":0.801,"hyOas":2.88,"hySma200":3.05,"dgs10":4.26,"sofrIorbBps":-4.0,"sofrIorbSma5Bps":-6.8},{"date":"2025-08-29","spy":636.4,"spySma200":584.04,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":61.5,"aaiiSpread":-4.8,"vixRatio":0.837,"hyOas":2.82,"hySma200":3.05,"dgs10":4.23,"sofrIorbBps":-6.0,"sofrIorbSma5Bps":-4.2},{"date":"2025-09-05","spy":638.56,"spySma200":585.1,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":58.7,"aaiiSpread":-10.7,"vixRatio":0.824,"hyOas":2.83,"hySma200":3.05,"dgs10":4.1,"sofrIorbBps":2.0,"sofrIorbSma5Bps":-1.0},{"date":"2025-09-12","spy":648.6,"spySma200":586.81,"score":5,"dailyScore":5,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":1,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":61.3,"aaiiSpread":-21.5,"vixRatio":0.817,"hyOas":2.79,"hySma200":3.06,"dgs10":4.06,"sofrIorbBps":2.0,"sofrIorbSma5Bps":0.4},{"date":"2025-09-19","spy":656.62,"spySma200":588.49,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":66.2,"aaiiSpread":-0.7,"vixRatio":0.836,"hyOas":2.72,"hySma200":3.06,"dgs10":4.14,"sofrIorbBps":-1.0,"sofrIorbSma5Bps":1.2},{"date":"2025-09-26","spy":654.76,"spySma200":590.06,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":51.3,"aaiiSpread":2.5,"vixRatio":0.831,"hyOas":2.75,"hySma200":3.06,"dgs10":4.2,"sofrIorbBps":1.0,"sofrIorbSma5Bps":-0.4},{"date":"2025-10-03","spy":662.07,"spySma200":591.79,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":52.6,"aaiiSpread":3.8,"vixRatio":0.873,"hyOas":2.8,"hySma200":3.06,"dgs10":4.13,"sofrIorbBps":3.0,"sofrIorbSma5Bps":4.0},{"date":"2025-10-10","spy":646.05,"spySma200":593.75,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":30.1,"aaiiSpread":10.2,"vixRatio":0.95,"hyOas":3.18,"hySma200":3.07,"dgs10":4.05,"sofrIorbBps":0.0,"sofrIorbSma5Bps":-1.2},{"date":"2025-10-17","spy":657.3,"spySma200":595.54,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":-1,"combo":1,"secPct200":100.0,"rspSpyAbove200":false,"cnnFg":22.3,"aaiiSpread":-12.4,"vixRatio":0.941,"hyOas":3.04,"hySma200":3.07,"dgs10":4.02,"sofrIorbBps":3.0,"sofrIorbSma5Bps":7.2},{"date":"2025-10-24","spy":670.02,"spySma200":597.71,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":32.5,"aaiiSpread":-5.8,"vixRatio":0.853,"hyOas":2.88,"hySma200":3.08,"dgs10":4.02,"sofrIorbBps":9.0,"sofrIorbSma5Bps":6.6},{"date":"2025-10-31","spy":674.78,"spySma200":600.28,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":34.5,"aaiiSpread":7.2,"vixRatio":0.851,"hyOas":2.94,"hySma200":3.08,"dgs10":4.11,"sofrIorbBps":32.0,"sofrIorbSma5Bps":17.2},{"date":"2025-11-07","spy":663.81,"spySma200":602.24,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":-1,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":20.4,"aaiiSpread":1.7,"vixRatio":0.9,"hyOas":3.15,"hySma200":3.09,"dgs10":4.11,"sofrIorbBps":3.0,"sofrIorbSma5Bps":7.8},{"date":"2025-11-14","spy":664.76,"spySma200":604.21,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":-1,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":22.1,"aaiiSpread":-17.5,"vixRatio":0.919,"hyOas":3.07,"hySma200":3.1,"dgs10":4.14,"sofrIorbBps":5.0,"sofrIorbSma5Bps":6.6},{"date":"2025-11-21","spy":652.0,"spySma200":605.76,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":0,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":5.7,"aaiiSpread":-11.0,"vixRatio":0.978,"hyOas":3.19,"hySma200":3.11,"dgs10":4.06,"sofrIorbBps":3.0,"sofrIorbSma5Bps":3.8},{"date":"2025-11-28","spy":676.1,"spySma200":607.32,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":-1,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":21.8,"aaiiSpread":-10.7,"vixRatio":0.832,"hyOas":2.95,"hySma200":3.12,"dgs10":4.02,"sofrIorbBps":22.0,"sofrIorbSma5Bps":11.4},{"date":"2025-12-05","spy":678.37,"spySma200":609.23,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":38.1,"aaiiSpread":13.5,"vixRatio":0.8,"hyOas":2.85,"hySma200":3.12,"dgs10":4.14,"sofrIorbBps":3.0,"sofrIorbSma5Bps":8.6},{"date":"2025-12-12","spy":674.48,"spySma200":611.61,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":39.3,"aaiiSpread":14.0,"vixRatio":0.818,"hyOas":2.91,"hySma200":3.13,"dgs10":4.19,"sofrIorbBps":2.0,"sofrIorbSma5Bps":2.2},{"date":"2025-12-19","spy":675.32,"spySma200":614.11,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":44.2,"aaiiSpread":10.9,"vixRatio":0.817,"hyOas":2.9,"hySma200":3.13,"dgs10":4.16,"sofrIorbBps":1.0,"sofrIorbSma5Bps":4.0},{"date":"2025-12-26","spy":684.96,"spySma200":616.73,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":54.9,"aaiiSpread":2.6,"vixRatio":0.765,"hyOas":2.86,"hySma200":3.12,"dgs10":4.14,"sofrIorbBps":11.0,"sofrIorbSma5Bps":3.4},{"date":"2026-01-02","spy":677.88,"spySma200":619.33,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":45.2,"aaiiSpread":15.0,"vixRatio":0.805,"hyOas":2.83,"hySma200":3.11,"dgs10":4.19,"sofrIorbBps":10.0,"sofrIorbSma5Bps":12.2},{"date":"2026-01-09","spy":688.69,"spySma200":622.47,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":54.1,"aaiiSpread":12.5,"vixRatio":0.81,"hyOas":2.74,"hySma200":3.1,"dgs10":4.18,"sofrIorbBps":-1.0,"sofrIorbSma5Bps":0.8},{"date":"2026-01-16","spy":686.3,"spySma200":625.83,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":100.0,"rspSpyAbove200":false,"cnnFg":63.8,"aaiiSpread":21.3,"vixRatio":0.835,"hyOas":2.65,"hySma200":3.09,"dgs10":4.24,"sofrIorbBps":0.0,"sofrIorbSma5Bps":-0.2},{"date":"2026-01-23","spy":683.89,"spySma200":629.04,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":100.0,"rspSpyAbove200":false,"cnnFg":54.9,"aaiiSpread":10.4,"vixRatio":0.84,"hyOas":2.68,"hySma200":3.06,"dgs10":4.24,"sofrIorbBps":0.0,"sofrIorbSma5Bps":-0.8},{"date":"2026-01-30","spy":686.61,"spySma200":633.26,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":100.0,"rspSpyAbove200":false,"cnnFg":58.6,"aaiiSpread":13.6,"vixRatio":0.869,"hyOas":2.8,"hySma200":3.02,"dgs10":4.26,"sofrIorbBps":3.0,"sofrIorbSma5Bps":0.8},{"date":"2026-02-06","spy":685.27,"spySma200":637.38,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":100.0,"rspSpyAbove200":true,"cnnFg":45.4,"aaiiSpread":10.7,"vixRatio":1.0,"hyOas":2.87,"hySma200":2.99,"dgs10":4.22,"sofrIorbBps":-1.0,"sofrIorbSma5Bps":1.4},{"date":"2026-02-13","spy":676.47,"spySma200":640.99,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":90.9,"rspSpyAbove200":true,"cnnFg":33.8,"aaiiSpread":0.4,"vixRatio":0.929,"hyOas":2.95,"hySma200":2.97,"dgs10":4.04,"sofrIorbBps":1.0,"sofrIorbSma5Bps":-0.2},{"date":"2026-02-20","spy":684.09,"spySma200":643.56,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1,"secPct200":90.9,"rspSpyAbove200":true,"cnnFg":42.3,"aaiiSpread":-2.4,"vixRatio":0.905,"hyOas":2.86,"hySma200":2.95,"dgs10":4.08,"sofrIorbBps":1.0,"sofrIorbSma5Bps":3.6},{"date":"2026-02-27","spy":680.67,"spySma200":646.69,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":90.9,"rspSpyAbove200":true,"cnnFg":41.2,"aaiiSpread":-6.6,"vixRatio":0.921,"hyOas":3.1,"hySma200":2.94,"dgs10":3.97,"sofrIorbBps":3.0,"sofrIorbSma5Bps":2.0},{"date":"2026-03-06","spy":667.17,"spySma200":649.06,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":true,"cnnFg":25.3,"aaiiSpread":-2.5,"vixRatio":1.07,"hyOas":3.13,"hySma200":2.93,"dgs10":4.15,"sofrIorbBps":0.0,"sofrIorbSma5Bps":2.8},{"date":"2026-03-13","spy":657.16,"spySma200":651.32,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":-1,"combo":1,"secPct200":72.7,"rspSpyAbove200":true,"cnnFg":16.7,"aaiiSpread":-14.4,"vixRatio":0.997,"hyOas":3.28,"hySma200":2.93,"dgs10":4.28,"sofrIorbBps":0.0,"sofrIorbSma5Bps":-0.4},{"date":"2026-03-20","spy":645.3,"spySma200":653.21,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":1,"monetary":-1,"combo":0,"secPct200":54.5,"rspSpyAbove200":true,"cnnFg":8.4,"aaiiSpread":-21.6,"vixRatio":0.976,"hyOas":3.24,"hySma200":2.93,"dgs10":4.39,"sofrIorbBps":-3.0,"sofrIorbSma5Bps":-0.8},{"date":"2026-03-27","spy":630.89,"spySma200":654.64,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":1,"monetary":-1,"combo":0,"secPct200":45.5,"rspSpyAbove200":true,"cnnFg":8.2,"aaiiSpread":-17.7,"vixRatio":1.061,"hyOas":3.42,"hySma200":2.93,"dgs10":4.44,"sofrIorbBps":-2.0,"sofrIorbSma5Bps":-1.6},{"date":"2026-04-02","spy":652.52,"spySma200":655.72,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":1,"monetary":-1,"combo":0,"secPct200":63.6,"rspSpyAbove200":true,"cnnFg":18.3,"aaiiSpread":-17.9,"vixRatio":0.966,"hyOas":3.17,"hySma200":2.94,"dgs10":4.31,"sofrIorbBps":1.0,"sofrIorbSma5Bps":0.0},{"date":"2026-04-10","spy":676.04,"spySma200":657.64,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1,"secPct200":81.8,"rspSpyAbove200":true,"cnnFg":38.1,"aaiiSpread":-7.2,"vixRatio":0.88,"hyOas":2.94,"hySma200":2.93,"dgs10":4.31,"sofrIorbBps":-4.0,"sofrIorbSma5Bps":-4.2},{"date":"2026-04-17","spy":706.56,"spySma200":659.87,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":100.0,"rspSpyAbove200":false,"cnnFg":68.6,"aaiiSpread":-11.1,"vixRatio":0.852,"hyOas":2.83,"hySma200":2.93,"dgs10":4.26,"sofrIorbBps":0.0,"sofrIorbSma5Bps":1.6},{"date":"2026-04-24","spy":710.34,"spySma200":662.17,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":65.4,"aaiiSpread":11.6,"vixRatio":0.878,"hyOas":2.86,"hySma200":2.93,"dgs10":4.31,"sofrIorbBps":1.0,"sofrIorbSma5Bps":-0.8},{"date":"2026-05-01","spy":717.02,"spySma200":664.57,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":71.2,"aaiiSpread":-1.6,"vixRatio":0.834,"hyOas":2.77,"hySma200":2.92,"dgs10":4.39,"sofrIorbBps":-1.0,"sofrIorbSma5Bps":-0.4},{"date":"2026-05-08","spy":733.9,"spySma200":667.18,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":67.3,"aaiiSpread":5.4,"vixRatio":0.839,"hyOas":2.81,"hySma200":2.92,"dgs10":4.38,"sofrIorbBps":-5.0,"sofrIorbSma5Bps":-3.8},{"date":"2026-05-15","spy":735.44,"spySma200":669.94,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":63.6,"rspSpyAbove200":false,"cnnFg":63.2,"aaiiSpread":2.7,"vixRatio":0.863,"hyOas":2.8,"hySma200":2.92,"dgs10":4.59,"sofrIorbBps":-10.0,"sofrIorbSma5Bps":-7.0},{"date":"2026-05-22","spy":741.88,"spySma200":672.84,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":58.2,"aaiiSpread":-11.9,"vixRatio":0.834,"hyOas":2.74,"hySma200":2.92,"dgs10":4.56,"sofrIorbBps":-10.0,"sofrIorbSma5Bps":-13.0},{"date":"2026-05-29","spy":752.67,"spySma200":675.26,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":60.5,"aaiiSpread":-6.3,"vixRatio":0.821,"hyOas":2.72,"hySma200":2.91,"dgs10":4.45,"sofrIorbBps":-2.0,"sofrIorbSma5Bps":-3.8},{"date":"2026-06-05","spy":733.83,"spySma200":678.13,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":41.9,"aaiiSpread":-0.7,"vixRatio":0.986,"hyOas":2.76,"hySma200":2.91,"dgs10":4.55,"sofrIorbBps":-2.0,"sofrIorbSma5Bps":-2.2},{"date":"2026-06-12","spy":738.01,"spySma200":680.62,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":true,"cnnFg":33.5,"aaiiSpread":-17.3,"vixRatio":0.862,"hyOas":2.71,"hySma200":2.9,"dgs10":4.48,"sofrIorbBps":0.0,"sofrIorbSma5Bps":-3.6},{"date":"2026-06-18","spy":744.89,"spySma200":682.79,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":false,"cnnFg":37.3,"aaiiSpread":-2.8,"vixRatio":0.838,"hyOas":2.66,"hySma200":2.9,"dgs10":4.46,"sofrIorbBps":-3.0,"sofrIorbSma5Bps":-0.6},{"date":"2026-06-26","spy":727.18,"spySma200":685.14,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":true,"cnnFg":24.7,"aaiiSpread":8.8,"vixRatio":0.915,"hyOas":2.83,"hySma200":2.9,"dgs10":4.38,"sofrIorbBps":-3.0,"sofrIorbSma5Bps":-2.8},{"date":"2026-07-02","spy":742.94,"spySma200":687.03,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":90.9,"rspSpyAbove200":true,"cnnFg":32.5,"aaiiSpread":-10.9,"vixRatio":0.848,"hyOas":2.75,"hySma200":2.9,"dgs10":4.49,"sofrIorbBps":-1.0,"sofrIorbSma5Bps":-0.6},{"date":"2026-07-10","spy":753.08,"spySma200":689.38,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":90.9,"rspSpyAbove200":false,"cnnFg":46.8,"aaiiSpread":-0.9,"vixRatio":0.809,"hyOas":2.69,"hySma200":2.9,"dgs10":4.56,"sofrIorbBps":-10.0,"sofrIorbSma5Bps":-6.8},{"date":"2026-07-17","spy":741.45,"spySma200":691.72,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":true,"cnnFg":37.0,"aaiiSpread":12.0,"vixRatio":0.914,"hyOas":2.73,"hySma200":2.9,"dgs10":4.55,"sofrIorbBps":-6.0,"sofrIorbSma5Bps":-3.4},{"date":"2026-07-24","spy":737.1,"spySma200":693.71,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":true,"cnnFg":40.8,"aaiiSpread":-12.8,"vixRatio":0.906,"hyOas":2.79,"hySma200":2.89,"dgs10":4.69,"sofrIorbBps":-1.0,"sofrIorbSma5Bps":-3.4},{"date":"2026-07-31","spy":745.18,"spySma200":695.68,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":72.7,"rspSpyAbove200":true,"cnnFg":39.6,"aaiiSpread":-11.1,"vixRatio":0.841,"hyOas":2.85,"hySma200":2.89,"dgs10":4.75,"sofrIorbBps":1.0,"sofrIorbSma5Bps":0.0},{"date":"2026-08-07","spy":771.34,"spySma200":698.4,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":true,"cnnFg":65.1,"aaiiSpread":-0.9,"vixRatio":0.796,"hyOas":2.7,"hySma200":2.88,"dgs10":4.65,"sofrIorbBps":-3.0,"sofrIorbSma5Bps":-0.6},{"date":"2026-08-14","spy":774.42,"spySma200":701.01,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":true,"cnnFg":64.3,"aaiiSpread":-3.2,"vixRatio":0.772,"hyOas":2.67,"hySma200":2.88,"dgs10":4.68,"sofrIorbBps":-3.0,"sofrIorbSma5Bps":-2.4},{"date":"2026-08-21","spy":763.82,"spySma200":703.24,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":true,"cnnFg":54.7,"aaiiSpread":-4.4,"vixRatio":0.818,"hyOas":2.7,"hySma200":2.87,"dgs10":4.74,"sofrIorbBps":0.0,"sofrIorbSma5Bps":-0.8},{"date":"2026-08-28","spy":767.44,"spySma200":705.67,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":81.8,"rspSpyAbove200":true,"cnnFg":53.7,"aaiiSpread":-11.5,"vixRatio":0.826,"hyOas":2.6,"hySma200":2.86,"dgs10":4.73,"sofrIorbBps":0.0,"sofrIorbSma5Bps":-0.2},{"date":"2026-09-04","spy":768.28,"spySma200":708.11,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":45.2,"aaiiSpread":2.2,"vixRatio":0.825,"hyOas":2.68,"hySma200":2.85,"dgs10":4.78,"sofrIorbBps":0.0,"sofrIorbSma5Bps":1.0},{"date":"2026-09-11","spy":762.4,"spySma200":710.29,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1,"secPct200":72.7,"rspSpyAbove200":false,"cnnFg":33.1,"aaiiSpread":-1.4,"vixRatio":0.852,"hyOas":2.65,"hySma200":2.84,"dgs10":4.96,"sofrIorbBps":-3.0,"sofrIorbSma5Bps":-1.6},{"date":"2026-09-18","spy":761.69,"spySma200":712.48,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":1,"monetary":0,"combo":1,"secPct200":36.4,"rspSpyAbove200":false,"cnnFg":28.5,"aaiiSpread":-24.5,"vixRatio":0.812,"hyOas":2.68,"hySma200":2.84,"dgs10":5.01,"sofrIorbBps":-5.0,"sofrIorbSma5Bps":-3.4},{"date":"2026-09-25","spy":771.35,"spySma200":714.84,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":0,"monetary":-1,"combo":1,"secPct200":36.4,"rspSpyAbove200":false,"cnnFg":36.9,"aaiiSpread":-15.4,"vixRatio":0.829,"hyOas":2.93,"hySma200":2.83,"dgs10":5.17,"sofrIorbBps":0.0,"sofrIorbSma5Bps":-2.6},{"date":"2026-10-02","spy":769.64,"spySma200":717.04,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":0,"monetary":-1,"combo":1,"secPct200":36.4,"rspSpyAbove200":false,"cnnFg":38.2,"aaiiSpread":-11.8,"vixRatio":0.85,"hyOas":3.1,"hySma200":2.84,"dgs10":5.28,"sofrIorbBps":-2.0,"sofrIorbSma5Bps":-1.4},{"date":"2026-10-09","spy":778.57,"spySma200":719.66,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":0,"monetary":-1,"combo":1,"secPct200":45.5,"rspSpyAbove200":false,"cnnFg":43.5,"aaiiSpread":1.3,"vixRatio":0.835,"hyOas":3.11,"hySma200":2.84,"dgs10":5.24,"sofrIorbBps":-3.0,"sofrIorbSma5Bps":-1.8},{"date":"2026-10-16","spy":763.25,"spySma200":721.88,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":1,"monetary":-1,"combo":1,"secPct200":54.5,"rspSpyAbove200":false,"cnnFg":18.2,"aaiiSpread":-2.9,"vixRatio":0.975,"hyOas":3.31,"hySma200":2.85,"dgs10":5.09,"sofrIorbBps":-2.0,"sofrIorbSma5Bps":-1.8},{"date":"2026-10-23","spy":759.97,"spySma200":724.0,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":-1,"combo":1,"secPct200":54.5,"rspSpyAbove200":true,"cnnFg":16.7,"aaiiSpread":-8.9,"vixRatio":0.95,"hyOas":3.38,"hySma200":2.86,"dgs10":5.0,"sofrIorbBps":2.0,"sofrIorbSma5Bps":-1.0},{"date":"2026-10-30","spy":755.72,"spySma200":725.98,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1,"secPct200":72.7,"rspSpyAbove200":true,"cnnFg":26.3,"aaiiSpread":-3.6,"vixRatio":0.935,"hyOas":3.44,"hySma200":2.88,"dgs10":4.94,"sofrIorbBps":5.0,"sofrIorbSma5Bps":4.2},{"date":"2026-11-06","spy":735.29,"spySma200":727.65,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":-1,"combo":1,"secPct200":63.6,"rspSpyAbove200":true,"cnnFg":24.4,"aaiiSpread":-14.3,"vixRatio":1.042,"hyOas":3.42,"hySma200":2.89,"dgs10":4.86,"sofrIorbBps":-1.0,"sofrIorbSma5Bps":3.4},{"date":"2026-11-13","spy":754.37,"spySma200":729.32,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":-1,"combo":1,"secPct200":72.7,"rspSpyAbove200":true,"cnnFg":37.4,"aaiiSpread":-20.7,"vixRatio":0.936,"hyOas":3.23,"hySma200":2.91,"dgs10":5.15,"sofrIorbBps":0.0,"sofrIorbSma5Bps":-0.8},{"date":"2026-11-20","spy":689.81,"spySma200":730.29,"score":-1,"dailyScore":-1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":0,"secPct200":36.4,"rspSpyAbove200":true,"cnnFg":18.6,"aaiiSpread":-8.9,"vixRatio":1.16,"hyOas":3.76,"hySma200":2.92,"dgs10":4.92,"sofrIorbBps":2.0,"sofrIorbSma5Bps":1.6},{"date":"2026-11-27","spy":728.32,"spySma200":730.98,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":0,"secPct200":63.6,"rspSpyAbove200":true,"cnnFg":29.5,"aaiiSpread":-8.3,"vixRatio":1.0,"hyOas":3.68,"hySma200":2.94,"dgs10":4.94,"sofrIorbBps":8.0,"sofrIorbSma5Bps":4.2},{"date":"2026-12-04","spy":728.08,"spySma200":732.42,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":0,"secPct200":72.7,"rspSpyAbove200":true,"cnnFg":33.7,"aaiiSpread":8.1,"vixRatio":0.961,"hyOas":3.55,"hySma200":2.96,"dgs10":5.01,"sofrIorbBps":1.0,"sofrIorbSma5Bps":7.6},{"date":"2026-12-11","spy":705.29,"spySma200":733.24,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"INACTIVE","allocationPct":0,"isTrigger":false,"tape":0,"sentiment":0,"monetary":-1,"combo":-1,"secPct200":45.5,"rspSpyAbove200":true,"cnnFg":27.8,"aaiiSpread":5.7,"vixRatio":0.96,"hyOas":3.8,"hySma200":2.98,"dgs10":4.88,"sofrIorbBps":-2.0,"sofrIorbSma5Bps":0.2},{"date":"2026-12-16","spy":696.15,"spySma200":733.47,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"CAPITULATION WATCH","allocationPct":0,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":-1,"secPct200":27.3,"rspSpyAbove200":true,"cnnFg":22.6,"aaiiSpread":5.7,"vixRatio":0.97,"hyOas":3.91,"hySma200":2.99,"dgs10":4.84,"sofrIorbBps":5.0,"sofrIorbSma5Bps":1.4}],"recentTriggers":[{"date":"2025-04-24","spy":537.77,"score":-2,"hyOas":3.73,"secPct20":81.8,"aaiiSpread":-33.6,"vixRatio":1.0}]}</script></figure>
       <!-- FAB5:END -->
     </section>
   </main>
@@ -2205,8 +2260,27 @@
       if (!history.length) return;
 
       const labels = history.map((d) => d.date);
-      const spySeries = history.map((d) => d.spy);
-      const triggerSeries = history.map((d) => (d.isTrigger ? d.spy : null));
+      const charts = [];
+      let hoveredIdx = null;
+
+      const syncCrosshairPlugin = {
+        id: 'fab5SyncCrosshair',
+        afterDraw(chart) {
+          if (hoveredIdx === null || !chart.chartArea || !chart.scales.x) return;
+          const x = chart.scales.x.getPixelForValue(hoveredIdx);
+          if (!Number.isFinite(x)) return;
+          const { ctx, chartArea: { top, bottom } } = chart;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(x, top);
+          ctx.lineTo(x, bottom);
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.32)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 3]);
+          ctx.stroke();
+          ctx.restore();
+        }
+      };
 
       const regimeBandPlugin = {
         id: 'fab5RegimeBands',
@@ -2216,9 +2290,9 @@
           const { top, bottom, left, right } = chartArea;
           const xScale = scales.x;
           const colors = {
-            BULLISH: 'rgba(16, 185, 129, 0.11)',
-            NEUTRAL: 'rgba(245, 158, 11, 0.09)',
-            BEARISH: 'rgba(239, 68, 68, 0.14)',
+            BULLISH: 'rgba(16, 185, 129, 0.10)',
+            NEUTRAL: 'rgba(245, 158, 11, 0.08)',
+            BEARISH: 'rgba(239, 68, 68, 0.13)',
           };
           ctx.save();
           for (let i = 0; i < history.length; i += 1) {
@@ -2234,15 +2308,104 @@
         }
       };
 
-      new Chart(canvas.getContext('2d'), {
+      function makeRefLinesPlugin(lines) {
+        return {
+          id: 'fab5RefLines',
+          afterDatasetsDraw(chart) {
+            const { ctx, chartArea, scales } = chart;
+            if (!chartArea || !lines || !lines.length) return;
+            const { left, right, top, bottom } = chartArea;
+            ctx.save();
+            lines.forEach((ln) => {
+              const scale = scales[ln.axis || 'y'];
+              if (!scale) return;
+              const y = scale.getPixelForValue(ln.value);
+              if (!Number.isFinite(y) || y < top - 1 || y > bottom + 1) return;
+              ctx.beginPath();
+              ctx.moveTo(left, y);
+              ctx.lineTo(right, y);
+              ctx.strokeStyle = ln.color || 'rgba(148, 163, 184, 0.45)';
+              ctx.lineWidth = ln.width || 1;
+              ctx.setLineDash(ln.dash || [4, 4]);
+              ctx.stroke();
+              if (ln.label) {
+                ctx.setLineDash([]);
+                ctx.font = '10px Inter, ui-sans-serif, system-ui, sans-serif';
+                ctx.fillStyle = ln.labelColor || ln.color || '#9cafc9';
+                ctx.textAlign = 'right';
+                ctx.fillText(ln.label, right - 4, y - 3);
+              }
+            });
+            ctx.restore();
+          }
+        };
+      }
+
+      const tooltipStyle = {
+        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+        titleColor: '#e8eefc',
+        bodyColor: '#cbd5e1',
+        borderColor: 'rgba(125, 211, 252, 0.35)',
+        borderWidth: 1,
+      };
+
+      const fixedLeftFit = (scale) => { scale.width = 54; };
+      const fixedRightFit = (scale) => { scale.width = 48; };
+      const dummyRightScale = {
+        position: 'right',
+        display: true,
+        grid: { display: false },
+        border: { display: false },
+        ticks: { display: false },
+        afterFit: fixedRightFit,
+      };
+
+      function makeXScale(showTicks) {
+        return {
+          ticks: {
+            display: showTicks,
+            color: '#9cafc9',
+            maxTicksLimit: 10,
+            font: { size: 11 },
+          },
+          grid: { color: 'rgba(255,255,255,.05)' },
+        };
+      }
+
+      function setHoverIndex(nextIdx) {
+        if (hoveredIdx === nextIdx) return;
+        hoveredIdx = nextIdx;
+        charts.forEach((ch) => ch.draw());
+      }
+
+      function attachChart(el, config) {
+        if (!el) return null;
+        config.options = config.options || {};
+        config.options.onHover = (evt, activeEls) => {
+          if (activeEls && activeEls.length) {
+            setHoverIndex(activeEls[0].index);
+          } else {
+            setHoverIndex(null);
+          }
+        };
+        const ch = new Chart(el.getContext('2d'), config);
+        el.addEventListener('mouseleave', () => setHoverIndex(null));
+        charts.push(ch);
+        return ch;
+      }
+
+      const sign = (v) => (v == null ? '—' : (v > 0 ? `+${v}` : `${v}`));
+
+      // 0. Main SPY Chart + 200d SMA + Bottom-Picker Triggers
+      attachChart(canvas, {
         type: 'line',
-        plugins: [regimeBandPlugin],
+        plugins: [regimeBandPlugin, syncCrosshairPlugin],
         data: {
           labels,
           datasets: [
             {
               label: 'SPY',
-              data: spySeries,
+              data: history.map((d) => d.spy),
               borderColor: '#e8eefc',
               backgroundColor: 'rgba(232, 238, 252, 0.08)',
               borderWidth: 2,
@@ -2252,8 +2415,19 @@
               fill: false,
             },
             {
+              label: 'SPY 200d SMA',
+              data: history.map((d) => d.spySma200 ?? null),
+              borderColor: 'rgba(148, 163, 184, 0.72)',
+              borderWidth: 1.4,
+              borderDash: [5, 4],
+              pointRadius: 0,
+              pointHoverRadius: 3,
+              tension: 0.15,
+              fill: false,
+            },
+            {
               label: 'Bottom-Picker Trigger (50% SPY)',
-              data: triggerSeries,
+              data: history.map((d) => (d.isTrigger ? d.spy : null)),
               borderColor: '#e0f2fe',
               backgroundColor: '#38bdf8',
               pointStyle: 'rectRot',
@@ -2261,8 +2435,8 @@
               pointHoverRadius: 9,
               borderWidth: 2,
               showLine: false,
-            }
-          ]
+            },
+          ],
         },
         options: {
           responsive: true,
@@ -2271,41 +2445,369 @@
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: 'rgba(15, 23, 42, 0.95)',
-              titleColor: '#e8eefc',
-              bodyColor: '#cbd5e1',
-              borderColor: 'rgba(125, 211, 252, 0.35)',
-              borderWidth: 1,
+              ...tooltipStyle,
               callbacks: {
                 afterBody(items) {
                   if (!items.length) return '';
                   const pt = history[items[0].dataIndex];
                   if (!pt) return '';
-                  const sign = (v) => (v > 0 ? `+${v}` : `${v}`);
                   return [
                     `Regime: ${pt.regime} (Score ${sign(pt.score)} / +5)`,
                     `Components: Tape ${sign(pt.tape)} · Sent ${sign(pt.sentiment)} · Mon ${sign(pt.monetary)} · Combo ${sign(pt.combo)}`,
                     `Overlay: ${pt.bpState} · Target: ${pt.allocationPct}% SPY`,
                   ];
-                }
-              }
-            }
+                },
+              },
+            },
           },
           scales: {
-            x: {
-              ticks: { color: '#9cafc9', maxTicksLimit: 10, font: { size: 11 } },
-              grid: { color: 'rgba(255,255,255,.05)' }
-            },
+            x: makeXScale(false),
             y: {
-              ticks: {
-                color: '#9cafc9',
-                font: { size: 11 },
-                callback: (v) => `$${v}`
+              afterFit: fixedLeftFit,
+              ticks: { color: '#9cafc9', font: { size: 11 }, callback: (v) => `$${v}` },
+              grid: { color: 'rgba(255,255,255,.06)' },
+            },
+            y1: dummyRightScale,
+          },
+        },
+      });
+
+      // 1. Sub-panel: Composite Score (-5 to +5)
+      attachChart(document.getElementById('fab5SubScore'), {
+        type: 'line',
+        plugins: [
+          regimeBandPlugin,
+          makeRefLinesPlugin([
+            { value: 1.5, color: 'rgba(110, 231, 183, 0.55)', label: '+1.5' },
+            { value: 0, color: 'rgba(255, 255, 255, 0.16)', dash: [2, 3] },
+            { value: -1.5, color: 'rgba(248, 113, 113, 0.55)', label: '−1.5' },
+          ]),
+          syncCrosshairPlugin,
+        ],
+        data: {
+          labels,
+          datasets: [{
+            label: 'Fab Five Score',
+            data: history.map((d) => d.score),
+            borderColor: '#38bdf8',
+            backgroundColor: 'rgba(56, 189, 248, 0.12)',
+            borderWidth: 2,
+            stepped: 'before',
+            pointRadius: 0,
+            pointHoverRadius: 3,
+            fill: false,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              ...tooltipStyle,
+              callbacks: {
+                label(item) {
+                  const pt = history[item.dataIndex];
+                  return `Score: ${sign(pt.score)} / +5 (Daily: ${sign(pt.dailyScore)})`;
+                },
               },
-              grid: { color: 'rgba(255,255,255,.06)' }
-            }
-          }
-        }
+            },
+          },
+          scales: {
+            x: makeXScale(false),
+            y: {
+              min: -5.5,
+              max: 5.5,
+              afterFit: fixedLeftFit,
+              ticks: { color: '#9cafc9', font: { size: 10 }, stepSize: 2.5, callback: (v) => (v === 0 ? '0' : (v > 0 ? `+${v}` : `${v}`)) },
+              grid: { color: 'rgba(255,255,255,.05)' },
+            },
+            y1: dummyRightScale,
+          },
+        },
+      });
+
+      // 2. Sub-panel: Tape — Sector Breadth (% > 200d SMA)
+      attachChart(document.getElementById('fab5SubBreadth'), {
+        type: 'line',
+        plugins: [
+          regimeBandPlugin,
+          makeRefLinesPlugin([
+            { value: 60, color: 'rgba(110, 231, 183, 0.55)', label: '60%' },
+            { value: 40, color: 'rgba(248, 113, 113, 0.55)', label: '40%' },
+          ]),
+          syncCrosshairPlugin,
+        ],
+        data: {
+          labels,
+          datasets: [{
+            label: 'Sectors > 200d SMA',
+            data: history.map((d) => d.secPct200 ?? null),
+            borderColor: '#34d399',
+            backgroundColor: 'rgba(52, 211, 153, 0.12)',
+            borderWidth: 1.8,
+            pointRadius: 0,
+            pointHoverRadius: 3,
+            tension: 0.15,
+            fill: true,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              ...tooltipStyle,
+              callbacks: {
+                label(item) {
+                  const pt = history[item.dataIndex];
+                  const rsp = pt.rspSpyAbove200 == null ? '' : ` · RSP/SPY ${pt.rspSpyAbove200 ? '>' : '<'} 200d`;
+                  return `Sectors > 200d: ${pt.secPct200 != null ? `${pt.secPct200.toFixed(0)}%` : '—'}${rsp}`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: makeXScale(false),
+            y: {
+              min: 0,
+              max: 100,
+              afterFit: fixedLeftFit,
+              ticks: { color: '#9cafc9', font: { size: 10 }, stepSize: 25, callback: (v) => `${v}%` },
+              grid: { color: 'rgba(255,255,255,.05)' },
+            },
+            y1: dummyRightScale,
+          },
+        },
+      });
+
+      // 3. Sub-panel: Sentiment — CNN Fear & Greed (L) + AAII Spread (R)
+      attachChart(document.getElementById('fab5SubSentiment'), {
+        type: 'line',
+        plugins: [
+          regimeBandPlugin,
+          makeRefLinesPlugin([
+            { value: 75, axis: 'y', color: 'rgba(248, 113, 113, 0.50)', label: '75 Greed' },
+            { value: 25, axis: 'y', color: 'rgba(110, 231, 183, 0.55)', label: '25 Fear' },
+          ]),
+          syncCrosshairPlugin,
+        ],
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'CNN Fear & Greed',
+              data: history.map((d) => d.cnnFg ?? null),
+              yAxisID: 'y',
+              borderColor: '#38bdf8',
+              borderWidth: 2,
+              pointRadius: 0,
+              pointHoverRadius: 3,
+              tension: 0.15,
+              fill: false,
+            },
+            {
+              label: 'AAII Spread (pp)',
+              data: history.map((d) => d.aaiiSpread ?? null),
+              yAxisID: 'y1',
+              borderColor: '#fbbf24',
+              borderWidth: 1.5,
+              pointRadius: 0,
+              pointHoverRadius: 3,
+              tension: 0.15,
+              fill: false,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              ...tooltipStyle,
+              callbacks: {
+                afterBody(items) {
+                  if (!items.length) return '';
+                  const pt = history[items[0].dataIndex];
+                  if (!pt) return '';
+                  return `VIX/VIX3M: ${pt.vixRatio != null ? pt.vixRatio.toFixed(2) : '—'} · Pillar Score: ${sign(pt.sentiment)}`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: makeXScale(false),
+            y: {
+              position: 'left',
+              min: 0,
+              max: 100,
+              afterFit: fixedLeftFit,
+              ticks: { color: '#7dd3fc', font: { size: 10 }, stepSize: 25 },
+              grid: { color: 'rgba(255,255,255,.05)' },
+            },
+            y1: {
+              position: 'right',
+              afterFit: fixedRightFit,
+              ticks: { color: '#fbbf24', font: { size: 10 }, maxTicksLimit: 5, callback: (v) => `${v > 0 ? '+' : ''}${v}` },
+              grid: { display: false },
+            },
+          },
+        },
+      });
+
+      // 4. Sub-panel: Credit & Rates — HY OAS (L) + 10Y Yield (R)
+      attachChart(document.getElementById('fab5SubMonetary'), {
+        type: 'line',
+        plugins: [regimeBandPlugin, syncCrosshairPlugin],
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'HY OAS (%)',
+              data: history.map((d) => d.hyOas ?? null),
+              yAxisID: 'y',
+              borderColor: '#f87171',
+              borderWidth: 1.9,
+              pointRadius: 0,
+              pointHoverRadius: 3,
+              tension: 0.15,
+              fill: false,
+            },
+            {
+              label: 'HY 200d SMA (%)',
+              data: history.map((d) => d.hySma200 ?? null),
+              yAxisID: 'y',
+              borderColor: 'rgba(148, 163, 184, 0.72)',
+              borderWidth: 1.3,
+              borderDash: [4, 4],
+              pointRadius: 0,
+              pointHoverRadius: 2,
+              tension: 0.15,
+              fill: false,
+            },
+            {
+              label: '10Y Yield (%)',
+              data: history.map((d) => d.dgs10 ?? null),
+              yAxisID: 'y1',
+              borderColor: '#a78bfa',
+              borderWidth: 1.6,
+              pointRadius: 0,
+              pointHoverRadius: 3,
+              tension: 0.15,
+              fill: false,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              ...tooltipStyle,
+              callbacks: {
+                afterBody(items) {
+                  if (!items.length) return '';
+                  const pt = history[items[0].dataIndex];
+                  return pt ? `Monetary Pillar Score: ${sign(pt.monetary)}` : '';
+                },
+              },
+            },
+          },
+          scales: {
+            x: makeXScale(false),
+            y: {
+              position: 'left',
+              afterFit: fixedLeftFit,
+              ticks: { color: '#fca5a5', font: { size: 10 }, maxTicksLimit: 5, callback: (v) => `${Number(v).toFixed(1)}%` },
+              grid: { color: 'rgba(255,255,255,.05)' },
+            },
+            y1: {
+              position: 'right',
+              afterFit: fixedRightFit,
+              ticks: { color: '#c4b5fd', font: { size: 10 }, maxTicksLimit: 5, callback: (v) => `${Number(v).toFixed(1)}%` },
+              grid: { display: false },
+            },
+          },
+        },
+      });
+
+      // 5. Sub-panel: Funding Liquidity — SOFR - IORB Spread (bps)
+      const fundingBars = history.map((d) => d.sofrIorbBps ?? null);
+      const fundingColors = fundingBars.map((v) => {
+        if (v == null) return 'rgba(125, 211, 252, 0.35)';
+        if (v > 5) return 'rgba(248, 113, 113, 0.72)';
+        if (v > 0) return 'rgba(251, 191, 36, 0.65)';
+        return 'rgba(125, 211, 252, 0.55)';
+      });
+
+      attachChart(document.getElementById('fab5SubFunding'), {
+        type: 'bar',
+        plugins: [
+          regimeBandPlugin,
+          makeRefLinesPlugin([
+            { value: 5, color: 'rgba(248, 113, 113, 0.65)', label: '+5 bp' },
+            { value: 0, color: 'rgba(255, 255, 255, 0.25)', dash: [2, 3] },
+          ]),
+          syncCrosshairPlugin,
+        ],
+        data: {
+          labels,
+          datasets: [
+            {
+              type: 'bar',
+              label: 'SOFR − IORB (bp)',
+              data: fundingBars,
+              backgroundColor: fundingColors,
+              borderWidth: 0,
+              barPercentage: 0.85,
+              categoryPercentage: 0.9,
+            },
+            {
+              type: 'line',
+              label: '5d SMA (bp)',
+              data: history.map((d) => d.sofrIorbSma5Bps ?? null),
+              borderColor: '#e8eefc',
+              borderWidth: 1.8,
+              pointRadius: 0,
+              pointHoverRadius: 3,
+              tension: 0.15,
+              fill: false,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              ...tooltipStyle,
+              callbacks: {
+                label(item) {
+                  const v = item.parsed.y;
+                  return `${item.dataset.label}: ${v != null ? `${sign(Number(v.toFixed(1)))} bp` : '—'}`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: makeXScale(true),
+            y: {
+              afterFit: fixedLeftFit,
+              ticks: { color: '#9cafc9', font: { size: 10 }, maxTicksLimit: 5, callback: (v) => `${v > 0 ? '+' : ''}${v}bp` },
+              grid: { color: 'rgba(255,255,255,.05)' },
+            },
+            y1: dummyRightScale,
+          },
+        },
       });
     }
 
