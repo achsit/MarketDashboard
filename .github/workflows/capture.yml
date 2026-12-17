@@ -49,6 +49,9 @@ jobs:
       - name: Update Fab Five proxy
         run: python3 scripts/fab5_proxy.py
 
+      - name: Update Cboe Equity Put/Call Ratio
+        run: node scripts/update-equity-pc.js
+
       - name: Render stored news and SCTR blocks
         run: |
           node scripts/accept-news.js
@@ -64,6 +67,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add screenshots scan-history.json index.html data/rates.json
+          if [ -f data/equity-pc.json ]; then git add data/equity-pc.json; fi
           if [ -f data/news.json ]; then git add data/news.json; fi
           if [ -f data/sctr.json ]; then git add data/sctr.json; fi
           if [ -f data/fab5_latest.json ]; then git add data/fab5_latest.json; fi
@@ -75,7 +79,7 @@ jobs:
           mkdir -p pages/data
           cp index.html pages/
           cp -r screenshots pages/
-          if [ -f data/fab5_latest.json ]; then cp data/fab5_latest.json pages/data/; fi
+          if [ -d data ]; then cp -r data pages/; fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

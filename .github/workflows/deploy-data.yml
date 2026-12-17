@@ -74,7 +74,7 @@ jobs:
           mkdir -p pages/data
           cp index.html pages/
           cp -r screenshots pages/
-          if [ -f data/fab5_latest.json ]; then cp data/fab5_latest.json pages/data/; fi
+          if [ -d data ]; then cp -r data pages/; fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

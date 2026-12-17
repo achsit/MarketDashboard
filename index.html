@@ -402,13 +402,185 @@
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         grid-template-areas:
           "fear vxv"
-          "aaii aaii";
+          "aaii aaii"
+          "eqpc eqpc";
         align-items: stretch;
       }
       #sentiment .card-fear { grid-area: fear; }
       #sentiment .card-aaii { grid-area: aaii; }
       #sentiment .card-vxv  { grid-area: vxv; }
+      #sentiment .card-eqpc { grid-area: eqpc; }
     }
+
+    /* Equity Put/Call Ratio panel */
+    .card-eqpc {
+      padding: 18px 20px 20px;
+      cursor: default;
+      gap: 14px;
+    }
+    .card-eqpc:hover {
+      transform: none;
+      border-color: rgba(255,255,255,.08);
+      box-shadow: var(--shadow);
+    }
+    .eqpc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .eqpc-header .title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .eqpc-badge {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: .02em;
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .eqpc-badge.is-extreme-fear { color: #34d399; background: rgba(52,211,153,.14); border-color: rgba(52,211,153,.4); }
+    .eqpc-badge.is-elevated { color: #fbbf24; background: rgba(251,191,36,.14); border-color: rgba(251,191,36,.4); }
+    .eqpc-badge.is-complacent { color: #f87171; background: rgba(248,113,113,.14); border-color: rgba(248,113,113,.4); }
+    .eqpc-badge.is-neutral { color: #9cafc9; background: rgba(156,175,201,.12); }
+    .eqpc-source-link {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(125,211,252,.12);
+      border: 1px solid rgba(125,211,252,.3);
+      white-space: nowrap;
+    }
+    .eqpc-source-link:hover { background: rgba(125,211,252,.22); }
+    .eqpc-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .eqpc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .eqpc-kpis { grid-template-columns: 1fr; }
+    }
+    .eqpc-kpi {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .eqpc-kpi.is-primary { border-color: rgba(125,211,252,.32); }
+    .eqpc-kpi-label {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+    .eqpc-kpi-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .eqpc-kpi-sub {
+      font-size: .75rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .eqpc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+    }
+    .eqpc-ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .eqpc-ctrl-label {
+      font-size: .74rem;
+      color: var(--muted);
+      margin-right: 4px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .eqpc-btn {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .eqpc-btn:hover { color: var(--text); border-color: rgba(255,255,255,.24); }
+    .eqpc-btn.is-active {
+      color: #0b1220;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .eqpc-charts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .eqpc-chart-box {
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 14px;
+      padding: 10px 12px 6px;
+    }
+    .eqpc-chart-title {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .eqpc-spx-wrap { position: relative; height: 220px; }
+    .eqpc-pc-wrap { position: relative; height: 185px; }
+    .eqpc-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 2px;
+    }
+    @media (max-width: 820px) {
+      .eqpc-stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .eqpc-fwd-box {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .eqpc-fwd-k { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .eqpc-fwd-v { font-size: .95rem; font-weight: 700; margin-top: 2px; color: var(--text); font-variant-numeric: tabular-nums; }
+    .eqpc-fwd-s { font-size: .72rem; color: var(--muted); margin-top: 1px; }
 
     /* Lightbox */
     .lightbox {
@@ -1308,6 +1480,81 @@
           </div>
           <span class="card-link-cta">Open A1Trading ↗</span>
         </a>
+        <article class="card card-eqpc" id="equity-pc-card">
+          <!-- EQUITY_PC:START -->
+<div class="eqpc-header">
+  <div>
+    <div class="title">Cboe Equity Put/Call Ratio <span class="eqpc-badge is-neutral">Neutral</span></div>
+    <div class="caption">Daily Cboe equity options put/call volume ratio (2003-10-17 to 2026-12-16, 5,828 sessions) overlaid with S&amp;P 500 to evaluate extreme-fear bottom timing.</div>
+  </div>
+  <a class="eqpc-source-link" href="https://www.cboe.com/markets/us/options/market-statistics/daily/" target="_blank" rel="noopener noreferrer">Cboe Daily Stats ↗</a>
+</div>
+<div class="eqpc-kpis">
+  <div class="eqpc-kpi is-primary">
+    <div class="eqpc-kpi-label">Latest Equity P/C</div>
+    <div class="eqpc-kpi-val">0.69</div>
+    <div class="eqpc-kpi-sub">2026-12-16 · +0.03 vs prior</div>
+  </div>
+  <div class="eqpc-kpi">
+    <div class="eqpc-kpi-label">5D / 10D / 20D SMA</div>
+    <div class="eqpc-kpi-val">0.65 / 0.62 / 0.61</div>
+    <div class="eqpc-kpi-sub">Smoothed sentiment trend</div>
+  </div>
+  <div class="eqpc-kpi">
+    <div class="eqpc-kpi-label">Historical Percentile</div>
+    <div class="eqpc-kpi-val">75th</div>
+    <div class="eqpc-kpi-sub">Since 2003-10-17</div>
+  </div>
+  <div class="eqpc-kpi">
+    <div class="eqpc-kpi-label">Equity Put / Call Vol</div>
+    <div class="eqpc-kpi-val">1,646,481 / 2,383,365</div>
+    <div class="eqpc-kpi-sub">SPX close: 6,974.08</div>
+  </div>
+</div>
+        <!-- EQUITY_PC:END -->
+          <div class="eqpc-controls" aria-label="Equity Put/Call chart controls">
+            <div class="eqpc-ctrl-group" role="group" aria-label="Timeframe">
+              <span class="eqpc-ctrl-label">Range</span>
+              <button type="button" class="eqpc-btn" data-eqpc-range="1Y">1Y</button>
+              <button type="button" class="eqpc-btn" data-eqpc-range="3Y">3Y</button>
+              <button type="button" class="eqpc-btn is-active" data-eqpc-range="5Y">5Y</button>
+              <button type="button" class="eqpc-btn" data-eqpc-range="10Y">10Y</button>
+              <button type="button" class="eqpc-btn" data-eqpc-range="MAX">MAX (2003–)</button>
+            </div>
+            <div class="eqpc-ctrl-group" role="group" aria-label="Signal series">
+              <span class="eqpc-ctrl-label">Signal</span>
+              <button type="button" class="eqpc-btn is-active" data-eqpc-mode="daily">Daily</button>
+              <button type="button" class="eqpc-btn" data-eqpc-mode="sma5">5D SMA</button>
+              <button type="button" class="eqpc-btn" data-eqpc-mode="sma10">10D SMA</button>
+              <button type="button" class="eqpc-btn" data-eqpc-mode="sma20">20D SMA</button>
+            </div>
+            <div class="eqpc-ctrl-group" role="group" aria-label="Extreme threshold">
+              <span class="eqpc-ctrl-label">Extreme ≥</span>
+              <button type="button" class="eqpc-btn" data-eqpc-thresh="0.75">0.75</button>
+              <button type="button" class="eqpc-btn" data-eqpc-thresh="0.80">0.80</button>
+              <button type="button" class="eqpc-btn is-active" data-eqpc-thresh="0.85">0.85</button>
+              <button type="button" class="eqpc-btn" data-eqpc-thresh="0.90">0.90</button>
+              <button type="button" class="eqpc-btn" data-eqpc-thresh="1.00">1.00</button>
+            </div>
+          </div>
+          <div class="eqpc-charts">
+            <div class="eqpc-chart-box">
+              <div class="eqpc-chart-title">
+                <span>S&amp;P 500 (SPX) — Green markers highlight extreme Equity P/C readings</span>
+                <span id="eqpc-signal-summary">Loading historical signals…</span>
+              </div>
+              <div class="eqpc-spx-wrap"><canvas id="eqpcSpxChart"></canvas></div>
+            </div>
+            <div class="eqpc-chart-box">
+              <div class="eqpc-chart-title">
+                <span>Cboe Equity Put/Call Ratio vs Extreme Threshold</span>
+                <span>Higher = heavier put buying (contrarian fear)</span>
+              </div>
+              <div class="eqpc-pc-wrap"><canvas id="eqpcRatioChart"></canvas></div>
+            </div>
+          </div>
+          <div class="eqpc-stats-strip" id="eqpc-fwd-stats" aria-label="Forward S&P 500 returns after extreme Equity Put/Call signals"></div>
+        </article>
       </div>
     </section>
 
@@ -2062,10 +2309,305 @@
       });
     }
 
+    async function loadEquityPutCall() {
+      const spxCanvas = document.getElementById('eqpcSpxChart');
+      const ratioCanvas = document.getElementById('eqpcRatioChart');
+      const statsEl = document.getElementById('eqpc-fwd-stats');
+      const summaryEl = document.getElementById('eqpc-signal-summary');
+      if (!spxCanvas || !ratioCanvas || typeof Chart === 'undefined') return;
+
+      let payload;
+      try {
+        const res = await fetch('data/equity-pc.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        payload = await res.json();
+      } catch (err) {
+        console.warn('Equity P/C data unavailable:', err);
+        if (summaryEl) summaryEl.textContent = 'Dataset unavailable';
+        return;
+      }
+
+      const raw = payload.series || [];
+      if (!raw.length) return;
+
+      // Precompute rolling SMAs on full series
+      function computeSma(arr, win) {
+        const out = new Array(arr.length).fill(null);
+        let sum = 0;
+        for (let i = 0; i < arr.length; i++) {
+          sum += arr[i].pc;
+          if (i >= win) sum -= arr[i - win].pc;
+          if (i >= win - 1) out[i] = Math.round((sum / win) * 1000) / 1000;
+        }
+        return out;
+      }
+
+      const sma5All = computeSma(raw, 5);
+      const sma10All = computeSma(raw, 10);
+      const sma20All = computeSma(raw, 20);
+
+      const enriched = raw.map((r, idx) => ({
+        idx,
+        d: r.d,
+        pc: r.pc,
+        spx: r.spx,
+        sma5: sma5All[idx],
+        sma10: sma10All[idx],
+        sma20: sma20All[idx]
+      }));
+
+      const state = {
+        range: '5Y',
+        mode: 'daily',
+        threshold: 0.85
+      };
+
+      function getSliceStartDate(rangeKey, lastDateStr) {
+        if (rangeKey === 'MAX') return '1900-01-01';
+        const years = { '1Y': 1, '3Y': 3, '5Y': 5, '10Y': 10 }[rangeKey] || 5;
+        const d = new Date(`${lastDateStr}T00:00:00Z`);
+        d.setUTCFullYear(d.getUTCFullYear() - years);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function median(arr) {
+        if (!arr.length) return null;
+        const s = [...arr].sort((a, b) => a - b);
+        const mid = Math.floor(s.length / 2);
+        return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+      }
+
+      function render() {
+        const lastDate = enriched[enriched.length - 1].d;
+        const minDate = getSliceStartDate(state.range, lastDate);
+        const visible = enriched.filter((r) => r.d >= minDate);
+        if (!visible.length) return;
+
+        // Downsample only if MAX/10Y has > 2600 points? Actually Chart.js handles 5828 points fast with pointRadius: 0!
+        const labels = visible.map((r) => r.d);
+        const spxData = visible.map((r) => r.spx);
+        const signalSeries = visible.map((r) => {
+          if (state.mode === 'sma5') return r.sma5;
+          if (state.mode === 'sma10') return r.sma10;
+          if (state.mode === 'sma20') return r.sma20;
+          return r.pc;
+        });
+
+        // Extreme markers on SPX (green dots when signal >= threshold)
+        const extremeSpxPoints = visible.map((r, i) => {
+          const val = signalSeries[i];
+          return val != null && val >= state.threshold && r.spx != null ? r.spx : null;
+        });
+        const extremeDays = extremeSpxPoints.filter((v) => v != null).length;
+
+        // Compute distinct episodes (15-trading-day cooldown) & forward SPX returns in visible range
+        const episodes = [];
+        let lastEpIdx = -999;
+        for (let i = 0; i < visible.length; i++) {
+          const val = signalSeries[i];
+          if (val != null && val >= state.threshold && visible[i].spx != null) {
+            if (visible[i].idx - lastEpIdx >= 15) {
+              episodes.push(visible[i]);
+              lastEpIdx = visible[i].idx;
+            }
+          }
+        }
+
+        if (summaryEl) {
+          summaryEl.textContent = `${extremeDays} extreme days (${episodes.length} distinct episodes ≥ ${state.threshold.toFixed(2)}) in ${state.range}`;
+        }
+
+        // Forward returns helper on full enriched array
+        const horizons = [
+          { label: '1M (21d)', days: 21 },
+          { label: '3M (63d)', days: 63 },
+          { label: '6M (126d)', days: 126 },
+          { label: '12M (252d)', days: 252 }
+        ];
+
+        if (statsEl) {
+          const cardsHtml = [
+            `<div class="eqpc-fwd-box"><div class="eqpc-fwd-k">Extreme Episodes</div><div class="eqpc-fwd-v">${episodes.length}</div><div class="eqpc-fwd-s">${extremeDays} total days ≥ ${state.threshold.toFixed(2)}</div></div>`
+          ];
+          for (const h of horizons) {
+            const rets = [];
+            for (const ep of episodes) {
+              const target = enriched[ep.idx + h.days];
+              if (target && target.spx != null && ep.spx != null) {
+                rets.push((target.spx / ep.spx - 1) * 100);
+              }
+            }
+            if (!rets.length) {
+              cardsHtml.push(`<div class="eqpc-fwd-box"><div class="eqpc-fwd-k">SPX +${h.label}</div><div class="eqpc-fwd-v">—</div><div class="eqpc-fwd-s">No completed samples</div></div>`);
+            } else {
+              const med = median(rets);
+              const winRate = Math.round((rets.filter((x) => x > 0).length / rets.length) * 100);
+              const sign = med >= 0 ? '+' : '';
+              const color = med >= 0 ? '#34d399' : '#f87171';
+              cardsHtml.push(
+                `<div class="eqpc-fwd-box"><div class="eqpc-fwd-k">SPX +${h.label}</div><div class="eqpc-fwd-v" style="color:${color}">${sign}${med.toFixed(1)}%</div><div class="eqpc-fwd-s">${winRate}% win rate (n=${rets.length})</div></div>`
+              );
+            }
+          }
+          statsEl.innerHTML = cardsHtml.join('');
+        }
+
+        if (window._eqpcSpxChart) window._eqpcSpxChart.destroy();
+        if (window._eqpcRatioChart) window._eqpcRatioChart.destroy();
+
+        const modeLabel = {
+          daily: 'Daily Equity P/C',
+          sma5: '5D SMA Equity P/C',
+          sma10: '10D SMA Equity P/C',
+          sma20: '20D SMA Equity P/C'
+        }[state.mode];
+
+        window._eqpcSpxChart = new Chart(spxCanvas, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'S&P 500 (SPX)',
+                data: spxData,
+                borderColor: '#7dd3fc',
+                backgroundColor: 'rgba(125,211,252,.08)',
+                borderWidth: 1.75,
+                pointRadius: 0,
+                pointHoverRadius: 4,
+                tension: 0.1,
+                fill: true,
+                spanGaps: true
+              },
+              {
+                label: `Extreme P/C ≥ ${state.threshold.toFixed(2)}`,
+                data: extremeSpxPoints,
+                borderColor: '#34d399',
+                backgroundColor: '#34d399',
+                showLine: false,
+                pointRadius: 3.5,
+                pointHoverRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { labels: { color: '#e8eefc', font: { size: 11 } } },
+              tooltip: {
+                backgroundColor: 'rgba(15,23,42,.92)',
+                titleColor: '#e8eefc',
+                bodyColor: '#e8eefc'
+              }
+            },
+            scales: {
+              x: {
+                ticks: { color: '#9cafc9', maxTicksLimit: 10, font: { size: 10 } },
+                grid: { color: 'rgba(255,255,255,.05)' }
+              },
+              y: {
+                type: state.range === 'MAX' || state.range === '10Y' ? 'logarithmic' : 'linear',
+                ticks: { color: '#9cafc9', font: { size: 10 } },
+                grid: { color: 'rgba(255,255,255,.06)' }
+              }
+            }
+          }
+        });
+
+        window._eqpcRatioChart = new Chart(ratioCanvas, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: modeLabel,
+                data: signalSeries,
+                borderColor: '#fbbf24',
+                backgroundColor: 'rgba(251,191,36,.10)',
+                borderWidth: 1.6,
+                pointRadius: 0,
+                pointHoverRadius: 4,
+                tension: 0.12,
+                fill: true,
+                spanGaps: true
+              },
+              {
+                label: `Threshold (${state.threshold.toFixed(2)})`,
+                data: labels.map(() => state.threshold),
+                borderColor: '#34d399',
+                borderWidth: 1.4,
+                borderDash: [6, 4],
+                pointRadius: 0,
+                pointHoverRadius: 0,
+                fill: false
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { labels: { color: '#e8eefc', font: { size: 11 } } },
+              tooltip: {
+                backgroundColor: 'rgba(15,23,42,.92)',
+                titleColor: '#e8eefc',
+                bodyColor: '#e8eefc'
+              }
+            },
+            scales: {
+              x: {
+                ticks: { color: '#9cafc9', maxTicksLimit: 10, font: { size: 10 } },
+                grid: { color: 'rgba(255,255,255,.05)' }
+              },
+              y: {
+                ticks: { color: '#9cafc9', font: { size: 10 } },
+                grid: { color: 'rgba(255,255,255,.06)' }
+              }
+            }
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-eqpc-range]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-eqpc-range]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          state.range = btn.getAttribute('data-eqpc-range');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-eqpc-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-eqpc-mode]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          state.mode = btn.getAttribute('data-eqpc-mode');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-eqpc-thresh]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-eqpc-thresh]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          state.threshold = parseFloat(btn.getAttribute('data-eqpc-thresh'));
+          render();
+        });
+      });
+
+      render();
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       enhanceSctrSection();
       loadScanHistory();
       renderFab5Chart();
+      loadEquityPutCall();
     });
   </script>
 </body>
