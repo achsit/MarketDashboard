@@ -1,0 +1,2714 @@
+{
+  "schema": 1,
+  "asOfUtc": "2026-12-17 08:51 UTC",
+  "asOfHkt": "2026-12-17 16:51 HKT",
+  "latestDate": "2026-12-16",
+  "warnings": [],
+  "sources": {
+    "prices": "Yahoo Finance (SPY, RSP, 11 SPDR Sectors, ^VIX, ^VIX3M, ^IRX)",
+    "rates": "FRED DGS10",
+    "credit": "FRED BAMLH0A0HYM2 (HY OAS)",
+    "sentiment": "AAII Survey (sentiment.xls)",
+    "aaiiDate": "2026-12-10",
+    "aaiiStale": false,
+    "fredDgs10Date": "2026-12-15",
+    "fredCreditDate": "2026-12-15"
+  },
+  "headline": {
+    "score": -3,
+    "dailyScore": -3,
+    "minScore": -5,
+    "maxScore": 5,
+    "regime": "BEARISH",
+    "bottomPickerState": "INACTIVE",
+    "allocationPct": 0,
+    "allocationLabel": "0% SPY / 100% T-Bills (Defensive)"
+  },
+  "components": {
+    "tape": {
+      "weightPct": 40,
+      "score": -1,
+      "minScore": -2,
+      "maxScore": 2,
+      "spyClose": 696.15,
+      "spySma50": 744.09,
+      "spySma200": 733.47,
+      "spyVs200Pct": -5.09,
+      "sectorsAbove200Pct": 27.3,
+      "sectorsAbove200Count": 3,
+      "sectorsTotal": 11,
+      "rspSpyRatio": 0.3002,
+      "rspSpyAbove200": true
+    },
+    "sentiment": {
+      "weightPct": 20,
+      "score": 0,
+      "minScore": -1,
+      "maxScore": 1,
+      "aaiiSpreadPp": 5.7,
+      "aaiiBullPct": 41.5,
+      "aaiiBearPct": 35.8,
+      "aaiiDate": "2026-12-10",
+      "vix": 23.77,
+      "vix3m": 24.51,
+      "vixRatio": 0.97,
+      "fearThresholdAaii": -20.0,
+      "fearThresholdVixRatio": 1.05
+    },
+    "monetary": {
+      "weightPct": 20,
+      "score": -1,
+      "minScore": -1,
+      "maxScore": 1,
+      "dgs10Pct": 4.84,
+      "dgs10Sma200Pct": 4.68,
+      "dgs10Vs200Pp": 0.16,
+      "creditSpreadPct": 3.91,
+      "creditSma200Pct": 2.99,
+      "creditVs200Pct": 30.9,
+      "creditSource": "FRED BAMLH0A0HYM2 (HY OAS)"
+    },
+    "combo": {
+      "weightPct": 20,
+      "score": -1,
+      "minScore": -1,
+      "maxScore": 1,
+      "spyVs10mPct": -4.76,
+      "spy12mRetPct": 3.37,
+      "tbill3mPct": 4.28,
+      "excess12mPct": -0.91
+    }
+  },
+  "bottomPicker": {
+    "state": "INACTIVE",
+    "watchDaysLeft": 0,
+    "creditPeak": false,
+    "creditSma20Pct": 3.66,
+    "breadthThrust": false,
+    "sectorsAbove20Pct": 18.2,
+    "sectorsAbove20Count": 2,
+    "spyAbove20": false,
+    "rspOutperf10d": true,
+    "recentTriggers": [
+      {
+        "date": "2025-04-24",
+        "spy": 537.77,
+        "score": -2,
+        "hyOas": 3.73,
+        "secPct20": 81.8,
+        "aaiiSpread": -33.6,
+        "vixRatio": 1.0
+      }
+    ]
+  },
+  "history": [
+    {
+      "date": "2024-12-20",
+      "spy": 579.76,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2024-12-27",
+      "spy": 583.55,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-01-03",
+      "spy": 580.54,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-01-10",
+      "spy": 569.31,
+      "score": 2,
+      "dailyScore": 2,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-01-17",
+      "spy": 586.07,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-01-24",
+      "spy": 596.26,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-01-31",
+      "spy": 590.22,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-02-07",
+      "spy": 589.19,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-02-14",
+      "spy": 597.95,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-02-21",
+      "spy": 588.38,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-02-28",
+      "spy": 582.73,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 1,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-03-07",
+      "spy": 564.82,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 1,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-03-14",
+      "spy": 551.97,
+      "score": 1,
+      "dailyScore": 1,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2025-03-21",
+      "spy": 554.78,
+      "score": 0,
+      "dailyScore": 0,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 0,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2025-03-28",
+      "spy": 546.59,
+      "score": 0,
+      "dailyScore": 0,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 0,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2025-04-04",
+      "spy": 497.04,
+      "score": -2,
+      "dailyScore": -2,
+      "regime": "BEARISH",
+      "bpState": "CAPITULATION WATCH",
+      "allocationPct": 0,
+      "isTrigger": false,
+      "tape": -1,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": -1
+    },
+    {
+      "date": "2025-04-11",
+      "spy": 525.23,
+      "score": -1,
+      "dailyScore": -1,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": -1,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2025-04-17",
+      "spy": 517.82,
+      "score": -2,
+      "dailyScore": -2,
+      "regime": "BEARISH",
+      "bpState": "CAPITULATION WATCH",
+      "allocationPct": 0,
+      "isTrigger": false,
+      "tape": -2,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2025-04-24",
+      "spy": 537.77,
+      "score": -2,
+      "dailyScore": -2,
+      "regime": "BEARISH",
+      "bpState": "RE-ENTRY TRIGGERED",
+      "allocationPct": 50,
+      "isTrigger": true,
+      "tape": -2,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2025-04-25",
+      "spy": 541.66,
+      "score": -2,
+      "dailyScore": -2,
+      "regime": "BEARISH",
+      "bpState": "RE-ENTRY TRIGGERED",
+      "allocationPct": 50,
+      "isTrigger": false,
+      "tape": -2,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2025-05-02",
+      "spy": 557.51,
+      "score": -1,
+      "dailyScore": -1,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": -1,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2025-05-09",
+      "spy": 555.13,
+      "score": -2,
+      "dailyScore": -2,
+      "regime": "BEARISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 0,
+      "isTrigger": false,
+      "tape": -2,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2025-05-16",
+      "spy": 584.5,
+      "score": 1,
+      "dailyScore": 1,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2025-05-23",
+      "spy": 569.66,
+      "score": 1,
+      "dailyScore": 1,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2025-05-30",
+      "spy": 579.77,
+      "score": 1,
+      "dailyScore": 1,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2025-06-06",
+      "spy": 589.36,
+      "score": 1,
+      "dailyScore": 1,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2025-06-13",
+      "spy": 587.26,
+      "score": 1,
+      "dailyScore": 1,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2025-06-20",
+      "spy": 586.31,
+      "score": 1,
+      "dailyScore": 1,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2025-06-27",
+      "spy": 606.66,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-07-03",
+      "spy": 616.95,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-07-11",
+      "spy": 615.26,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-07-18",
+      "spy": 619.16,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-07-25",
+      "spy": 628.56,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-08-01",
+      "spy": 613.38,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-08-08",
+      "spy": 628.64,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-08-15",
+      "spy": 634.81,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-08-22",
+      "spy": 636.66,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-08-29",
+      "spy": 636.4,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-09-05",
+      "spy": 638.56,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-09-12",
+      "spy": 648.59,
+      "score": 5,
+      "dailyScore": 5,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 1,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-09-19",
+      "spy": 656.62,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-09-26",
+      "spy": 654.76,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-10-03",
+      "spy": 662.07,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-10-10",
+      "spy": 646.05,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-10-17",
+      "spy": 657.3,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-10-24",
+      "spy": 670.02,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-10-31",
+      "spy": 674.78,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-11-07",
+      "spy": 663.81,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-11-14",
+      "spy": 664.76,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-11-21",
+      "spy": 652.0,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2025-11-28",
+      "spy": 676.1,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-12-05",
+      "spy": 678.37,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-12-12",
+      "spy": 674.48,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-12-19",
+      "spy": 675.32,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2025-12-26",
+      "spy": 684.96,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2026-01-02",
+      "spy": 677.88,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2026-01-09",
+      "spy": 688.69,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2026-01-16",
+      "spy": 686.3,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-01-23",
+      "spy": 683.89,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-01-30",
+      "spy": 686.61,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-02-06",
+      "spy": 685.27,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2026-02-13",
+      "spy": 676.47,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2026-02-20",
+      "spy": 684.09,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 1,
+      "combo": 1
+    },
+    {
+      "date": "2026-02-27",
+      "spy": 680.67,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-03-06",
+      "spy": 667.17,
+      "score": 4,
+      "dailyScore": 4,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 1,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-03-13",
+      "spy": 657.16,
+      "score": 2,
+      "dailyScore": 2,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2026-03-20",
+      "spy": 645.3,
+      "score": 1,
+      "dailyScore": 1,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2026-03-27",
+      "spy": 630.89,
+      "score": 0,
+      "dailyScore": 0,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 0,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2026-04-02",
+      "spy": 652.52,
+      "score": 0,
+      "dailyScore": 0,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2026-04-10",
+      "spy": 676.04,
+      "score": 2,
+      "dailyScore": 2,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2026-04-17",
+      "spy": 706.56,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-04-24",
+      "spy": 710.34,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-05-01",
+      "spy": 717.02,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-05-08",
+      "spy": 733.9,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-05-15",
+      "spy": 735.44,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-05-22",
+      "spy": 741.88,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-05-29",
+      "spy": 752.67,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-06-05",
+      "spy": 733.83,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-06-12",
+      "spy": 738.01,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-06-18",
+      "spy": 744.89,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-06-26",
+      "spy": 727.18,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-07-02",
+      "spy": 742.94,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-07-10",
+      "spy": 753.08,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-07-17",
+      "spy": 741.45,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-07-24",
+      "spy": 737.1,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-07-31",
+      "spy": 745.18,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-08-07",
+      "spy": 771.34,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-08-14",
+      "spy": 774.42,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-08-21",
+      "spy": 763.82,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-08-28",
+      "spy": 767.44,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-09-04",
+      "spy": 768.28,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-09-11",
+      "spy": 762.4,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-09-18",
+      "spy": 761.69,
+      "score": 2,
+      "dailyScore": 2,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 0,
+      "sentiment": 1,
+      "monetary": 0,
+      "combo": 1
+    },
+    {
+      "date": "2026-09-25",
+      "spy": 771.35,
+      "score": 0,
+      "dailyScore": 0,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 0,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2026-10-02",
+      "spy": 769.64,
+      "score": 0,
+      "dailyScore": 0,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 0,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2026-10-09",
+      "spy": 778.57,
+      "score": 0,
+      "dailyScore": 0,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 0,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2026-10-16",
+      "spy": 763.25,
+      "score": 1,
+      "dailyScore": 1,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2026-10-23",
+      "spy": 759.97,
+      "score": 2,
+      "dailyScore": 2,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2026-10-30",
+      "spy": 755.72,
+      "score": 2,
+      "dailyScore": 2,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2026-11-06",
+      "spy": 735.29,
+      "score": 2,
+      "dailyScore": 2,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2026-11-13",
+      "spy": 754.37,
+      "score": 3,
+      "dailyScore": 3,
+      "regime": "BULLISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 2,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 1
+    },
+    {
+      "date": "2026-11-20",
+      "spy": 689.81,
+      "score": -1,
+      "dailyScore": -1,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": -1,
+      "sentiment": 1,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2026-11-27",
+      "spy": 728.32,
+      "score": 0,
+      "dailyScore": 0,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2026-12-04",
+      "spy": 728.08,
+      "score": 0,
+      "dailyScore": 0,
+      "regime": "NEUTRAL",
+      "bpState": "INACTIVE",
+      "allocationPct": 100,
+      "isTrigger": false,
+      "tape": 1,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": 0
+    },
+    {
+      "date": "2026-12-11",
+      "spy": 705.29,
+      "score": -2,
+      "dailyScore": -2,
+      "regime": "BEARISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 0,
+      "isTrigger": false,
+      "tape": 0,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": -1
+    },
+    {
+      "date": "2026-12-16",
+      "spy": 696.15,
+      "score": -3,
+      "dailyScore": -3,
+      "regime": "BEARISH",
+      "bpState": "INACTIVE",
+      "allocationPct": 0,
+      "isTrigger": false,
+      "tape": -1,
+      "sentiment": 0,
+      "monetary": -1,
+      "combo": -1
+    }
+  ],
+  "rawCache": {
+    "aaii": [
+      {
+        "date": "2023-11-23",
+        "aaii_bull": 45.3,
+        "aaii_neutral": 31.05,
+        "aaii_bear": 23.65,
+        "aaii_spread": 21.65
+      },
+      {
+        "date": "2023-11-30",
+        "aaii_bull": 48.76,
+        "aaii_neutral": 31.68,
+        "aaii_bear": 19.57,
+        "aaii_spread": 29.19
+      },
+      {
+        "date": "2023-12-07",
+        "aaii_bull": 47.31,
+        "aaii_neutral": 25.27,
+        "aaii_bear": 27.42,
+        "aaii_spread": 19.89
+      },
+      {
+        "date": "2023-12-14",
+        "aaii_bull": 51.3,
+        "aaii_neutral": 29.39,
+        "aaii_bear": 19.31,
+        "aaii_spread": 31.99
+      },
+      {
+        "date": "2023-12-21",
+        "aaii_bull": 52.92,
+        "aaii_neutral": 26.18,
+        "aaii_bear": 20.89,
+        "aaii_spread": 32.03
+      },
+      {
+        "date": "2023-12-28",
+        "aaii_bull": 46.33,
+        "aaii_neutral": 28.61,
+        "aaii_bear": 25.06,
+        "aaii_spread": 21.27
+      },
+      {
+        "date": "2024-01-04",
+        "aaii_bull": 48.56,
+        "aaii_neutral": 27.94,
+        "aaii_bear": 23.5,
+        "aaii_spread": 25.07
+      },
+      {
+        "date": "2024-01-11",
+        "aaii_bull": 48.59,
+        "aaii_neutral": 27.25,
+        "aaii_bear": 24.16,
+        "aaii_spread": 24.42
+      },
+      {
+        "date": "2024-01-18",
+        "aaii_bull": 40.38,
+        "aaii_neutral": 32.86,
+        "aaii_bear": 26.76,
+        "aaii_spread": 13.61
+      },
+      {
+        "date": "2024-01-25",
+        "aaii_bull": 39.27,
+        "aaii_neutral": 34.63,
+        "aaii_bear": 26.1,
+        "aaii_spread": 13.17
+      },
+      {
+        "date": "2024-02-01",
+        "aaii_bull": 49.07,
+        "aaii_neutral": 26.4,
+        "aaii_bear": 24.53,
+        "aaii_spread": 24.53
+      },
+      {
+        "date": "2024-02-08",
+        "aaii_bull": 49.03,
+        "aaii_neutral": 28.41,
+        "aaii_bear": 22.56,
+        "aaii_spread": 26.46
+      },
+      {
+        "date": "2024-02-15",
+        "aaii_bull": 42.17,
+        "aaii_neutral": 31.06,
+        "aaii_bear": 26.77,
+        "aaii_spread": 15.4
+      },
+      {
+        "date": "2024-02-22",
+        "aaii_bull": 44.28,
+        "aaii_neutral": 29.52,
+        "aaii_bear": 26.2,
+        "aaii_spread": 18.07
+      },
+      {
+        "date": "2024-02-29",
+        "aaii_bull": 46.5,
+        "aaii_neutral": 32.17,
+        "aaii_bear": 21.34,
+        "aaii_spread": 25.16
+      },
+      {
+        "date": "2024-03-07",
+        "aaii_bull": 51.73,
+        "aaii_neutral": 26.5,
+        "aaii_bear": 21.77,
+        "aaii_spread": 29.97
+      },
+      {
+        "date": "2024-03-14",
+        "aaii_bull": 45.9,
+        "aaii_neutral": 32.22,
+        "aaii_bear": 21.88,
+        "aaii_spread": 24.01
+      },
+      {
+        "date": "2024-03-21",
+        "aaii_bull": 43.2,
+        "aaii_neutral": 29.61,
+        "aaii_bear": 27.19,
+        "aaii_spread": 16.01
+      },
+      {
+        "date": "2024-03-28",
+        "aaii_bull": 50.0,
+        "aaii_neutral": 27.55,
+        "aaii_bear": 22.45,
+        "aaii_spread": 27.55
+      },
+      {
+        "date": "2024-04-04",
+        "aaii_bull": 47.29,
+        "aaii_neutral": 30.49,
+        "aaii_bear": 22.22,
+        "aaii_spread": 25.06
+      },
+      {
+        "date": "2024-04-11",
+        "aaii_bull": 43.44,
+        "aaii_neutral": 32.51,
+        "aaii_bear": 24.04,
+        "aaii_spread": 19.4
+      },
+      {
+        "date": "2024-04-18",
+        "aaii_bull": 38.27,
+        "aaii_neutral": 27.76,
+        "aaii_bear": 33.96,
+        "aaii_spread": 4.31
+      },
+      {
+        "date": "2024-04-25",
+        "aaii_bull": 32.13,
+        "aaii_neutral": 33.93,
+        "aaii_bear": 33.93,
+        "aaii_spread": -1.8
+      },
+      {
+        "date": "2024-05-02",
+        "aaii_bull": 38.49,
+        "aaii_neutral": 29.02,
+        "aaii_bear": 32.49,
+        "aaii_spread": 5.99
+      },
+      {
+        "date": "2024-05-09",
+        "aaii_bull": 40.82,
+        "aaii_neutral": 35.37,
+        "aaii_bear": 23.81,
+        "aaii_spread": 17.01
+      },
+      {
+        "date": "2024-05-16",
+        "aaii_bull": 40.86,
+        "aaii_neutral": 35.88,
+        "aaii_bear": 23.26,
+        "aaii_spread": 17.61
+      },
+      {
+        "date": "2024-05-23",
+        "aaii_bull": 47.04,
+        "aaii_neutral": 26.64,
+        "aaii_bear": 26.32,
+        "aaii_spread": 20.72
+      },
+      {
+        "date": "2024-05-30",
+        "aaii_bull": 39.04,
+        "aaii_neutral": 34.25,
+        "aaii_bear": 26.71,
+        "aaii_spread": 12.33
+      },
+      {
+        "date": "2024-06-06",
+        "aaii_bull": 38.97,
+        "aaii_neutral": 29.04,
+        "aaii_bear": 31.99,
+        "aaii_spread": 6.99
+      },
+      {
+        "date": "2024-06-13",
+        "aaii_bull": 44.59,
+        "aaii_neutral": 29.73,
+        "aaii_bear": 25.68,
+        "aaii_spread": 18.92
+      },
+      {
+        "date": "2024-06-20",
+        "aaii_bull": 44.37,
+        "aaii_neutral": 33.12,
+        "aaii_bear": 22.51,
+        "aaii_spread": 21.87
+      },
+      {
+        "date": "2024-06-27",
+        "aaii_bull": 44.49,
+        "aaii_neutral": 27.17,
+        "aaii_bear": 28.35,
+        "aaii_spread": 16.14
+      },
+      {
+        "date": "2024-07-04",
+        "aaii_bull": 41.74,
+        "aaii_neutral": 32.17,
+        "aaii_bear": 26.09,
+        "aaii_spread": 15.65
+      },
+      {
+        "date": "2024-07-11",
+        "aaii_bull": 49.18,
+        "aaii_neutral": 29.1,
+        "aaii_bear": 21.72,
+        "aaii_spread": 27.46
+      },
+      {
+        "date": "2024-07-18",
+        "aaii_bull": 52.75,
+        "aaii_neutral": 23.81,
+        "aaii_bear": 23.44,
+        "aaii_spread": 29.3
+      },
+      {
+        "date": "2024-07-25",
+        "aaii_bull": 43.17,
+        "aaii_neutral": 25.09,
+        "aaii_bear": 31.73,
+        "aaii_spread": 11.44
+      },
+      {
+        "date": "2024-08-01",
+        "aaii_bull": 44.88,
+        "aaii_neutral": 29.92,
+        "aaii_bear": 25.2,
+        "aaii_spread": 19.69
+      },
+      {
+        "date": "2024-08-08",
+        "aaii_bull": 40.54,
+        "aaii_neutral": 22.01,
+        "aaii_bear": 37.45,
+        "aaii_spread": 3.09
+      },
+      {
+        "date": "2024-08-15",
+        "aaii_bull": 42.54,
+        "aaii_neutral": 28.57,
+        "aaii_bear": 28.89,
+        "aaii_spread": 13.65
+      },
+      {
+        "date": "2024-08-22",
+        "aaii_bull": 51.61,
+        "aaii_neutral": 24.73,
+        "aaii_bear": 23.66,
+        "aaii_spread": 27.96
+      },
+      {
+        "date": "2024-08-29",
+        "aaii_bull": 51.16,
+        "aaii_neutral": 21.86,
+        "aaii_bear": 26.98,
+        "aaii_spread": 24.19
+      },
+      {
+        "date": "2024-09-05",
+        "aaii_bull": 45.33,
+        "aaii_neutral": 29.76,
+        "aaii_bear": 24.91,
+        "aaii_spread": 20.42
+      },
+      {
+        "date": "2024-09-12",
+        "aaii_bull": 39.8,
+        "aaii_neutral": 29.25,
+        "aaii_bear": 30.95,
+        "aaii_spread": 8.84
+      },
+      {
+        "date": "2024-09-19",
+        "aaii_bull": 50.83,
+        "aaii_neutral": 22.77,
+        "aaii_bear": 26.4,
+        "aaii_spread": 24.42
+      },
+      {
+        "date": "2024-09-26",
+        "aaii_bull": 49.62,
+        "aaii_neutral": 26.69,
+        "aaii_bear": 23.68,
+        "aaii_spread": 25.94
+      },
+      {
+        "date": "2024-10-03",
+        "aaii_bull": 45.45,
+        "aaii_neutral": 27.27,
+        "aaii_bear": 27.27,
+        "aaii_spread": 18.18
+      },
+      {
+        "date": "2024-10-10",
+        "aaii_bull": 49.01,
+        "aaii_neutral": 30.43,
+        "aaii_bear": 20.55,
+        "aaii_spread": 28.46
+      },
+      {
+        "date": "2024-10-17",
+        "aaii_bull": 45.45,
+        "aaii_neutral": 29.17,
+        "aaii_bear": 25.38,
+        "aaii_spread": 20.08
+      },
+      {
+        "date": "2024-10-24",
+        "aaii_bull": 37.7,
+        "aaii_neutral": 32.38,
+        "aaii_bear": 29.92,
+        "aaii_spread": 7.79
+      },
+      {
+        "date": "2024-10-31",
+        "aaii_bull": 39.48,
+        "aaii_neutral": 29.61,
+        "aaii_bear": 30.9,
+        "aaii_spread": 8.58
+      },
+      {
+        "date": "2024-11-07",
+        "aaii_bull": 41.54,
+        "aaii_neutral": 30.88,
+        "aaii_bear": 27.57,
+        "aaii_spread": 13.97
+      },
+      {
+        "date": "2024-11-14",
+        "aaii_bull": 49.84,
+        "aaii_neutral": 21.81,
+        "aaii_bear": 28.35,
+        "aaii_spread": 21.5
+      },
+      {
+        "date": "2024-11-21",
+        "aaii_bull": 41.29,
+        "aaii_neutral": 25.48,
+        "aaii_bear": 33.23,
+        "aaii_spread": 8.06
+      },
+      {
+        "date": "2024-11-28",
+        "aaii_bull": 37.05,
+        "aaii_neutral": 24.3,
+        "aaii_bear": 38.65,
+        "aaii_spread": -1.59
+      },
+      {
+        "date": "2024-12-05",
+        "aaii_bull": 48.33,
+        "aaii_neutral": 21.0,
+        "aaii_bear": 30.67,
+        "aaii_spread": 17.67
+      },
+      {
+        "date": "2024-12-12",
+        "aaii_bull": 43.33,
+        "aaii_neutral": 25.0,
+        "aaii_bear": 31.67,
+        "aaii_spread": 11.67
+      },
+      {
+        "date": "2024-12-19",
+        "aaii_bull": 40.71,
+        "aaii_neutral": 27.86,
+        "aaii_bear": 31.43,
+        "aaii_spread": 9.29
+      },
+      {
+        "date": "2024-12-26",
+        "aaii_bull": 37.8,
+        "aaii_neutral": 28.05,
+        "aaii_bear": 34.15,
+        "aaii_spread": 3.66
+      },
+      {
+        "date": "2025-01-02",
+        "aaii_bull": 35.44,
+        "aaii_neutral": 30.38,
+        "aaii_bear": 34.18,
+        "aaii_spread": 1.27
+      },
+      {
+        "date": "2025-01-09",
+        "aaii_bull": 34.67,
+        "aaii_neutral": 27.96,
+        "aaii_bear": 37.37,
+        "aaii_spread": -2.7
+      },
+      {
+        "date": "2025-01-16",
+        "aaii_bull": 25.43,
+        "aaii_neutral": 34.0,
+        "aaii_bear": 40.57,
+        "aaii_spread": -15.14
+      },
+      {
+        "date": "2025-01-23",
+        "aaii_bull": 43.43,
+        "aaii_neutral": 27.14,
+        "aaii_bear": 29.43,
+        "aaii_spread": 14.0
+      },
+      {
+        "date": "2025-01-30",
+        "aaii_bull": 40.96,
+        "aaii_neutral": 25.0,
+        "aaii_bear": 34.04,
+        "aaii_spread": 6.93
+      },
+      {
+        "date": "2025-02-06",
+        "aaii_bull": 33.33,
+        "aaii_neutral": 23.81,
+        "aaii_bear": 42.86,
+        "aaii_spread": -9.52
+      },
+      {
+        "date": "2025-02-13",
+        "aaii_bull": 28.42,
+        "aaii_neutral": 24.32,
+        "aaii_bear": 47.27,
+        "aaii_spread": -18.85
+      },
+      {
+        "date": "2025-02-20",
+        "aaii_bull": 29.19,
+        "aaii_neutral": 30.35,
+        "aaii_bear": 40.46,
+        "aaii_spread": -11.27
+      },
+      {
+        "date": "2025-02-27",
+        "aaii_bull": 19.38,
+        "aaii_neutral": 20.0,
+        "aaii_bear": 60.62,
+        "aaii_spread": -41.23
+      },
+      {
+        "date": "2025-03-06",
+        "aaii_bull": 19.33,
+        "aaii_neutral": 23.56,
+        "aaii_bear": 57.11,
+        "aaii_spread": -37.78
+      },
+      {
+        "date": "2025-03-13",
+        "aaii_bull": 19.11,
+        "aaii_neutral": 21.66,
+        "aaii_bear": 59.24,
+        "aaii_spread": -40.13
+      },
+      {
+        "date": "2025-03-20",
+        "aaii_bull": 21.58,
+        "aaii_neutral": 20.3,
+        "aaii_bear": 58.12,
+        "aaii_spread": -36.54
+      },
+      {
+        "date": "2025-03-27",
+        "aaii_bull": 27.42,
+        "aaii_neutral": 20.43,
+        "aaii_bear": 52.15,
+        "aaii_spread": -24.73
+      },
+      {
+        "date": "2025-04-03",
+        "aaii_bull": 21.76,
+        "aaii_neutral": 16.32,
+        "aaii_bear": 61.92,
+        "aaii_spread": -40.16
+      },
+      {
+        "date": "2025-04-10",
+        "aaii_bull": 28.52,
+        "aaii_neutral": 12.55,
+        "aaii_bear": 58.94,
+        "aaii_spread": -30.42
+      },
+      {
+        "date": "2025-04-17",
+        "aaii_bull": 25.44,
+        "aaii_neutral": 17.71,
+        "aaii_bear": 56.86,
+        "aaii_spread": -31.42
+      },
+      {
+        "date": "2025-04-24",
+        "aaii_bull": 21.94,
+        "aaii_neutral": 22.51,
+        "aaii_bear": 55.56,
+        "aaii_spread": -33.62
+      },
+      {
+        "date": "2025-05-01",
+        "aaii_bull": 20.94,
+        "aaii_neutral": 19.76,
+        "aaii_bear": 59.29,
+        "aaii_spread": -38.35
+      },
+      {
+        "date": "2025-05-08",
+        "aaii_bull": 29.45,
+        "aaii_neutral": 19.02,
+        "aaii_bear": 51.53,
+        "aaii_spread": -22.09
+      },
+      {
+        "date": "2025-05-15",
+        "aaii_bull": 35.93,
+        "aaii_neutral": 19.66,
+        "aaii_bear": 44.41,
+        "aaii_spread": -8.47
+      },
+      {
+        "date": "2025-05-22",
+        "aaii_bull": 37.7,
+        "aaii_neutral": 25.57,
+        "aaii_bear": 36.72,
+        "aaii_spread": 0.98
+      },
+      {
+        "date": "2025-05-29",
+        "aaii_bull": 32.89,
+        "aaii_neutral": 25.25,
+        "aaii_bear": 41.86,
+        "aaii_spread": -8.97
+      },
+      {
+        "date": "2025-06-05",
+        "aaii_bull": 32.66,
+        "aaii_neutral": 25.93,
+        "aaii_bear": 41.41,
+        "aaii_spread": -8.75
+      },
+      {
+        "date": "2025-06-12",
+        "aaii_bull": 36.67,
+        "aaii_neutral": 29.74,
+        "aaii_bear": 33.59,
+        "aaii_spread": 3.08
+      },
+      {
+        "date": "2025-06-19",
+        "aaii_bull": 33.21,
+        "aaii_neutral": 25.37,
+        "aaii_bear": 41.42,
+        "aaii_spread": -8.21
+      },
+      {
+        "date": "2025-06-26",
+        "aaii_bull": 35.07,
+        "aaii_neutral": 24.65,
+        "aaii_bear": 40.28,
+        "aaii_spread": -5.21
+      },
+      {
+        "date": "2025-07-03",
+        "aaii_bull": 45.02,
+        "aaii_neutral": 21.87,
+        "aaii_bear": 33.12,
+        "aaii_spread": 11.9
+      },
+      {
+        "date": "2025-07-10",
+        "aaii_bull": 41.38,
+        "aaii_neutral": 22.99,
+        "aaii_bear": 35.63,
+        "aaii_spread": 5.75
+      },
+      {
+        "date": "2025-07-17",
+        "aaii_bull": 39.27,
+        "aaii_neutral": 21.75,
+        "aaii_bear": 38.98,
+        "aaii_spread": 0.28
+      },
+      {
+        "date": "2025-07-24",
+        "aaii_bull": 36.78,
+        "aaii_neutral": 29.18,
+        "aaii_bear": 34.04,
+        "aaii_spread": 2.74
+      },
+      {
+        "date": "2025-07-31",
+        "aaii_bull": 40.33,
+        "aaii_neutral": 26.67,
+        "aaii_bear": 33.0,
+        "aaii_spread": 7.33
+      },
+      {
+        "date": "2025-08-07",
+        "aaii_bull": 34.87,
+        "aaii_neutral": 21.9,
+        "aaii_bear": 43.23,
+        "aaii_spread": -8.36
+      },
+      {
+        "date": "2025-08-14",
+        "aaii_bull": 29.88,
+        "aaii_neutral": 23.96,
+        "aaii_bear": 46.15,
+        "aaii_spread": -16.27
+      },
+      {
+        "date": "2025-08-21",
+        "aaii_bull": 30.84,
+        "aaii_neutral": 24.35,
+        "aaii_bear": 44.81,
+        "aaii_spread": -13.96
+      },
+      {
+        "date": "2025-08-28",
+        "aaii_bull": 34.6,
+        "aaii_neutral": 25.95,
+        "aaii_bear": 39.45,
+        "aaii_spread": -4.84
+      },
+      {
+        "date": "2025-09-04",
+        "aaii_bull": 32.69,
+        "aaii_neutral": 23.95,
+        "aaii_bear": 43.37,
+        "aaii_spread": -10.68
+      },
+      {
+        "date": "2025-09-11",
+        "aaii_bull": 28.03,
+        "aaii_neutral": 22.49,
+        "aaii_bear": 49.48,
+        "aaii_spread": -21.45
+      },
+      {
+        "date": "2025-09-18",
+        "aaii_bull": 41.67,
+        "aaii_neutral": 15.97,
+        "aaii_bear": 42.36,
+        "aaii_spread": -0.69
+      },
+      {
+        "date": "2025-09-25",
+        "aaii_bull": 41.73,
+        "aaii_neutral": 19.06,
+        "aaii_bear": 39.21,
+        "aaii_spread": 2.52
+      },
+      {
+        "date": "2025-10-02",
+        "aaii_bull": 42.92,
+        "aaii_neutral": 17.92,
+        "aaii_bear": 39.17,
+        "aaii_spread": 3.75
+      },
+      {
+        "date": "2025-10-09",
+        "aaii_bull": 45.87,
+        "aaii_neutral": 18.48,
+        "aaii_bear": 35.64,
+        "aaii_spread": 10.23
+      },
+      {
+        "date": "2025-10-16",
+        "aaii_bull": 33.66,
+        "aaii_neutral": 20.26,
+        "aaii_bear": 46.08,
+        "aaii_spread": -12.42
+      },
+      {
+        "date": "2025-10-23",
+        "aaii_bull": 36.86,
+        "aaii_neutral": 20.48,
+        "aaii_bear": 42.66,
+        "aaii_spread": -5.8
+      },
+      {
+        "date": "2025-10-30",
+        "aaii_bull": 44.03,
+        "aaii_neutral": 19.11,
+        "aaii_bear": 36.86,
+        "aaii_spread": 7.17
+      },
+      {
+        "date": "2025-11-06",
+        "aaii_bull": 37.97,
+        "aaii_neutral": 25.76,
+        "aaii_bear": 36.27,
+        "aaii_spread": 1.69
+      },
+      {
+        "date": "2025-11-13",
+        "aaii_bull": 31.62,
+        "aaii_neutral": 19.24,
+        "aaii_bear": 49.14,
+        "aaii_spread": -17.53
+      },
+      {
+        "date": "2025-11-20",
+        "aaii_bull": 32.58,
+        "aaii_neutral": 23.86,
+        "aaii_bear": 43.56,
+        "aaii_spread": -10.98
+      },
+      {
+        "date": "2025-11-27",
+        "aaii_bull": 32.03,
+        "aaii_neutral": 25.27,
+        "aaii_bear": 42.7,
+        "aaii_spread": -10.68
+      },
+      {
+        "date": "2025-12-04",
+        "aaii_bull": 44.29,
+        "aaii_neutral": 24.91,
+        "aaii_bear": 30.8,
+        "aaii_spread": 13.49
+      },
+      {
+        "date": "2025-12-11",
+        "aaii_bull": 44.59,
+        "aaii_neutral": 24.84,
+        "aaii_bear": 30.57,
+        "aaii_spread": 14.01
+      },
+      {
+        "date": "2025-12-18",
+        "aaii_bull": 44.14,
+        "aaii_neutral": 22.66,
+        "aaii_bear": 33.2,
+        "aaii_spread": 10.94
+      },
+      {
+        "date": "2025-12-25",
+        "aaii_bull": 37.44,
+        "aaii_neutral": 27.75,
+        "aaii_bear": 34.8,
+        "aaii_spread": 2.64
+      },
+      {
+        "date": "2026-01-01",
+        "aaii_bull": 42.04,
+        "aaii_neutral": 30.97,
+        "aaii_bear": 26.99,
+        "aaii_spread": 15.04
+      },
+      {
+        "date": "2026-01-08",
+        "aaii_bull": 42.49,
+        "aaii_neutral": 27.48,
+        "aaii_bear": 30.03,
+        "aaii_spread": 12.46
+      },
+      {
+        "date": "2026-01-15",
+        "aaii_bull": 49.5,
+        "aaii_neutral": 22.26,
+        "aaii_bear": 28.24,
+        "aaii_spread": 21.26
+      },
+      {
+        "date": "2026-01-22",
+        "aaii_bull": 43.17,
+        "aaii_neutral": 24.1,
+        "aaii_bear": 32.73,
+        "aaii_spread": 10.43
+      },
+      {
+        "date": "2026-01-29",
+        "aaii_bull": 44.4,
+        "aaii_neutral": 24.8,
+        "aaii_bear": 30.8,
+        "aaii_spread": 13.6
+      },
+      {
+        "date": "2026-02-05",
+        "aaii_bull": 39.67,
+        "aaii_neutral": 31.33,
+        "aaii_bear": 29.0,
+        "aaii_spread": 10.67
+      },
+      {
+        "date": "2026-02-12",
+        "aaii_bull": 38.52,
+        "aaii_neutral": 23.35,
+        "aaii_bear": 38.13,
+        "aaii_spread": 0.39
+      },
+      {
+        "date": "2026-02-19",
+        "aaii_bull": 34.54,
+        "aaii_neutral": 28.51,
+        "aaii_bear": 36.95,
+        "aaii_spread": -2.41
+      },
+      {
+        "date": "2026-02-26",
+        "aaii_bull": 33.2,
+        "aaii_neutral": 27.05,
+        "aaii_bear": 39.75,
+        "aaii_spread": -6.56
+      },
+      {
+        "date": "2026-03-05",
+        "aaii_bull": 33.06,
+        "aaii_neutral": 31.41,
+        "aaii_bear": 35.54,
+        "aaii_spread": -2.48
+      },
+      {
+        "date": "2026-03-12",
+        "aaii_bull": 31.94,
+        "aaii_neutral": 21.67,
+        "aaii_bear": 46.39,
+        "aaii_spread": -14.45
+      },
+      {
+        "date": "2026-03-19",
+        "aaii_bull": 30.4,
+        "aaii_neutral": 17.6,
+        "aaii_bear": 52.0,
+        "aaii_spread": -21.6
+      },
+      {
+        "date": "2026-03-26",
+        "aaii_bull": 32.1,
+        "aaii_neutral": 18.11,
+        "aaii_bear": 49.79,
+        "aaii_spread": -17.7
+      },
+      {
+        "date": "2026-04-02",
+        "aaii_bull": 33.57,
+        "aaii_neutral": 15.0,
+        "aaii_bear": 51.43,
+        "aaii_spread": -17.86
+      },
+      {
+        "date": "2026-04-09",
+        "aaii_bull": 35.75,
+        "aaii_neutral": 21.27,
+        "aaii_bear": 42.99,
+        "aaii_spread": -7.24
+      },
+      {
+        "date": "2026-04-16",
+        "aaii_bull": 31.73,
+        "aaii_neutral": 25.48,
+        "aaii_bear": 42.79,
+        "aaii_spread": -11.06
+      },
+      {
+        "date": "2026-04-23",
+        "aaii_bull": 46.05,
+        "aaii_neutral": 19.53,
+        "aaii_bear": 34.42,
+        "aaii_spread": 11.63
+      },
+      {
+        "date": "2026-04-30",
+        "aaii_bull": 38.13,
+        "aaii_neutral": 22.18,
+        "aaii_bear": 39.69,
+        "aaii_spread": -1.56
+      },
+      {
+        "date": "2026-05-07",
+        "aaii_bull": 38.31,
+        "aaii_neutral": 28.74,
+        "aaii_bear": 32.95,
+        "aaii_spread": 5.36
+      },
+      {
+        "date": "2026-05-14",
+        "aaii_bull": 39.32,
+        "aaii_neutral": 24.07,
+        "aaii_bear": 36.61,
+        "aaii_spread": 2.71
+      },
+      {
+        "date": "2026-05-21",
+        "aaii_bull": 31.72,
+        "aaii_neutral": 24.67,
+        "aaii_bear": 43.61,
+        "aaii_spread": -11.89
+      },
+      {
+        "date": "2026-05-28",
+        "aaii_bull": 35.56,
+        "aaii_neutral": 22.59,
+        "aaii_bear": 41.85,
+        "aaii_spread": -6.3
+      },
+      {
+        "date": "2026-06-04",
+        "aaii_bull": 36.26,
+        "aaii_neutral": 26.74,
+        "aaii_bear": 37.0,
+        "aaii_spread": -0.73
+      },
+      {
+        "date": "2026-06-11",
+        "aaii_bull": 30.37,
+        "aaii_neutral": 21.96,
+        "aaii_bear": 47.66,
+        "aaii_spread": -17.29
+      },
+      {
+        "date": "2026-06-18",
+        "aaii_bull": 36.57,
+        "aaii_neutral": 24.07,
+        "aaii_bear": 39.35,
+        "aaii_spread": -2.78
+      },
+      {
+        "date": "2026-06-25",
+        "aaii_bull": 44.93,
+        "aaii_neutral": 18.94,
+        "aaii_bear": 36.12,
+        "aaii_spread": 8.81
+      },
+      {
+        "date": "2026-07-02",
+        "aaii_bull": 31.36,
+        "aaii_neutral": 26.36,
+        "aaii_bear": 42.27,
+        "aaii_spread": -10.91
+      },
+      {
+        "date": "2026-07-09",
+        "aaii_bull": 36.28,
+        "aaii_neutral": 26.51,
+        "aaii_bear": 37.21,
+        "aaii_spread": -0.93
+      },
+      {
+        "date": "2026-07-16",
+        "aaii_bull": 44.91,
+        "aaii_neutral": 22.22,
+        "aaii_bear": 32.87,
+        "aaii_spread": 12.04
+      },
+      {
+        "date": "2026-07-23",
+        "aaii_bull": 29.59,
+        "aaii_neutral": 28.06,
+        "aaii_bear": 42.35,
+        "aaii_spread": -12.76
+      },
+      {
+        "date": "2026-07-30",
+        "aaii_bull": 31.02,
+        "aaii_neutral": 26.85,
+        "aaii_bear": 42.13,
+        "aaii_spread": -11.11
+      },
+      {
+        "date": "2026-08-06",
+        "aaii_bull": 37.04,
+        "aaii_neutral": 25.0,
+        "aaii_bear": 37.96,
+        "aaii_spread": -0.93
+      },
+      {
+        "date": "2026-08-13",
+        "aaii_bull": 34.7,
+        "aaii_neutral": 27.4,
+        "aaii_bear": 37.9,
+        "aaii_spread": -3.2
+      },
+      {
+        "date": "2026-08-20",
+        "aaii_bull": 35.47,
+        "aaii_neutral": 24.63,
+        "aaii_bear": 39.9,
+        "aaii_spread": -4.43
+      },
+      {
+        "date": "2026-08-27",
+        "aaii_bull": 32.92,
+        "aaii_neutral": 22.63,
+        "aaii_bear": 44.44,
+        "aaii_spread": -11.52
+      },
+      {
+        "date": "2026-09-03",
+        "aaii_bull": 39.74,
+        "aaii_neutral": 22.71,
+        "aaii_bear": 37.55,
+        "aaii_spread": 2.18
+      },
+      {
+        "date": "2026-09-10",
+        "aaii_bull": 37.95,
+        "aaii_neutral": 22.71,
+        "aaii_bear": 39.34,
+        "aaii_spread": -1.39
+      },
+      {
+        "date": "2026-09-17",
+        "aaii_bull": 28.77,
+        "aaii_neutral": 17.92,
+        "aaii_bear": 53.3,
+        "aaii_spread": -24.53
+      },
+      {
+        "date": "2026-09-24",
+        "aaii_bull": 32.69,
+        "aaii_neutral": 19.23,
+        "aaii_bear": 48.08,
+        "aaii_spread": -15.38
+      },
+      {
+        "date": "2026-10-01",
+        "aaii_bull": 34.65,
+        "aaii_neutral": 18.86,
+        "aaii_bear": 46.49,
+        "aaii_spread": -11.84
+      },
+      {
+        "date": "2026-10-08",
+        "aaii_bull": 40.25,
+        "aaii_neutral": 20.76,
+        "aaii_bear": 38.98,
+        "aaii_spread": 1.27
+      },
+      {
+        "date": "2026-10-15",
+        "aaii_bull": 38.73,
+        "aaii_neutral": 19.65,
+        "aaii_bear": 41.62,
+        "aaii_spread": -2.89
+      },
+      {
+        "date": "2026-10-22",
+        "aaii_bull": 36.87,
+        "aaii_neutral": 17.32,
+        "aaii_bear": 45.81,
+        "aaii_spread": -8.94
+      },
+      {
+        "date": "2026-10-29",
+        "aaii_bull": 37.84,
+        "aaii_neutral": 20.72,
+        "aaii_bear": 41.44,
+        "aaii_spread": -3.6
+      },
+      {
+        "date": "2026-11-05",
+        "aaii_bull": 34.1,
+        "aaii_neutral": 17.51,
+        "aaii_bear": 48.39,
+        "aaii_spread": -14.29
+      },
+      {
+        "date": "2026-11-12",
+        "aaii_bull": 30.77,
+        "aaii_neutral": 17.79,
+        "aaii_bear": 51.44,
+        "aaii_spread": -20.67
+      },
+      {
+        "date": "2026-11-19",
+        "aaii_bull": 33.33,
+        "aaii_neutral": 24.44,
+        "aaii_bear": 42.22,
+        "aaii_spread": -8.89
+      },
+      {
+        "date": "2026-11-26",
+        "aaii_bull": 37.12,
+        "aaii_neutral": 17.47,
+        "aaii_bear": 45.41,
+        "aaii_spread": -8.3
+      },
+      {
+        "date": "2026-12-03",
+        "aaii_bull": 42.74,
+        "aaii_neutral": 22.58,
+        "aaii_bear": 34.68,
+        "aaii_spread": 8.06
+      },
+      {
+        "date": "2026-12-10",
+        "aaii_bull": 41.5,
+        "aaii_neutral": 22.6,
+        "aaii_bear": 35.8,
+        "aaii_spread": 5.7
+      }
+    ]
+  }
+}

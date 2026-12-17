@@ -993,13 +993,172 @@
       color: var(--accent);
     }
 
+    /* Fab Five Regime & Bottom-Picker Panel */
+    .fab5-banner {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: linear-gradient(135deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+      margin-bottom: 16px;
+    }
+    .fab5-banner.is-bull { border-color: rgba(110,231,183,.32); background: linear-gradient(135deg, rgba(16,185,129,.12), rgba(255,255,255,.02)); }
+    .fab5-banner.is-neutral { border-color: rgba(251,191,36,.3); background: linear-gradient(135deg, rgba(245,158,11,.10), rgba(255,255,255,.02)); }
+    .fab5-banner.is-bear { border-color: rgba(248,113,113,.34); background: linear-gradient(135deg, rgba(239,68,68,.12), rgba(255,255,255,.02)); }
+    .fab5-kicker {
+      display: block;
+      font-size: .74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .fab5-regime-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .fab5-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+    }
+    .fab5-pill.is-bull { background: rgba(110,231,183,.18); color: #6ee7b7; border: 1px solid rgba(110,231,183,.45); }
+    .fab5-pill.is-neutral { background: rgba(251,191,36,.16); color: #fbbf24; border: 1px solid rgba(251,191,36,.42); }
+    .fab5-pill.is-bear { background: rgba(248,113,113,.18); color: #f87171; border: 1px solid rgba(248,113,113,.45); }
+    .fab5-pill.is-trigger { background: rgba(56,189,248,.20); color: #7dd3fc; border: 1px solid rgba(125,211,252,.55); }
+    .fab5-pill.is-watch { background: rgba(251,191,36,.18); color: #fcd34d; border: 1px solid rgba(251,191,36,.5); }
+    .fab5-pill.is-inactive { background: rgba(255,255,255,.06); color: var(--muted); border: 1px solid rgba(255,255,255,.14); }
+    .fab5-score {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .fab5-subscore {
+      font-size: .82rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .fab5-alloc, .fab5-overlay-meta {
+      margin: 10px 0 0;
+      font-size: .86rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .fab5-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .fab5-card {
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.025);
+    }
+    .fab5-card.is-bull { border-top: 2px solid #6ee7b7; }
+    .fab5-card.is-neutral { border-top: 2px solid #fbbf24; }
+    .fab5-card.is-bear { border-top: 2px solid #f87171; }
+    .fab5-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .fab5-card-title {
+      margin: 0;
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .fab5-card-wt {
+      font-size: .74rem;
+      color: var(--muted);
+    }
+    .fab5-score-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .fab5-score-badge.is-bull { background: rgba(110,231,183,.16); color: #6ee7b7; }
+    .fab5-score-badge.is-neutral { background: rgba(251,191,36,.15); color: #fbbf24; }
+    .fab5-score-badge.is-bear { background: rgba(248,113,113,.16); color: #f87171; }
+    .fab5-card-primary {
+      margin: 12px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .fab5-card-primary span {
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .fab5-card-metrics {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: .8rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .fab5-card-metrics strong { color: #dbe7fb; font-weight: 600; }
+    .fab5-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 6px 0 10px;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .fab5-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .fab5-swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+    }
+    .fab5-swatch.is-bull { background: rgba(16,185,129,.35); border: 1px solid #6ee7b7; }
+    .fab5-swatch.is-neutral { background: rgba(245,158,11,.28); border: 1px solid #fbbf24; }
+    .fab5-swatch.is-bear { background: rgba(239,68,68,.35); border: 1px solid #f87171; }
+    .fab5-swatch.is-trigger { background: #38bdf8; border: 1px solid #e0f2fe; transform: rotate(45deg); width: 9px; height: 9px; border-radius: 1px; }
+    .fab5-canvas-box { position: relative; height: 320px; width: 100%; }
+    .fab5-triggers-line {
+      margin: 10px 0 0;
+      font-size: .82rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .fab5-triggers-line strong { color: var(--accent); }
+
+    @media (max-width: 1120px) {
+      .fab5-cards { grid-template-columns: 1fr 1fr; }
+    }
     @media (max-width: 900px) {
       .rates-stats, .rates-tables { grid-template-columns: 1fr 1fr; }
+      .fab5-banner { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .wrap { padding: 18px 0 44px; }
       section { padding: 16px; border-radius: 20px; margin-top: 20px; }
-      .rates-stats, .rates-tables { grid-template-columns: 1fr; }
+      .rates-stats, .rates-tables, .fab5-cards { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1032,6 +1191,7 @@
           <a href="#calendar">6. Economic Calendar</a>
           <a href="#funding">7. Funding</a>
           <a href="#sctr">8. SCTR leaders</a>
+          <a href="#fab5">9. Fab Five</a>
         </nav>
       </div>
     </div>
@@ -1198,6 +1358,13 @@
       <!-- SCTR:START -->
 <p class="rates-asof">Rankings date 16 Dec 2026, 6:16 PM. Scraped 2026-12-17 09:56:37 Asia/Shanghai. Large cap 34. Mid cap 48. Finviz 40.</p><div class="tv-block"><div class="tv-head"><span>Merged TradingView line</span><button type="button" class="copy-btn" data-copy-target="tv-merged">Copy</button></div><pre id="tv-merged" class="tv-line">NASDAQ:MRNA,NYSE:GKOS,NASDAQ:ZS,NASDAQ:INSM,NASDAQ:GMAB,NASDAQ:PANW,NASDAQ:KYMR,NASDAQ:OKTA,NYSE:SN,NASDAQ:CHYM,NASDAQ:SAIL,NYSE:CRL,NASDAQ:DOCU,NASDAQ:LSCC,NYSE:PAYC,NASDAQ:REGN,NASDAQ:BIIB,NYSE:P,NYSE:RBLX,NYSE:BAH,NYSE:NET,NASDAQ:ONC,NYSE:PCOR,NASDAQ:PTC,NASDAQ:SHOP,NYSE:RBRK,NYSE:THC,NYSE:RVTY,NASDAQ:MANH,NASDAQ:BBIO,NYSE:IQV,NYSE:U,NASDAQ:ICLR,NYSE:LH,NASDAQ:NTSK,NASDAQ:KOD,NASDAQ:CDNA,NASDAQ:XERS,NASDAQ:XNCR,NASDAQ:VRDN,NASDAQ:AMPL,NASDAQ:APPN,NASDAQ:MBX,NYSE:S,NASDAQ:AMLX,NASDAQ:BRZE,NASDAQ:TXG,NYSE:ANF,NASDAQ:AZTA,NASDAQ:ALKS,NYSE:VIA,NASDAQ:ATRC,NASDAQ:TENB,NASDAQ:SMMT,NASDAQ:ORKA,NASDAQ:QLYS,NYSE:ARDT,NASDAQ:GCT,NASDAQ:KNSA,NASDAQ:ADPT,NYSE:FIGS,NASDAQ:PRCH,NASDAQ:RLAY,NASDAQ:CRTO,NASDAQ:MGNI,NASDAQ:PLSE,NASDAQ:AVPT,NASDAQ:SGRY,NYSE:HNGE,NYSE:HAE,NASDAQ:PVLA,NYSE:BILL,NASDAQ:AXGN,NASDAQ:SEPN,NASDAQ:LIND,NASDAQ:NAVN,NASDAQ:ABCL,NYSE:BHC,NYSE:BB,NYSE:BOX,NYSE:ZETA,NASDAQ:VCEL,NYSE:V,NYSE:MA,NASDAQ:CSCO,NYSE:PG,NYSE:TMO,NYSE:ANET,NASDAQ:AMGN,NYSE:DIS,NYSE:VZ,NYSE:WELL,NYSE:DHR,NYSE:IBN,NASDAQ:SNY,NYSE:SPOT,NASDAQ:ADP,NYSE:MCK,NASDAQ:CME,NASDAQ:ABNB,NASDAQ:EQIX,NYSE:MRSH,NYSE:ICE,NYSE:AMT,NYSE:MSI,NYSE:RELX,NYSE:AJG,NYSE:TAK,NYSE:COR,NYSE:LNG,NYSE:EW,NYSE:CAH,NASDAQ:NDAQ,NYSE:PSA,NYSE:BDX,NYSE:DEO,NASDAQ:IDXX,NYSE:A,NASDAQ:CCEP</pre></div><h3>Large cap SCTR above 96</h3><div class="rates-table-wrap"><table class="rates-table"><thead><tr><th>Symbol</th><th>SCTR</th><th>Name</th><th>Sector / industry</th></tr></thead><tbody><tr><td>NASDAQ:MRNA</td><td>99.9</td><td>Moderna Inc.</td><td>Health Care / Pharmaceuticals</td></tr><tr><td>NYSE:GKOS</td><td>99.7</td><td>Glaukos Corp.</td><td>Health Care / Medical Equipment</td></tr><tr><td>NASDAQ:ZS</td><td>99.6</td><td>Zscaler, Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:INSM</td><td>99.5</td><td>Insmed Inc.</td><td>Health Care / Biotechnology</td></tr><tr><td>NASDAQ:GMAB</td><td>99.4</td><td>Genmab A/S</td><td>Health Care / Biotechnology</td></tr><tr><td>NASDAQ:PANW</td><td>99.3</td><td>Palo Alto Networks Inc.</td><td>Technology / Telecom Equipment</td></tr><tr><td>NASDAQ:KYMR</td><td>99.2</td><td>Kymera Therapeutics Inc.</td><td>Health Care / Biotechnology</td></tr><tr><td>NASDAQ:OKTA</td><td>99.1</td><td>Okta, Inc.</td><td>Technology / Software</td></tr><tr><td>NYSE:SN</td><td>99.0</td><td>SharkNinja Inc.</td><td>Consumer Discretionary / Durable Household Products</td></tr><tr><td>NASDAQ:CHYM</td><td>98.8</td><td>Chime Financial Inc.</td><td>Financial / Consumer Finance</td></tr><tr><td>NASDAQ:SAIL</td><td>98.7</td><td>Sailpoint Inc.</td><td>Technology / Software</td></tr><tr><td>NYSE:CRL</td><td>98.6</td><td>Charles River Laboratorie</td><td>Health Care / Biotechnology</td></tr><tr><td>NASDAQ:DOCU</td><td>98.5</td><td>Docusign, Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:LSCC</td><td>98.4</td><td>Lattice Semiconductor Corp.</td><td>Technology / Semiconductors</td></tr><tr><td>NYSE:PAYC</td><td>98.3</td><td>Paycom Software, Inc.</td><td>Industrial / Business Support Services</td></tr><tr><td>NASDAQ:REGN</td><td>98.2</td><td>Regeneron Pharmaceuticals, Inc.</td><td>Health Care / Biotechnology</td></tr><tr><td>NASDAQ:BIIB</td><td>98.1</td><td>Biogen Inc.</td><td>Health Care / Biotechnology</td></tr><tr><td>NYSE:P</td><td>97.9</td><td>Everpure Inc.</td><td>Technology / Computer Hardware</td></tr><tr><td>NYSE:RBLX</td><td>97.8</td><td>Roblox Corporation</td><td>Communication Services / Entertainment</td></tr><tr><td>NYSE:BAH</td><td>97.7</td><td>Booz Allen Hamilton Holding Corp.</td><td>Industrial / Business Support Services</td></tr><tr><td>NYSE:NET</td><td>97.6</td><td>Cloudflare Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:ONC</td><td>97.5</td><td>BeOne Medicines Ltd.</td><td>Health Care / Biotechnology</td></tr><tr><td>NYSE:PCOR</td><td>97.4</td><td>Procore Technologies Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:PTC</td><td>97.3</td><td>PTC, Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:SHOP</td><td>97.2</td><td>Shopify, Inc.</td><td>Technology / Software</td></tr><tr><td>NYSE:RBRK</td><td>97.0</td><td>Rubrik Inc.</td><td>Technology / Computer Services</td></tr><tr><td>NYSE:THC</td><td>96.9</td><td>Tenet Healthcare Corp.</td><td>Health Care / Health Care Providers</td></tr><tr><td>NYSE:RVTY</td><td>96.8</td><td>Revvity Inc.</td><td>Health Care / Medical Supplies</td></tr><tr><td>NASDAQ:MANH</td><td>96.7</td><td>Manhattan Associates, Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:BBIO</td><td>96.6</td><td>BridgeBio Pharma Inc.</td><td>Health Care / Biotechnology</td></tr><tr><td>NYSE:IQV</td><td>96.5</td><td>Iqvia Holdings, Inc.</td><td>Health Care / Health Care Providers</td></tr><tr><td>NYSE:U</td><td>96.4</td><td>Unity Software Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:ICLR</td><td>96.3</td><td>ICON PLC</td><td>Health Care / Health Care Providers</td></tr><tr><td>NYSE:LH</td><td>96.1</td><td>Labcorp Holdings Inc.</td><td>Health Care / Health Care Providers</td></tr></tbody></table></div><h3>Mid cap SCTR above 96</h3><div class="rates-table-wrap"><table class="rates-table"><thead><tr><th>Symbol</th><th>SCTR</th><th>Name</th><th>Sector / industry</th></tr></thead><tbody><tr><td>NASDAQ:NTSK</td><td>99.9</td><td>Netskope Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:KOD</td><td>99.8</td><td>Kodiak Sciences Inc.</td><td>Health Care / Biotechnology</td></tr><tr><td>NASDAQ:CDNA</td><td>99.7</td><td>CareDx Inc.</td><td>Health Care / Health Care Providers</td></tr><tr><td>NASDAQ:XERS</td><td>99.6</td><td>Xeris Pharmaceuticals Inc.</td><td>Health Care / Pharmaceuticals</td></tr><tr><td>NASDAQ:XNCR</td><td>99.5</td><td>Xencor, Inc.</td><td>Health Care / Biotechnology</td></tr><tr><td>NASDAQ:VRDN</td><td>99.5</td><td>Viridian Therapeutics, Inc.</td><td>Health Care / Biotechnology</td></tr><tr><td>NASDAQ:AMPL</td><td>99.4</td><td>Amplitude Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:APPN</td><td>99.3</td><td>Appian Corp</td><td>Technology / Software</td></tr><tr><td>NASDAQ:MBX</td><td>99.2</td><td>MBX Biosciences Inc.</td><td>Health Care / Biotechnology</td></tr><tr><td>NYSE:S</td><td>99.1</td><td>SentinelOne Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:AMLX</td><td>99.1</td><td>Amylyx Pharmaceuticals Inc.</td><td>Health Care / Pharmaceuticals</td></tr><tr><td>NASDAQ:BRZE</td><td>99.0</td><td>Braze Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:TXG</td><td>98.9</td><td>10x Genomics Inc.</td><td>Health Care / Medical Equipment</td></tr><tr><td>NYSE:ANF</td><td>98.8</td><td>Abercrombie &amp; Fitch Co.</td><td>Consumer Discretionary / Apparel Retailers</td></tr><tr><td>NASDAQ:AZTA</td><td>98.7</td><td>Azenta, Inc.</td><td>Health Care / Medical Supplies</td></tr><tr><td>NASDAQ:ALKS</td><td>98.7</td><td>Alkermes, Inc.</td><td>Health Care / Pharmaceuticals</td></tr><tr><td>NYSE:VIA</td><td>98.6</td><td>Via Transportation Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:ATRC</td><td>98.5</td><td>AtriCure Inc.</td><td>Health Care / Medical Equipment</td></tr><tr><td>NASDAQ:TENB</td><td>98.4</td><td>Tenable Holdings, Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:SMMT</td><td>98.3</td><td>Summit Therapeutics PLC</td><td>Health Care / Pharmaceuticals</td></tr><tr><td>NASDAQ:ORKA</td><td>98.3</td><td>Oruka Therapeutics, Inc.</td><td>Health Care / Pharmaceuticals</td></tr><tr><td>NASDAQ:QLYS</td><td>98.2</td><td>Qualys, Inc.</td><td>Technology / Software</td></tr><tr><td>NYSE:ARDT</td><td>98.1</td><td>Ardent Health Partners Inc.</td><td>Health Care / Health Care Providers</td></tr><tr><td>NASDAQ:GCT</td><td>98.0</td><td>GigaCloud Technology Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:KNSA</td><td>97.9</td><td>Kiniksa Pharmaceuticals, Ltd</td><td>Health Care / Pharmaceuticals</td></tr><tr><td>NASDAQ:ADPT</td><td>97.9</td><td>Adaptive Biotechnologies Corp.</td><td>Health Care / Biotechnology</td></tr><tr><td>NYSE:FIGS</td><td>97.8</td><td>Figs Inc.</td><td>Consumer Discretionary / Apparel Retailers</td></tr><tr><td>NASDAQ:PRCH</td><td>97.7</td><td>Porch.com, Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:RLAY</td><td>97.6</td><td>Relay Therapeutics Inc.</td><td>Health Care / Biotechnology</td></tr><tr><td>NASDAQ:CRTO</td><td>97.5</td><td>Criteo SA</td><td>Communication Services / Media Agencies</td></tr><tr><td>NASDAQ:MGNI</td><td>97.5</td><td>Magnite, Inc</td><td>Technology / Software</td></tr><tr><td>NASDAQ:PLSE</td><td>97.4</td><td>Pulse Biosciences, Inc.</td><td>Health Care / Medical Equipment</td></tr><tr><td>NASDAQ:AVPT</td><td>97.3</td><td>AvePoint Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:SGRY</td><td>97.2</td><td>Surgery Partners, Inc.</td><td>Health Care / Health Care Providers</td></tr><tr><td>NYSE:HNGE</td><td>97.1</td><td>Hinge Health Inc.</td><td>Technology / Software</td></tr><tr><td>NYSE:HAE</td><td>97.1</td><td>Haemonetics Corp.</td><td>Health Care / Medical Supplies</td></tr><tr><td>NASDAQ:PVLA</td><td>97.0</td><td>Palvella Therapeutics Inc.</td><td>Health Care / Biotechnology</td></tr><tr><td>NYSE:BILL</td><td>96.9</td><td>Bill.com Holdings Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:AXGN</td><td>96.8</td><td>Axogen, Inc.</td><td>Health Care / Medical Supplies</td></tr><tr><td>NASDAQ:SEPN</td><td>96.7</td><td>Septerna Inc.</td><td>Health Care / Pharmaceuticals</td></tr><tr><td>NASDAQ:LIND</td><td>96.7</td><td>Lindblad Expeditions Holdings Inc.</td><td>Consumer Discretionary / Recreational Services</td></tr><tr><td>NASDAQ:NAVN</td><td>96.6</td><td>Navan Inc.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:ABCL</td><td>96.5</td><td>AbCellera Biologics Inc.</td><td>Health Care / Biotechnology</td></tr><tr><td>NYSE:BHC</td><td>96.4</td><td>Bausch Health Cos. Inc.</td><td>Health Care / Pharmaceuticals</td></tr><tr><td>NYSE:BB</td><td>96.3</td><td>BlackBerry Ltd.</td><td>Technology / Telecom Equipment</td></tr><tr><td>NYSE:BOX</td><td>96.3</td><td>Box, Inc.</td><td>Technology / Software</td></tr><tr><td>NYSE:ZETA</td><td>96.2</td><td>Zeta Global Holdings Corp.</td><td>Technology / Software</td></tr><tr><td>NASDAQ:VCEL</td><td>96.1</td><td>Vericel Corp.</td><td>Health Care / Biotechnology</td></tr></tbody></table></div><h3>Themes</h3><p class="news-source">Sectors: Health Care (41), Technology (32), Consumer Discretionary (4), Communication Services (2), Industrial (2), Financial (1)</p><p class="news-source">Industries: Software (27), Biotechnology (17), Pharmaceuticals (9), Health Care Providers (7), Medical Equipment (4), Medical Supplies (4), Apparel Retailers (2), Business Support Services (2)</p><h3>Finviz top 40</h3><div class="rates-table-wrap"><table class="rates-table"><thead><tr><th>Ticker</th><th>Company</th></tr></thead><tbody><tr><td>V</td><td>Visa Inc. Class A</td></tr><tr><td>MA</td><td>Mastercard Incorporated Class A</td></tr><tr><td>CSCO</td><td>Cisco Systems, Inc.</td></tr><tr><td>PG</td><td>Procter &amp; Gamble Company</td></tr><tr><td>PANW</td><td>Palo Alto Networks, Inc.</td></tr><tr><td>TMO</td><td>Thermo Fisher Scientific Inc.</td></tr><tr><td>ANET</td><td>Arista Networks Inc</td></tr><tr><td>AMGN</td><td>Amgen Inc.</td></tr><tr><td>SHOP</td><td>Shopify, Inc. Class A</td></tr><tr><td>DIS</td><td>Walt Disney Company</td></tr><tr><td>VZ</td><td>Verizon Communications Inc.</td></tr><tr><td>WELL</td><td>Welltower Inc.</td></tr><tr><td>DHR</td><td>Danaher Corporation</td></tr><tr><td>IBN</td><td>ICICI Bank Limited Sponsored ADR</td></tr><tr><td>SNY</td><td>Sanofi SA Sponsored ADR</td></tr><tr><td>SPOT</td><td>Spotify Technology SA</td></tr><tr><td>ADP</td><td>Automatic Data Processing, Inc.</td></tr><tr><td>MCK</td><td>McKesson Corporation</td></tr><tr><td>CME</td><td>CME Group Inc. Class A</td></tr><tr><td>ABNB</td><td>Airbnb, Inc. Class A</td></tr><tr><td>REGN</td><td>Regeneron Pharmaceuticals, Inc.</td></tr><tr><td>EQIX</td><td>Equinix, Inc.</td></tr><tr><td>MRSH</td><td>Marsh &amp; McLennan Companies, Inc.</td></tr><tr><td>ICE</td><td>Intercontinental Exchange, Inc.</td></tr><tr><td>AMT</td><td>American Tower Corporation</td></tr><tr><td>MSI</td><td>Motorola Solutions, Inc.</td></tr><tr><td>RELX</td><td>RELX PLC Sponsored ADR</td></tr><tr><td>AJG</td><td>Arthur J. Gallagher &amp; Co.</td></tr><tr><td>TAK</td><td>Takeda Pharmaceutical Co. Ltd. Sponsored ADR</td></tr><tr><td>COR</td><td>Cencora, Inc.</td></tr><tr><td>LNG</td><td>Cheniere Energy, Inc.</td></tr><tr><td>EW</td><td>Edwards Lifesciences Corporation</td></tr><tr><td>CAH</td><td>Cardinal Health, Inc.</td></tr><tr><td>NDAQ</td><td>Nasdaq, Inc.</td></tr><tr><td>PSA</td><td>Public Storage</td></tr><tr><td>BDX</td><td>Becton, Dickinson and Company</td></tr><tr><td>DEO</td><td>Diageo plc Sponsored ADR</td></tr><tr><td>IDXX</td><td>IDEXX Laboratories, Inc.</td></tr><tr><td>A</td><td>Agilent Technologies, Inc.</td></tr><tr><td>CCEP</td><td>Coca-Cola Europacific Partners plc</td></tr></tbody></table></div><h3>Separate TradingView lines</h3><div class="tv-block"><div class="tv-head"><span>Large cap</span><button type="button" class="copy-btn" data-copy-target="tv-large">Copy</button></div><pre id="tv-large" class="tv-line">NASDAQ:MRNA,NYSE:GKOS,NASDAQ:ZS,NASDAQ:INSM,NASDAQ:GMAB,NASDAQ:PANW,NASDAQ:KYMR,NASDAQ:OKTA,NYSE:SN,NASDAQ:CHYM,NASDAQ:SAIL,NYSE:CRL,NASDAQ:DOCU,NASDAQ:LSCC,NYSE:PAYC,NASDAQ:REGN,NASDAQ:BIIB,NYSE:P,NYSE:RBLX,NYSE:BAH,NYSE:NET,NASDAQ:ONC,NYSE:PCOR,NASDAQ:PTC,NASDAQ:SHOP,NYSE:RBRK,NYSE:THC,NYSE:RVTY,NASDAQ:MANH,NASDAQ:BBIO,NYSE:IQV,NYSE:U,NASDAQ:ICLR,NYSE:LH</pre></div><div class="tv-block"><div class="tv-head"><span>Mid cap</span><button type="button" class="copy-btn" data-copy-target="tv-mid">Copy</button></div><pre id="tv-mid" class="tv-line">NASDAQ:NTSK,NASDAQ:KOD,NASDAQ:CDNA,NASDAQ:XERS,NASDAQ:XNCR,NASDAQ:VRDN,NASDAQ:AMPL,NASDAQ:APPN,NASDAQ:MBX,NYSE:S,NASDAQ:AMLX,NASDAQ:BRZE,NASDAQ:TXG,NYSE:ANF,NASDAQ:AZTA,NASDAQ:ALKS,NYSE:VIA,NASDAQ:ATRC,NASDAQ:TENB,NASDAQ:SMMT,NASDAQ:ORKA,NASDAQ:QLYS,NYSE:ARDT,NASDAQ:GCT,NASDAQ:KNSA,NASDAQ:ADPT,NYSE:FIGS,NASDAQ:PRCH,NASDAQ:RLAY,NASDAQ:CRTO,NASDAQ:MGNI,NASDAQ:PLSE,NASDAQ:AVPT,NASDAQ:SGRY,NYSE:HNGE,NYSE:HAE,NASDAQ:PVLA,NYSE:BILL,NASDAQ:AXGN,NASDAQ:SEPN,NASDAQ:LIND,NASDAQ:NAVN,NASDAQ:ABCL,NYSE:BHC,NYSE:BB,NYSE:BOX,NYSE:ZETA,NASDAQ:VCEL</pre></div>
       <!-- SCTR:END -->
+    </section>
+
+    <section id="fab5">
+      <div class="section-head"><div><h2>9. Fab Five Regime &amp; Bottom-Picker</h2><p>Two-layer macro trend proxy (Tape 40%, AAII/VIX Sentiment 20%, Credit/Rates Monetary 20%, Combo 20%) paired with a daily Credit Peak + Breadth Thrust bottom-picking overlay.</p></div></div>
+      <!-- FAB5:START -->
+<p class="rates-asof">US session 2026-12-16. Updated 2026-12-17 16:51 HKT · Sources: Yahoo Finance, FRED DGS10 (2026-12-15), FRED BAMLH0A0HYM2 (HY OAS) (2026-12-15), AAII Survey (sentiment.xls) (2026-12-10).</p><div class="fab5-banner is-bear"><div class="fab5-banner-main"><span class="fab5-kicker">Core Regime (Friday Eval)</span><div class="fab5-regime-row"><span class="fab5-pill is-bear">BEARISH</span><span class="fab5-score">−3 / +5</span><span class="fab5-subscore">Daily snapshot: −3 / +5</span></div><p class="fab5-alloc">Target Exposure: <strong>0% SPY / 100% T-Bills (Defensive)</strong></p></div><div class="fab5-banner-overlay"><span class="fab5-kicker">Bottom-Picker Overlay (Daily)</span><div class="fab5-regime-row"><span class="fab5-pill is-inactive">INACTIVE</span></div><p class="fab5-overlay-meta">Credit Peak (&lt;20d SMA): <strong>NO</strong> · Breadth Thrust: <strong>NO</strong> (2/11 sectors &gt; 20d SMA)</p></div></div><div class="fab5-cards"><article class="fab5-card is-bear"><div class="fab5-card-top"><div><p class="fab5-card-title">Tape</p><span class="fab5-card-wt">40% weight</span></div><span class="fab5-score-badge is-bear">−1 / +2</span></div><p class="fab5-card-primary">SPY $696.15 <span>(−5.1% vs 200d)</span></p><ul class="fab5-card-metrics"><li>50d / 200d SMA: <strong>$744.09</strong> / <strong>$733.47</strong></li><li>Sector Breadth &gt;200d: <strong>3/11 (27%)</strong> (Bull ≥60%, Bear ≤40%)</li><li>RSP/SPY Ratio: <strong>0.3002</strong> (above 200d SMA)</li></ul></article><article class="fab5-card is-neutral"><div class="fab5-card-top"><div><p class="fab5-card-title">Sentiment (Contrarian)</p><span class="fab5-card-wt">20% weight</span></div><span class="fab5-score-badge is-neutral">0 / +1</span></div><p class="fab5-card-primary">AAII +5.7 pp <span>· VIX/VIX3M 0.97</span></p><ul class="fab5-card-metrics"><li>AAII Bull / Bear: <strong>41.5%</strong> / <strong>35.8%</strong> (2026-12-10)</li><li>Panic (+1) trigger: AAII &lt; <strong>−20 pp</strong> or VIX/VIX3M &gt; <strong>1.05</strong></li><li>VIX / VIX3M: <strong>23.77</strong> / <strong>24.51</strong></li></ul></article><article class="fab5-card is-bear"><div class="fab5-card-top"><div><p class="fab5-card-title">Monetary</p><span class="fab5-card-wt">20% weight</span></div><span class="fab5-score-badge is-bear">−1 / +1</span></div><p class="fab5-card-primary">HY OAS 3.91% <span>(+30.9% vs 200d)</span></p><ul class="fab5-card-metrics"><li>Credit 200d / 20d SMA: <strong>2.99%</strong> / <strong>3.66%</strong></li><li>10Y Yield (DGS10): <strong>4.84%</strong> (+0.16 pp vs 200d 4.68%)</li><li>Stress trigger: Spread &gt; <strong>+15%</strong> above 200d SMA</li></ul></article><article class="fab5-card is-bear"><div class="fab5-card-top"><div><p class="fab5-card-title">Combo</p><span class="fab5-card-wt">20% weight</span></div><span class="fab5-score-badge is-bear">−1 / +1</span></div><p class="fab5-card-primary">12M vs T-Bill −0.9%</p><ul class="fab5-card-metrics"><li>SPY vs 10M SMA (210d): <strong>−4.8%</strong></li><li>SPY 12M Return: <strong>+3.4%</strong></li><li>3M T-Bill (^IRX): <strong>4.28%</strong></li></ul></article></div><figure class="rates-chart fab5-chart-wrap"><figcaption>SPY Price with Fab Five Regime Bands &amp; Bottom-Picker Triggers (Trailing 2 Years)</figcaption><div class="fab5-legend"><span><i class="fab5-swatch is-bull"></i>Bullish (≥ +1.5)</span><span><i class="fab5-swatch is-neutral"></i>Neutral (−1.5 to +1.5)</span><span><i class="fab5-swatch is-bear"></i>Bearish (&lt; −1.5)</span><span><i class="fab5-swatch is-trigger"></i>50% Early Re-entry Trigger</span></div><div class="fab5-canvas-box"><canvas id="fab5Chart" aria-label="SPY price with Fab Five regime bands"></canvas></div><p class="fab5-triggers-line"><strong>Recent Bottom-Picker Triggers (2Y):</strong> 2025-04-24 (SPY $537.77, HY 3.73%)</p><p class="rates-note">Core Fab Five scores are evaluated on Friday closes (−5 to +5); the Bottom-Picker overlay monitors daily Credit Peak (&lt;20d SMA) + Breadth Thrust during Bearish regimes. JSON feed: <a href="data/fab5_latest.json">data/fab5_latest.json</a>.</p><script type="application/json" id="fab5-data">{"history":[{"date":"2024-12-20","spy":579.76,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2024-12-27","spy":583.55,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-01-03","spy":580.54,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-01-10","spy":569.31,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-01-17","spy":586.07,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-01-24","spy":596.26,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-01-31","spy":590.22,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-02-07","spy":589.19,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-02-14","spy":597.95,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-02-21","spy":588.38,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-02-28","spy":582.73,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":0,"combo":1},{"date":"2025-03-07","spy":564.82,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":0,"combo":1},{"date":"2025-03-14","spy":551.97,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-03-21","spy":554.78,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-03-28","spy":546.59,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-04-04","spy":497.04,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"CAPITULATION WATCH","allocationPct":0,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":-1},{"date":"2025-04-11","spy":525.23,"score":-1,"dailyScore":-1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-04-17","spy":517.82,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"CAPITULATION WATCH","allocationPct":0,"isTrigger":false,"tape":-2,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-04-24","spy":537.77,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"RE-ENTRY TRIGGERED","allocationPct":50,"isTrigger":true,"tape":-2,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-04-25","spy":541.66,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"RE-ENTRY TRIGGERED","allocationPct":50,"isTrigger":false,"tape":-2,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-05-02","spy":557.51,"score":-1,"dailyScore":-1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-05-09","spy":555.13,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"INACTIVE","allocationPct":0,"isTrigger":false,"tape":-2,"sentiment":1,"monetary":-1,"combo":0},{"date":"2025-05-16","spy":584.5,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2025-05-23","spy":569.66,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2025-05-30","spy":579.77,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2025-06-06","spy":589.36,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2025-06-13","spy":587.26,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2025-06-20","spy":586.31,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2025-06-27","spy":606.66,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-07-03","spy":616.95,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-07-11","spy":615.26,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-07-18","spy":619.16,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-07-25","spy":628.56,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-08-01","spy":613.38,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-08-08","spy":628.64,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-08-15","spy":634.81,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-08-22","spy":636.66,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-08-29","spy":636.4,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-09-05","spy":638.56,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-09-12","spy":648.59,"score":5,"dailyScore":5,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":1,"combo":1},{"date":"2025-09-19","spy":656.62,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-09-26","spy":654.76,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-10-03","spy":662.07,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-10-10","spy":646.05,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-10-17","spy":657.3,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-10-24","spy":670.02,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-10-31","spy":674.78,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-11-07","spy":663.81,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-11-14","spy":664.76,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-11-21","spy":652.0,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2025-11-28","spy":676.1,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-12-05","spy":678.37,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-12-12","spy":674.48,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-12-19","spy":675.32,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2025-12-26","spy":684.96,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2026-01-02","spy":677.88,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2026-01-09","spy":688.69,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2026-01-16","spy":686.3,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-01-23","spy":683.89,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-01-30","spy":686.61,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-02-06","spy":685.27,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2026-02-13","spy":676.47,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2026-02-20","spy":684.09,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":1,"combo":1},{"date":"2026-02-27","spy":680.67,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-03-06","spy":667.17,"score":4,"dailyScore":4,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":0,"combo":1},{"date":"2026-03-13","spy":657.16,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-03-20","spy":645.3,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":1,"monetary":-1,"combo":0},{"date":"2026-03-27","spy":630.89,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":1,"monetary":-1,"combo":0},{"date":"2026-04-02","spy":652.52,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":0},{"date":"2026-04-10","spy":676.04,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-04-17","spy":706.56,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-04-24","spy":710.34,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-05-01","spy":717.02,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-05-08","spy":733.9,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-05-15","spy":735.44,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-05-22","spy":741.88,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-05-29","spy":752.67,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-06-05","spy":733.83,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-06-12","spy":738.01,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-06-18","spy":744.89,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-06-26","spy":727.18,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-07-02","spy":742.94,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-07-10","spy":753.08,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-07-17","spy":741.45,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-07-24","spy":737.1,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-07-31","spy":745.18,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-08-07","spy":771.34,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-08-14","spy":774.42,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-08-21","spy":763.82,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-08-28","spy":767.44,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-09-04","spy":768.28,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-09-11","spy":762.4,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":0,"combo":1},{"date":"2026-09-18","spy":761.69,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":1,"monetary":0,"combo":1},{"date":"2026-09-25","spy":771.35,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-10-02","spy":769.64,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-10-09","spy":778.57,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":0,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-10-16","spy":763.25,"score":1,"dailyScore":1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-10-23","spy":759.97,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-10-30","spy":755.72,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-11-06","spy":735.29,"score":2,"dailyScore":2,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":0,"monetary":-1,"combo":1},{"date":"2026-11-13","spy":754.37,"score":3,"dailyScore":3,"regime":"BULLISH","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":2,"sentiment":1,"monetary":-1,"combo":1},{"date":"2026-11-20","spy":689.81,"score":-1,"dailyScore":-1,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":-1,"sentiment":1,"monetary":-1,"combo":0},{"date":"2026-11-27","spy":728.32,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":0},{"date":"2026-12-04","spy":728.08,"score":0,"dailyScore":0,"regime":"NEUTRAL","bpState":"INACTIVE","allocationPct":100,"isTrigger":false,"tape":1,"sentiment":0,"monetary":-1,"combo":0},{"date":"2026-12-11","spy":705.29,"score":-2,"dailyScore":-2,"regime":"BEARISH","bpState":"INACTIVE","allocationPct":0,"isTrigger":false,"tape":0,"sentiment":0,"monetary":-1,"combo":-1},{"date":"2026-12-16","spy":696.15,"score":-3,"dailyScore":-3,"regime":"BEARISH","bpState":"INACTIVE","allocationPct":0,"isTrigger":false,"tape":-1,"sentiment":0,"monetary":-1,"combo":-1}],"recentTriggers":[{"date":"2025-04-24","spy":537.77,"score":-2,"hyOas":3.73,"secPct20":81.8,"aaiiSpread":-33.6,"vixRatio":1.0}]}</script></figure>
+      <!-- FAB5:END -->
     </section>
   </main>
 
@@ -1776,9 +1943,129 @@
       }).catch(() => {});
     });
 
+    function renderFab5Chart() {
+      const dataEl = document.getElementById('fab5-data');
+      const canvas = document.getElementById('fab5Chart');
+      if (!dataEl || !canvas || typeof Chart === 'undefined') return;
+      let payload;
+      try {
+        payload = JSON.parse(dataEl.textContent);
+      } catch (err) {
+        console.warn('Fab Five payload parse error:', err);
+        return;
+      }
+      const history = Array.isArray(payload.history) ? payload.history : [];
+      if (!history.length) return;
+
+      const labels = history.map((d) => d.date);
+      const spySeries = history.map((d) => d.spy);
+      const triggerSeries = history.map((d) => (d.isTrigger ? d.spy : null));
+
+      const regimeBandPlugin = {
+        id: 'fab5RegimeBands',
+        beforeDatasetsDraw(chart) {
+          const { ctx, chartArea, scales } = chart;
+          if (!chartArea || !scales.x) return;
+          const { top, bottom, left, right } = chartArea;
+          const xScale = scales.x;
+          const colors = {
+            BULLISH: 'rgba(16, 185, 129, 0.11)',
+            NEUTRAL: 'rgba(245, 158, 11, 0.09)',
+            BEARISH: 'rgba(239, 68, 68, 0.14)',
+          };
+          ctx.save();
+          for (let i = 0; i < history.length; i += 1) {
+            const xCurr = xScale.getPixelForValue(i);
+            const xPrev = i > 0 ? xScale.getPixelForValue(i - 1) : xCurr;
+            const xNext = i < history.length - 1 ? xScale.getPixelForValue(i + 1) : xCurr;
+            const x0 = i === 0 ? left : (xPrev + xCurr) / 2;
+            const x1 = i === history.length - 1 ? right : (xCurr + xNext) / 2;
+            ctx.fillStyle = colors[history[i].regime] || colors.NEUTRAL;
+            ctx.fillRect(x0, top, Math.max(1, x1 - x0), bottom - top);
+          }
+          ctx.restore();
+        }
+      };
+
+      new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        plugins: [regimeBandPlugin],
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'SPY',
+              data: spySeries,
+              borderColor: '#e8eefc',
+              backgroundColor: 'rgba(232, 238, 252, 0.08)',
+              borderWidth: 2,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              tension: 0.15,
+              fill: false,
+            },
+            {
+              label: 'Bottom-Picker Trigger (50% SPY)',
+              data: triggerSeries,
+              borderColor: '#e0f2fe',
+              backgroundColor: '#38bdf8',
+              pointStyle: 'rectRot',
+              pointRadius: 7,
+              pointHoverRadius: 9,
+              borderWidth: 2,
+              showLine: false,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.95)',
+              titleColor: '#e8eefc',
+              bodyColor: '#cbd5e1',
+              borderColor: 'rgba(125, 211, 252, 0.35)',
+              borderWidth: 1,
+              callbacks: {
+                afterBody(items) {
+                  if (!items.length) return '';
+                  const pt = history[items[0].dataIndex];
+                  if (!pt) return '';
+                  const sign = (v) => (v > 0 ? `+${v}` : `${v}`);
+                  return [
+                    `Regime: ${pt.regime} (Score ${sign(pt.score)} / +5)`,
+                    `Components: Tape ${sign(pt.tape)} · Sent ${sign(pt.sentiment)} · Mon ${sign(pt.monetary)} · Combo ${sign(pt.combo)}`,
+                    `Overlay: ${pt.bpState} · Target: ${pt.allocationPct}% SPY`,
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: '#9cafc9', maxTicksLimit: 10, font: { size: 11 } },
+              grid: { color: 'rgba(255,255,255,.05)' }
+            },
+            y: {
+              ticks: {
+                color: '#9cafc9',
+                font: { size: 11 },
+                callback: (v) => `$${v}`
+              },
+              grid: { color: 'rgba(255,255,255,.06)' }
+            }
+          }
+        }
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       enhanceSctrSection();
       loadScanHistory();
+      renderFab5Chart();
     });
   </script>
 </body>

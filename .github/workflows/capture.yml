@@ -27,8 +27,15 @@ jobs:
         with:
           node-version: 20
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci
+          python3 -m pip install --quiet yfinance pandas numpy requests xlrd
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
@@ -38,6 +45,9 @@ jobs:
 
       - name: Fetch funding rates
         run: node scripts/fetch-rates.js
+
+      - name: Update Fab Five proxy
+        run: python3 scripts/fab5_proxy.py
 
       - name: Render stored news and SCTR blocks
         run: |
@@ -56,14 +66,16 @@ jobs:
           git add screenshots scan-history.json index.html data/rates.json
           if [ -f data/news.json ]; then git add data/news.json; fi
           if [ -f data/sctr.json ]; then git add data/sctr.json; fi
-          git commit --allow-empty -m "Update screenshots, funding rates, and market feeds"
+          if [ -f data/fab5_latest.json ]; then git add data/fab5_latest.json; fi
+          git commit --allow-empty -m "Update screenshots, funding rates, Fab Five, and market feeds"
           git push
 
       - name: Prepare Pages output
         run: |
-          mkdir -p pages
+          mkdir -p pages/data
           cp index.html pages/
           cp -r screenshots pages/
+          if [ -f data/fab5_latest.json ]; then cp data/fab5_latest.json pages/data/; fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

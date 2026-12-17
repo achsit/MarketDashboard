@@ -1,3 +1,4 @@
 node_modules/
 screenshots/_captioned/
 *.pdf
+data/.backtest_cache/

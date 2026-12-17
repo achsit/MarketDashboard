@@ -2,7 +2,7 @@ name: Deploy feed data
 
 on:
   repository_dispatch:
-    types: [news, sctr]
+    types: [news, sctr, fab5]
   workflow_dispatch:
     inputs:
       feed:
@@ -12,6 +12,7 @@ on:
         options:
           - news
           - sctr
+          - fab5
 
 jobs:
   deploy:
@@ -33,6 +34,12 @@ jobs:
         with:
           node-version: 20
 
+      - name: Set up Python
+        if: github.event.action == 'fab5' || inputs.feed == 'fab5'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Accept news digest
         if: github.event.action == 'news' || inputs.feed == 'news'
         run: node scripts/accept-news.js
@@ -41,6 +48,12 @@ jobs:
         if: github.event.action == 'sctr' || inputs.feed == 'sctr'
         run: node scripts/render-sctr.js
 
+      - name: Update Fab Five proxy
+        if: github.event.action == 'fab5' || inputs.feed == 'fab5'
+        run: |
+          python3 -m pip install --quiet yfinance pandas numpy requests xlrd
+          python3 scripts/fab5_proxy.py
+
       - name: Commit feed
         run: |
           git config user.name "github-actions[bot]"
@@ -48,6 +61,7 @@ jobs:
           git add index.html
           if [ -f data/news.json ]; then git add data/news.json; fi
           if [ -f data/sctr.json ]; then git add data/sctr.json; fi
+          if [ -f data/fab5_latest.json ]; then git add data/fab5_latest.json; fi
           if git diff --cached --quiet; then
             echo "No feed changes."
           else
@@ -57,9 +71,10 @@ jobs:
 
       - name: Prepare Pages output
         run: |
-          mkdir -p pages
+          mkdir -p pages/data
           cp index.html pages/
           cp -r screenshots pages/
+          if [ -f data/fab5_latest.json ]; then cp data/fab5_latest.json pages/data/; fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
