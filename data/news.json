@@ -1,37 +1,37 @@
 {
-  "session_date_et": "2026-12-15",
-  "generated_at_hkt": "2026-12-16 12:02",
+  "session_date_et": "2026-12-16",
+  "generated_at_hkt": "2026-12-17 14:03",
   "quiet": false,
   "stories": [
     {
-      "headline": "Dow wipes out 2026 gains as S&P 500 hits lowest close since April",
-      "why_it_matters": "The Dow dropped 786 points (-1.6%) to 47,714, S&P 500 fell 1.3% to 6,893, and Nasdaq lost 0.9% to 23,106 (Dec 15 close), pressuring risk appetite across financials and mega-cap tech.",
-      "source": "CNN Business",
-      "source_url": "https://www.cnn.com/2026/12/15/investing/us-stocks-dow"
+      "headline": "US stocks rebound led by Nasdaq (+1.48%) and S&P 500 (+1.17%) as VIX eases",
+      "why_it_matters": "Nasdaq closed at 23,448.50 (+1.48%), S&P 500 at 6,974.08 (+1.17%), Dow at 47,916.42 (+0.43%), and VIX fell 6.42% to 23.77 (Dec 16 close), snapping the two-day slide despite mixed breadth.",
+      "source": "The Motley Fool",
+      "source_url": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-stocks-rebound-as-chipmakers-rally-on-us-china-trade-hopes/"
     },
     {
-      "headline": "Nvidia extends chip payment timelines for Amazon and Meta, FT reports",
-      "why_it_matters": "Extended payment terms add scrutiny to AI data-center capex and cash conversion, weighing on Nvidia, Apple, and Microsoft during Tuesday's sell-off.",
-      "source": "CNN Business",
-      "source_url": "https://www.cnn.com/2026/12/15/investing/us-stocks-dow"
+      "headline": "Chipmakers surge on US-China export hopes, Apple-Micron $8.5B deal, and SpaceX-Broadcom report",
+      "why_it_matters": "AMD (+9.3%), Arm (+9.2%), Micron (+7.9% ahead of Dec 17 earnings), Nvidia (+3.4%), and Broadcom (+3.1%) rallied on China chip export hopes and Apple's $8.5B Micron deal, plus a post-close Reuters report of a SpaceX-Broadcom AI chip.",
+      "source": "FinanceFeeds",
+      "source_url": "https://financefeeds.com/spacex-ai-chip-broadcom-nvidia-reuters/"
     },
     {
-      "headline": "Oracle and Cloudflare buck tech sell-off on cloud and AI demand",
-      "why_it_matters": "Oracle jumped after encouraging earnings and Cloudflare rose 9.5% on an $8.6B AI partnership, showing selective bids for cloud infrastructure despite broader index weakness.",
-      "source": "Nasdaq",
-      "source_url": "https://www.nasdaq.com/articles/stock-market-midday-dec-15-stocks-slide-inflation-remains-sticky-despite-oracles-10-surge"
+      "headline": "US November retail sales print flat while long-end Treasury yields edge higher",
+      "why_it_matters": "Unchanged November retail sales (lower gasoline offsetting underlying gains) kept growth worries contained, while the 10-year yield rose 3.2 bps to 4.871% and the 30-year rose 4.7 bps to 5.29% ahead of ECB, BoE, and BOJ decisions.",
+      "source": "Kitco News (Reuters)",
+      "source_url": "https://www.kitco.com/news/off-the-wire/2026-12-16/us-stocks-inch-higher-tech-longer-dated-us-treasury-yields"
     },
     {
-      "headline": "Treasury yields slip after November wholesale inflation cools slightly",
-      "why_it_matters": "Headline wholesale inflation eased while core PPI stayed firm, offering mild bond relief without removing higher-for-longer rate pressure ahead of major central bank decisions.",
-      "source": "Associated Press",
-      "source_url": "https://www.kvue.com/article/syndication/associatedpress/how-major-us-stock-indexes-fared-tuesday-12152026/616-558a4f8e-6ccf-40b6-8cbb-cc9eca4ebaa3"
+      "headline": "Oil rebounds ~2.6%-3.0% on US inventory draw and Gulf tanker attacks; gold slides 2.4%",
+      "why_it_matters": "WTI rose 2.56% to $78.03/bbl and Brent gained 3.03% to $85.69/bbl (Dec 16) on a surprise US crude draw and Gulf tanker attacks, while spot gold fell 2.38% to $3,617.75/oz on higher yields and a firmer dollar.",
+      "source": "Kitco News (Reuters)",
+      "source_url": "https://www.kitco.com/news/off-the-wire/2026-12-16/us-stocks-inch-higher-tech-longer-dated-us-treasury-yields"
     },
     {
-      "headline": "Gold tests $3,700 as crude oil hits a 4-month low; BOJ and ECB hikes in focus",
-      "why_it_matters": "Spot gold traded near $3,698 (Dec 16) on equity weakness and softer oil, while markets price high odds of 25 bps hikes from the ECB Thursday and BOJ Friday with USD/JPY above 160.",
-      "source": "Mitrade",
-      "source_url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-tests-3700-oil-drop-ppi"
+      "headline": "Jabil leads S&P 500 (+14%) on earnings while enterprise software and crypto lag",
+      "why_it_matters": "Jabil jumped nearly 14% post-earnings alongside Ciena and Sandisk (+8%-9%, Dec 16), while Coinbase fell 5.6% with bitcoin near $42,900 (-3%) and Salesforce and ServiceNow fell over 3%, showing sharp sector dispersion.",
+      "source": "TheStreet Pro",
+      "source_url": "https://pro.thestreet.com/stock-market-today/2026-12-16"
     }
   ]
 }
