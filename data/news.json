@@ -1,37 +1,37 @@
 {
-  "session_date_et": "2026-12-17",
-  "generated_at_hkt": "2026-12-18 06:30",
+  "session_date_et": "2026-12-18",
+  "generated_at_hkt": "2026-12-18 20:54",
   "quiet": false,
   "stories": [
     {
-      "headline": "US stocks surge on AI chip rally; Nasdaq +4.14%, S&P 500 +3.19%, Dow +1,057 pts",
-      "why_it_matters": "Risk appetite snapped back on Dec 17 as Nvidia (+11.75%), AMD (+11.60%), and Broadcom (+7.87%) drove the S&P 500 to 7,196.60 and crushed VIX 14.26% to 20.38. Watch whether leadership holds at the Dec 18 open.",
-      "source": "Around Prague",
-      "source_url": "https://aroundprague.cz/en/news/us/why-the-stock-market-rose-today-nasdaq-surges-4-14-s-p-500-gains-3-19-and-dow"
+      "headline": "Record $9T triple witching expiry hits after Nasdaq's 4.1% surge; futures dip",
+      "why_it_matters": "Following Dec 17's rally (S&P 500 +3.19% to 7,197, Nasdaq +4.14% to 24,420, NVDA +11.90% to $137.95), Nasdaq futures fell 0.61%-0.9% on Dec 18 ahead of a record $9T options expiry with dealer gamma near -$8B per 1% move (Morgan Stanley).",
+      "source": "Invezz / Nasdaq",
+      "source_url": "https://invezz.com/news/2026/12/18/wall-street-today-9-trillion-options-expiry-december-18-2026/"
     },
     {
-      "headline": "Micron beats Q1 with record $63.61B revenue and $68B guide, slips ~5% after hours",
-      "why_it_matters": "Micron posted $39.93 adjusted EPS and $63.61B Q1 revenue at 05:01 HKT (Dec 18), beating estimates, yet faded ~5% after hours. The sell-the-news reaction tests crowded AI semiconductor positioning.",
-      "source": "Nacionale",
-      "source_url": "https://www.nacionale.com/en/articles/did-micron-beat-earnings-q1-2027-results-63-billion-stock-falls-after-hours"
+      "headline": "Micron falls ~6% premarket despite record $63.6B revenue; Nike dips 2%",
+      "why_it_matters": "Micron posted Q1 revenue of $63.61B and adjusted EPS of $39.93 (Dec 17 after close), beating estimates, yet shares fell nearly 6% early Dec 18. Nike slid ~2% in extended trading on weaker sales, damping post-rally risk appetite.",
+      "source": "Invezz / Futu",
+      "source_url": "https://news.futunn.com/en/post/1007771239/futu-futures-daily-report-us-stock-short-covering-sent-the"
     },
     {
-      "headline": "US 10Y Treasury yield climbs to 4.99% as hawkish Fed bets and low jobless claims bite",
-      "why_it_matters": "The 10Y rose 9.1 bps to 4.99% and 2Y climbed 10 bps to 4.82% on Dec 17 with ~82% odds of a January Fed hike after 1960s-low jobless claims. A break above 5.0% risks pressuring equity multiples.",
-      "source": "Trading Economics",
-      "source_url": "https://tradingeconomics.com/united-states/government-bond-yield"
+      "headline": "BoJ hikes 25 bps to 1.50% (31-year high); Nikkei +1.3%, USD/JPY near 161.49",
+      "why_it_matters": "On Dec 18, the BoJ lifted rates to their highest since 1995 (third hike of 2026). Japan's Nikkei 225 rose 1.3% following Dec 17's 59,765.96 close, while USD/JPY held at 161.49 (Dec 18, 20:51 HKT), keeping yen-intervention risk alive.",
+      "source": "Invezz / Vantage Markets",
+      "source_url": "https://www.vantagemarkets.com/market-news/asian-stocks-advance-nasdaq-tech-rally-yen-weak-december-18-2026/"
     },
     {
-      "headline": "ECB hikes 25 bps to 2.75% and lifts inflation path; BoE surprises with 4.00% hold",
-      "why_it_matters": "On Dec 17, the ECB hiked its deposit rate to 2.75% and raised 2026–2028 inflation forecasts on persistent energy shocks, while the BoE held at 4.00% against hike consensus, keeping EUR/GBP and rates volatile.",
-      "source": "Morningstar UK",
-      "source_url": "https://global.morningstar.com/en-gb/economy/ecb-raises-rates-boosted-inflation-forecast-strengthens-case-further-hikes"
+      "headline": "ECB hikes 25 bps; US 10Y nears 4.99% on hot import prices & mixed US data",
+      "why_it_matters": "The ECB raised its three key rates by 25 bps on Dec 17, while US Nov import prices rose 0.8% (vs. -0.4% est.) and jobless claims fell to 181K (vs. 194K est.) even as Dec Philly Fed dropped to 2.3. EUR/USD sat near 1.0727 (Dec 18), heading for a ninth weekly loss.",
+      "source": "Mitrade / Eurasia Business News",
+      "source_url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-above-3700-ecb-hikes"
     },
     {
-      "headline": "Oil jumps over $3 on Persian Gulf tanker attacks; WTI hits $81.25 and Brent $89.37",
-      "why_it_matters": "Drone and mine attacks on tankers near Iraq's Basra port and the Strait of Hormuz lifted WTI and Brent 3.71% on Dec 17, reinforcing energy-driven inflation pressure across global bond yields.",
-      "source": "Reuters / Euronext",
-      "source_url": "https://live.euronext.com/en/financial-news/oil-prices-more-3-middle-east-tanker-attacks-fan-supply-concerns"
+      "headline": "Brent eases to $88.76 & WTI to $80.60 after Hormuz spike; gold holds $3,650-$3,702",
+      "why_it_matters": "After Middle East tanker attacks pushed WTI briefly above $80 on Dec 17, Brent eased 1.00% to $88.76/bbl and WTI dipped to $80.60/bbl on Dec 18. Spot gold traded in the $3,650-$3,702/oz zone ahead of final Dec Michigan sentiment at 23:00 HKT.",
+      "source": "Trading Economics / Investify",
+      "source_url": "https://tradingeconomics.com/commodity/brent-crude-oil"
     }
   ]
 }
