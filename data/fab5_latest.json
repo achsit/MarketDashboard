@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "asOfUtc": "2026-12-18 00:40 UTC",
-  "asOfHkt": "2026-12-18 08:40 HKT",
-  "latestDate": "2026-12-17",
+  "asOfUtc": "2026-12-18 21:21 UTC",
+  "asOfHkt": "2026-12-19 05:21 HKT",
+  "latestDate": "2026-12-18",
   "warnings": [],
   "sources": {
     "prices": "Yahoo Finance (SPY, RSP, 11 SPDR Sectors, ^VIX, ^VIX3M, ^IRX)",
@@ -12,13 +12,13 @@
     "aaiiDate": "2026-12-17",
     "aaiiStale": false,
     "cnnFg": "CNN Fear & Greed (whit3rabbit CSV + CNN API)",
-    "cnnFgDate": "2026-12-17",
+    "cnnFgDate": "2026-12-18",
     "cnnFgStale": false,
     "funding": "rates.json (NY Fed + FRED)",
-    "sofrIorbDate": "2026-12-16",
+    "sofrIorbDate": "2026-12-17",
     "fundingStale": false,
-    "fredDgs10Date": "2026-12-16",
-    "fredCreditDate": "2026-12-16"
+    "fredDgs10Date": "2026-12-17",
+    "fredCreditDate": "2026-12-17"
   },
   "headline": {
     "score": 0,
@@ -36,12 +36,12 @@
       "score": 1,
       "minScore": -2,
       "maxScore": 2,
-      "spyClose": 719.14,
-      "spySma50": 742.93,
-      "spySma200": 733.66,
-      "spyVs200Pct": -1.98,
-      "sectorsAbove200Pct": 54.5,
-      "sectorsAbove200Count": 6,
+      "spyClose": 727.39,
+      "spySma50": 742.0,
+      "spySma200": 733.92,
+      "spyVs200Pct": -0.89,
+      "sectorsAbove200Pct": 63.6,
+      "sectorsAbove200Count": 7,
       "sectorsTotal": 11,
       "rspSpyRatio": 0.2956,
       "rspSpyAbove200": true
@@ -55,12 +55,12 @@
       "aaiiBullPct": 39.2,
       "aaiiBearPct": 40.2,
       "aaiiDate": "2026-12-17",
-      "cnnFg": 32.0,
+      "cnnFg": 40.5,
       "cnnFgRating": "Fear",
-      "cnnFgDate": "2026-12-17",
-      "vix": 20.38,
-      "vix3m": 22.01,
-      "vixRatio": 0.926,
+      "cnnFgDate": "2026-12-18",
+      "vix": 17.22,
+      "vix3m": 20.2,
+      "vixRatio": 0.852,
       "fearThresholdAaii": -20.0,
       "fearThresholdVixRatio": 1.05,
       "fearThresholdCnnFg": 25.0,
@@ -71,29 +71,29 @@
       "score": -1,
       "minScore": -1,
       "maxScore": 1,
-      "dgs10Pct": 4.9,
-      "dgs10Sma200Pct": 4.68,
-      "dgs10Vs200Pp": 0.22,
-      "creditSpreadPct": 3.89,
-      "creditSma200Pct": 2.99,
-      "creditVs200Pct": 30.0,
+      "dgs10Pct": 4.99,
+      "dgs10Sma200Pct": 4.69,
+      "dgs10Vs200Pp": 0.3,
+      "creditSpreadPct": 3.71,
+      "creditSma200Pct": 3.0,
+      "creditVs200Pct": 23.9,
       "creditSource": "FRED BAMLH0A0HYM2 (HY OAS)",
-      "sofrPct": 4.18,
+      "sofrPct": 4.17,
       "iorbPct": 4.15,
-      "sofrIorbBps": 3.0,
-      "sofrIorbSma5Bps": 1.6,
+      "sofrIorbBps": 2.0,
+      "sofrIorbSma5Bps": 2.2,
       "sofrIorbStressBps": 5.0,
-      "sofrIorbDate": "2026-12-16"
+      "sofrIorbDate": "2026-12-17"
     },
     "combo": {
       "weightPct": 20,
       "score": 0,
       "minScore": -1,
       "maxScore": 1,
-      "spyVs10mPct": -1.64,
-      "spy12mRetPct": 7.07,
-      "tbill3mPct": 4.28,
-      "excess12mPct": 2.79
+      "spyVs10mPct": -0.55,
+      "spy12mRetPct": 9.51,
+      "tbill3mPct": 4.29,
+      "excess12mPct": 5.22
     }
   },
   "bottomPicker": {
@@ -102,8 +102,8 @@
     "creditPeak": false,
     "creditSma20Pct": 3.68,
     "breadthThrust": false,
-    "sectorsAbove20Pct": 27.3,
-    "sectorsAbove20Count": 3,
+    "sectorsAbove20Pct": 45.5,
+    "sectorsAbove20Count": 5,
     "spyAbove20": true,
     "rspOutperf10d": false,
     "recentTriggers": [
@@ -1497,7 +1497,7 @@
     {
       "date": "2026-01-02",
       "spy": 677.88,
-      "spySma200": 619.33,
+      "spySma200": 619.32,
       "score": 2,
       "dailyScore": 2,
       "regime": "BULLISH",
@@ -2745,9 +2745,9 @@
       "sofrIorbSma5Bps": 0.2
     },
     {
-      "date": "2026-12-17",
-      "spy": 719.14,
-      "spySma200": 733.66,
+      "date": "2026-12-18",
+      "spy": 727.39,
+      "spySma200": 733.92,
       "score": 0,
       "dailyScore": 0,
       "regime": "NEUTRAL",
@@ -2758,16 +2758,16 @@
       "sentiment": 0,
       "monetary": -1,
       "combo": 0,
-      "secPct200": 54.5,
+      "secPct200": 63.6,
       "rspSpyAbove200": true,
-      "cnnFg": 32.0,
+      "cnnFg": 40.5,
       "aaiiSpread": -1.0,
-      "vixRatio": 0.926,
-      "hyOas": 3.89,
-      "hySma200": 2.99,
-      "dgs10": 4.9,
-      "sofrIorbBps": 3.0,
-      "sofrIorbSma5Bps": 1.6
+      "vixRatio": 0.852,
+      "hyOas": 3.71,
+      "hySma200": 3.0,
+      "dgs10": 4.99,
+      "sofrIorbBps": 2.0,
+      "sofrIorbSma5Bps": 2.2
     }
   ],
   "rawCache": {
@@ -3894,10 +3894,6 @@
       }
     ],
     "cnnFg": [
-      {
-        "date": "2024-07-30",
-        "value": 40.8
-      },
       {
         "date": "2024-07-31",
         "value": 46.89
@@ -6292,7 +6288,11 @@
       },
       {
         "date": "2026-12-17",
-        "value": 32.03
+        "value": 37.4
+      },
+      {
+        "date": "2026-12-18",
+        "value": 40.49
       }
     ],
     "sofrIorb": [
@@ -9288,12 +9288,12 @@
       },
       {
         "date": "2026-12-17",
-        "sofr": 4.18,
+        "sofr": 4.17,
         "iorb": 4.15
       },
       {
         "date": "2026-12-18",
-        "sofr": 4.18,
+        "sofr": 4.17,
         "iorb": 4.15
       }
     ]
